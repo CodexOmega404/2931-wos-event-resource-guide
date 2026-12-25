@@ -1,0 +1,202 @@
+{
+ "state": "2931",
+ "source": "https://wosguru.com/events",
+ "checked": "2026-12-25",
+ "weeks": [
+  "2026-12-21",
+  "2026-12-28",
+  "2027-01-04",
+  "2027-01-11"
+ ],
+ "runs": [
+  {
+   "id": "ac-signup",
+   "start": "2026-12-21",
+   "end": "2026-12-22"
+  },
+  {
+   "id": "mobilization",
+   "start": "2026-12-21",
+   "end": "2026-12-26"
+  },
+  {
+   "id": "fortress",
+   "start": "2026-12-22",
+   "end": "2026-12-25"
+  },
+  {
+   "id": "winter-festivities",
+   "start": "2026-12-22",
+   "end": "2026-12-28"
+  },
+  {
+   "id": "penguin-shop",
+   "start": "2026-12-22",
+   "end": "2026-12-29"
+  },
+  {
+   "id": "ac-battles",
+   "start": "2026-12-23",
+   "end": "2026-12-25"
+  },
+  {
+   "id": "lost-loot",
+   "start": "2026-12-23",
+   "end": "2026-12-25"
+  },
+  {
+   "id": "armament-competition",
+   "start": "2026-12-25",
+   "end": "2026-12-26"
+  },
+  {
+   "id": "canyon",
+   "start": "2026-12-26",
+   "end": "2026-12-26"
+  },
+  {
+   "id": "foundry",
+   "start": "2026-12-27",
+   "end": "2026-12-27"
+  },
+  {
+   "id": "officer-project",
+   "start": "2026-12-27",
+   "end": "2026-12-28"
+  },
+  {
+   "id": "ac-signup",
+   "start": "2026-12-28",
+   "end": "2026-12-29"
+  },
+  {
+   "id": "iwl-signup",
+   "start": "2026-12-28",
+   "end": "2026-12-29"
+  },
+  {
+   "id": "svsprep",
+   "start": "2026-12-28",
+   "end": "2027-01-01"
+  },
+  {
+   "id": "expedition-arena",
+   "start": "2026-12-28",
+   "end": "2027-01-03"
+  },
+  {
+   "id": "crazyjoe",
+   "start": "2026-12-29",
+   "end": "2026-12-31"
+  },
+  {
+   "id": "fortress",
+   "start": "2026-12-29",
+   "end": "2027-01-01"
+  },
+  {
+   "id": "ac-battles",
+   "start": "2026-12-30",
+   "end": "2027-01-01"
+  },
+  {
+   "id": "iwl",
+   "start": "2026-12-30",
+   "end": "2027-01-02"
+  },
+  {
+   "id": "svsbattle",
+   "start": "2027-01-02",
+   "end": "2027-01-02"
+  },
+  {
+   "id": "transfer-pre",
+   "start": "2027-01-03",
+   "end": "2027-01-05"
+  },
+  {
+   "id": "ac-signup",
+   "start": "2027-01-04",
+   "end": "2027-01-05"
+  },
+  {
+   "id": "showdown",
+   "start": "2027-01-04",
+   "end": "2027-01-10"
+  },
+  {
+   "id": "fortress",
+   "start": "2027-01-05",
+   "end": "2027-01-08"
+  },
+  {
+   "id": "transfer-invite",
+   "start": "2027-01-06",
+   "end": "2027-01-07"
+  },
+  {
+   "id": "ac-battles",
+   "start": "2027-01-06",
+   "end": "2027-01-08"
+  },
+  {
+   "id": "transfer-open",
+   "start": "2027-01-08",
+   "end": "2027-01-09"
+  },
+  {
+   "id": "foundry",
+   "start": "2027-01-10",
+   "end": "2027-01-10"
+  },
+  {
+   "id": "ac-signup",
+   "start": "2027-01-11",
+   "end": "2027-01-12"
+  },
+  {
+   "id": "expedition-arena",
+   "start": "2027-01-11",
+   "end": "2027-01-17"
+  },
+  {
+   "id": "koi",
+   "start": "2027-01-11",
+   "end": "2027-01-17"
+  },
+  {
+   "id": "crazyjoe",
+   "start": "2027-01-12",
+   "end": "2027-01-14"
+  },
+  {
+   "id": "fortress",
+   "start": "2027-01-12",
+   "end": "2027-01-15"
+  },
+  {
+   "id": "ac-battles",
+   "start": "2027-01-13",
+   "end": "2027-01-15"
+  },
+  {
+   "id": "suncastle",
+   "start": "2027-01-16",
+   "end": "2027-01-16"
+  },
+  {
+   "id": "frostdragon",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "expected": true
+  }
+ ],
+ "guideHashes": {
+  "/alliance-championship": "17756d008c99ffb6",
+  "/alliance-mobilization": "6d558e2b8039699e",
+  "/facilities-fortresses": "a3534af7bf7cce62",
+  "/frostdragon-tyrant": "78f3bd366ecc7e80",
+  "/svs": "bb6fe176074df969",
+  "/winter-festivities": "bf752eb227241781"
+ }
+}

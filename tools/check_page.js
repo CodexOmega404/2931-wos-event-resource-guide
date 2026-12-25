@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+/* Open the page in a real browser and check every tab and popup.
+   Usage: node tools/check_page.js [--fast]     (needs Playwright; --fast checks today only)
+   Exit code 0 = passed, 1 = problems found. */
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
+const TYPES = { '.html': 'text/html', '.json': 'application/json' };
+const DAY = 86400000;
+const problems = [];
+
+const server = http.createServer((req, res) => {
+  const file = path.join(ROOT, path.normalize(decodeURIComponent(req.url.split('?')[0])).replace(/\/$/, '/index.html'));
+  if (!file.startsWith(ROOT) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  res.end(fs.readFileSync(file));
+});
+
+async function checkScenario(browser, base, { offset, zone, mode, width }) {
+  const label = `+${offset}d ${zone} ${mode} ${width}px`;
+  const context = await browser.newContext({ viewport: { width, height: 900 }, timezoneId: zone });
+  await context.route(url => !url.href.startsWith(base), route => route.abort());
+  const page = await context.newPage();
+  page.on('pageerror', error => problems.push(`${label}: ${error.message}`));
+  await page.clock.setFixedTime(new Date(Date.now() + offset * DAY));
+  await page.addInitScript(m => localStorage.setItem('wos_resource_matrix_v3', JSON.stringify({ timeMode: m })), mode);
+  await page.goto(base);
+  await page.waitForSelector('#matrix-tbody tr', { state: 'attached', timeout: 10000 });
+  const found = await page.evaluate(langs => {
+    const bad = [];
+    const broken = /undefined|\[object|NaN|Invalid Date|\{[a-z]\}/;
+    const look = where => {
+      const hit = document.body.innerText.match(broken);
+      if (hit) bad.push(`${where}: shows "${hit[0]}"`);
+    };
+    const native = {};
+    document.getElementById('btn-lang-picker').click();
+    const cards = [...document.querySelectorAll('.lang-option-card')];
+    if (cards.length !== langs.length) bad.push(`${cards.length} languages offered`);
+    cards.forEach((_, i) => {
+      document.getElementById('btn-lang-picker').click();
+      document.querySelectorAll('.lang-option-card')[i].click();
+      const lang = document.documentElement.lang;
+      native[lang] = true;
+      const modal = document.getElementById('detail-modal');
+      const openAll = (selector, where) => {
+        const count = document.querySelectorAll(selector).length;
+        for (let n = 0; n < count; n += 1) {
+          document.querySelectorAll(selector)[n].click();
+          if (modal.classList.contains('hidden')) bad.push(`${lang} ${where} ${n}: popup did not open`);
+          else if (document.getElementById('modal-body').innerText.trim().length < 3) bad.push(`${lang} ${where} ${n}: empty popup`);
+          look(`${lang} ${where} ${n}`);
+          document.getElementById('modal-close-btn').click();
+        }
+        return count;
+      };
+      ['daily', 'resources', 'calendar', 'chat'].forEach(tab => {
+        document.querySelector(`[data-tab="${tab}"]`).click();
+        look(`${lang} ${tab}`);
+        if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`${lang} ${tab}: page is wider than the screen`);
+        if (tab === 'daily') {
+          ['svs', 'week'].forEach(m => {
+            document.querySelector(`[data-matrix-mode="${m}"]`).click();
+            openAll('#matrix-tbody button', `matrix ${m}`);
+          });
+          openAll('#events-strip button', 'event strip');
+        }
+        if (tab === 'resources') {
+          const select = document.getElementById('calc-mode');
+          [...select.options].map(o => o.value).forEach(value => {
+            select.value = value;
+            select.dispatchEvent(new Event('change'));
+            document.querySelectorAll('#calc-inputs input').forEach(input => { input.value = 3; input.dispatchEvent(new Event('input')); });
+            look(`${lang} calculator ${value}`);
+          });
+        }
+        if (tab === 'calendar') {
+          const weeks = document.querySelectorAll('#calendar-weeks button').length;
+          for (let w = 0; w < weeks; w += 1) {
+            document.querySelectorAll('#calendar-weeks button')[w].click();
+            openAll('#calendar-tbody tr', `calendar week ${w}`);
+          }
+        }
+        if (tab === 'chat') {
+          document.querySelectorAll('.chat-pre').forEach((pre, n) => {
+            const text = pre.textContent;
+            if (text.length > 500) bad.push(`${lang} chat ${n}: ${text.length} characters`);
+            if ((text.match(/\n/g) || []).length > 11) bad.push(`${lang} chat ${n}: too many line breaks`);
+          });
+        }
+      });
+    });
+    langs.forEach(l => { if (!native[l]) bad.push(`language ${l} did not load`); });
+    return bad;
+  }, LANGS);
+  found.forEach(f => problems.push(`${label}: ${f}`));
+  await context.close();
+}
+
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const all = [
+    { offset: 0, zone: 'UTC', mode: 'utc', width: 390 },
+    { offset: 0, zone: 'Asia/Manila', mode: 'local', width: 390 },
+    { offset: 1, zone: 'America/Los_Angeles', mode: 'local', width: 1200 },
+    { offset: 4, zone: 'Asia/Kolkata', mode: 'local', width: 390 },
+    { offset: 9, zone: 'Asia/Manila', mode: 'utc', width: 390 },
+    { offset: 45, zone: 'Asia/Manila', mode: 'local', width: 390 }
+  ];
+  const scenarios = process.argv.includes('--fast') ? all.slice(0, 2) : all;
+  for (let i = 0; i < scenarios.length; i += 2) {
+    await Promise.all(scenarios.slice(i, i + 2).map(s => checkScenario(browser, base, s)));
+  }
+  await browser.close();
+  server.close();
+  problems.slice(0, 40).forEach(p => console.log('PROBLEM:', p));
+  console.log(`${scenarios.length} dates and time zones in ${LANGS.length} languages: ${problems.length} problems`);
+  process.exit(problems.length ? 1 : 0);
+})().catch(error => { console.error(error); process.exit(1); });

@@ -1,0 +1,3361 @@
+{
+ "events": {
+  "mobilization": {
+   "name": {
+    "en": "Alliance Mobilization",
+    "ko": "연맹 총동원",
+    "zh": "联盟总动员",
+    "ja": "同盟総動員",
+    "es": "Movilización de Alianzas",
+    "pt": "Mobilização da Aliança",
+    "tr": "İttifak Seferberliği",
+    "ar": "تعبئة التحالف",
+    "id": "Alliance Mobilization",
+    "de": "Allianzmobilisierung",
+    "fr": "Mobilisation de l'Alliance",
+    "it": "Mobilitazione Alleanza"
+   },
+   "guide": "mobilization",
+   "counts": {
+    "note": "taskNote",
+    "rows": [
+     "fc",
+     "build",
+     "research",
+     "train",
+     "learn",
+     "sigil",
+     "book",
+     "shard",
+     "widget",
+     "essence",
+     "cgear",
+     "charm",
+     "beast",
+     "pet"
+    ]
+   }
+  },
+  "canyon": {
+   "name": {
+    "en": "Canyon Clash",
+    "ko": "협곡 전투",
+    "zh": "峡谷会战",
+    "ja": "峡谷合戦",
+    "es": "Choque en el cañón",
+    "pt": "Duelo no Desfiladeiro",
+    "tr": "Kanyon Çatışması",
+    "ar": "صراع الوادي",
+    "id": "Canyon Clash",
+    "de": "Canyon-Wettkampf",
+    "fr": "Conflit du Canyon",
+    "it": "Scontro nel Canyon"
+   }
+  },
+  "foundry": {
+   "name": {
+    "en": "Foundry Battle",
+    "ko": "무기공장 쟁탈전",
+    "zh": "兵工厂争夺战",
+    "ja": "兵器工場争奪戦",
+    "es": "Batalla de la Fundición",
+    "pt": "Batalha da Forja",
+    "tr": "Dökümhane Savaşı",
+    "ar": "معركة مسبك الأسلحة",
+    "id": "Foundry Battle",
+    "de": "Schlacht in der Gießerei",
+    "fr": "Bataille de la Fonderie",
+    "it": "Battaglia della Fonderia"
+   }
+  },
+  "winter-festivities": {
+   "name": {
+    "en": "Winter Festivities",
+    "ko": "겨울 축제",
+    "zh": "冬日庆典",
+    "ja": "冬の祭典",
+    "es": "Celebraciones de invierno",
+    "pt": "Celebrações de Inverno",
+    "tr": "Kış Şenlikleri",
+    "ar": "احتفالات الشتاء",
+    "id": "Winter Festivities",
+    "de": "Festlichkeiten des Winters",
+    "fr": "Festivités Hivernales",
+    "it": "Festività Invernali"
+   },
+   "guide": "winter-festivities"
+  },
+  "penguin-shop": {
+   "name": {
+    "en": "Penguin Shop",
+    "ko": "펭귄 상회",
+    "zh": "企鹅商会",
+    "ja": "ペンギン商会",
+    "es": "Tienda de pingüinos",
+    "pt": "Loja do Pinguim",
+    "tr": "Penguen Dükkanı",
+    "ar": "متجر البطريق",
+    "id": "Toko Penguin",
+    "de": "Pinguin-Laden",
+    "fr": "Magasin du manchot",
+    "it": "Negozio Pinguini"
+   },
+   "guide": "penguin-shop"
+  },
+  "penguin-park": {
+   "name": {
+    "en": "Penguin Park",
+    "ko": "펭귄의 신기한 놀이터",
+    "zh": "企鹅奇幻乐园",
+    "ja": "ペンギンランド",
+    "es": "Parque de pingüinos",
+    "pt": "Parque do Pinguim",
+    "tr": "Penguen Parkı",
+    "ar": "حديقة البطريق",
+    "id": "Taman Penguin",
+    "de": "Pinguin Park",
+    "fr": "Parc de Manchot",
+    "it": "Parco Pinguini"
+   },
+   "guide": "penguin-park",
+   "during": "winter-festivities"
+  },
+  "chiefs-of-wintertide": {
+   "name": {
+    "en": "Chiefs of Wintertide",
+    "ko": "겨울밤 영주",
+    "zh": "冬夜领主",
+    "ja": "クリスマス領主",
+    "es": "Gobernadores de Espíritu Invernal",
+    "pt": "Chefes do Festival de Inverno",
+    "tr": "Kışın Şefleri",
+    "ar": "حكام مهرجان الشتاء",
+    "id": "Chiefs of Wintertide",
+    "de": "Gouverneure der Winterzeit",
+    "fr": "Chefs hivernaux",
+    "it": "Capi di Wintertide"
+   },
+   "guide": "chiefs-of-wintertide",
+   "during": "winter-festivities",
+   "stages": [
+    {
+     "en": "Power Boost",
+     "ko": "전투력 부스트",
+     "zh": "战力提升",
+     "ja": "戦力アップ",
+     "es": "Aumento de Poder",
+     "pt": "Aumento de Poder",
+     "tr": "Güç Artışı",
+     "ar": "تعزيز القوة",
+     "id": "Peningkatan Kekuatan",
+     "de": "Kraftschub",
+     "fr": "Gain de puissance",
+     "it": "Aumento di Potere"
+    },
+    {
+     "en": "Beast Slay",
+     "ko": "야수 처치",
+     "zh": "击败野兽",
+     "ja": "野獣討伐",
+     "es": "Caza de Bestias",
+     "pt": "Caça às Feras",
+     "tr": "Canavar Avı",
+     "ar": "صيد الوحوش",
+     "id": "Berburu Monster",
+     "de": "Bestienjagd",
+     "fr": "Chasse aux bêtes",
+     "it": "Caccia alle Bestie"
+    },
+    {
+     "en": "Hero Development",
+     "ko": "영웅 성장",
+     "zh": "英雄成长",
+     "ja": "英雄育成",
+     "es": "Desarrollo de Héroes",
+     "pt": "Desenvolvimento de Heróis",
+     "tr": "Kahraman Gelişimi",
+     "ar": "تطوير الأبطال",
+     "id": "Pengembangan Pahlawan",
+     "de": "Heldenentwicklung",
+     "fr": "Développement des héros",
+     "it": "Sviluppo Eroi"
+    },
+    {
+     "en": "Train Troops",
+     "ko": "병력 훈련",
+     "zh": "训练部队",
+     "ja": "兵士訓練",
+     "es": "Entrenar Tropas",
+     "pt": "Treinar Tropas",
+     "tr": "Birlik Eğitimi",
+     "ar": "تدريب القوات",
+     "id": "Latih Pasukan",
+     "de": "Truppen ausbilden",
+     "fr": "Entraîner des troupes",
+     "it": "Addestra Truppe"
+    },
+    {
+     "en": "Hero Gear",
+     "ko": "영웅 장비",
+     "zh": "英雄装备",
+     "ja": "英雄装備",
+     "es": "Equipo de Héroe",
+     "pt": "Equipamento de Herói",
+     "tr": "Kahraman Ekipmanı",
+     "ar": "عتاد البطل",
+     "id": "Perlengkapan Pahlawan",
+     "de": "Heldenausrüstung",
+     "fr": "Équipement des Héros",
+     "it": "Equipaggiamento Eroe"
+    },
+    {
+     "en": "Gather Resources",
+     "ko": "자원 채집",
+     "zh": "采集资源",
+     "ja": "資源採集",
+     "es": "Recolectar Recursos",
+     "pt": "Coletar Recursos",
+     "tr": "Kaynak Toplama",
+     "ar": "جمع الموارد",
+     "id": "Kumpulkan Sumber Daya",
+     "de": "Ressourcen sammeln",
+     "fr": "Collecter des ressources",
+     "it": "Raccogli Risorse"
+    },
+    {
+     "en": "Chief Gear",
+     "ko": "영주 장비",
+     "zh": "领主装备",
+     "ja": "領主装備",
+     "es": "Equipo de Gobernador",
+     "pt": "Equipamento do Chefe",
+     "tr": "Şef Ekipmanı",
+     "ar": "عتاد الحاكم",
+     "id": "Perlengkapan Kepala",
+     "de": "Gouverneur-Ausrüstung",
+     "fr": "Équipement du Chef",
+     "it": "Equipaggiamento Capo"
+    }
+   ],
+   "scoring": [
+    {
+     "action": "pow_build",
+     "points": 1,
+     "stages": [
+      1,
+      6
+     ]
+    },
+    {
+     "action": "pow_tech",
+     "points": 1,
+     "stages": [
+      1,
+      6
+     ]
+    },
+    {
+     "action": "pow_troop",
+     "points": 1,
+     "stages": [
+      1,
+      6
+     ]
+    },
+    {
+     "action": "ekey",
+     "points": 11000,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "akey",
+     "points": 3300,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "shard_m",
+     "points": 6000,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "shard_e",
+     "points": 2200,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "shard_r",
+     "points": 500,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "beast_1_30",
+     "points": 9900,
+     "stages": [
+      2
+     ]
+    },
+    {
+     "action": "polar",
+     "points": 30000,
+     "stages": [
+      2
+     ]
+    },
+    {
+     "action": "spd_build",
+     "points": 60,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "spd_research",
+     "points": 60,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "spd_train",
+     "points": 60,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "spd_learn",
+     "points": 60,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "t9",
+     "points": 90,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "t10",
+     "points": 118,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "t11",
+     "points": 140,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "essence",
+     "points": 25000,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "widget",
+     "points": 50000,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "gem",
+     "points": 10,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "gather",
+     "points": 10,
+     "stages": [
+      6
+     ]
+    },
+    {
+     "action": "amber",
+     "points": 90000,
+     "stages": [
+      7
+     ]
+    },
+    {
+     "action": "plan",
+     "points": 9000,
+     "stages": [
+      7
+     ]
+    },
+    {
+     "action": "polish",
+     "points": 1800,
+     "stages": [
+      7
+     ]
+    },
+    {
+     "action": "alloy50",
+     "points": 900,
+     "stages": [
+      7
+     ]
+    }
+   ],
+   "targets": [
+    [
+     26000,
+     55000,
+     98000,
+     169000,
+     274000
+    ],
+    [
+     72000,
+     163500,
+     291000,
+     433500,
+     586500
+    ],
+    [
+     19000,
+     58000,
+     170000,
+     339000,
+     595000
+    ],
+    [
+     26000,
+     55000,
+     98000,
+     169000,
+     274000
+    ],
+    [
+     19000,
+     58000,
+     170000,
+     339000,
+     595000
+    ],
+    [
+     60000,
+     154000,
+     244000,
+     292000,
+     356000
+    ],
+    [
+     19000,
+     58000,
+     170000,
+     339000,
+     595000
+    ]
+   ]
+  },
+  "ice-bomb-frenzy": {
+   "name": {
+    "en": "Ice Bomb Frenzy",
+    "ko": "춤추는 얼음탄",
+    "zh": "冰弹狂舞",
+    "ja": "アイスバウンス",
+    "es": "Frenesí de bombas de hielo",
+    "pt": "Frenesi da Boba de Gelo",
+    "tr": "Buz Bombası Çılgınlığı",
+    "ar": "جنون القنابل الجليدية",
+    "id": "Ice Bomb Frenzy",
+    "de": "Eisbomben-Wahnsinn",
+    "fr": "Bombe de glace en folie",
+    "it": "Frenesia Bomba di Ghiaccio"
+   },
+   "guide": "ice-bomb-frenzy",
+   "during": "winter-festivities",
+   "daily": {
+    "heal": "speedup",
+    "beast": "beasts",
+    "ekey": "epic",
+    "train": "troops"
+   }
+  },
+  "lost-loot": {
+   "name": {
+    "en": "Lost Loot",
+    "ko": "잃어버린 보물",
+    "zh": "遗失的珍宝",
+    "ja": "失われた財宝",
+    "es": "Botín perdido",
+    "pt": "Saque Perdido",
+    "tr": "Kayıp Ganimet",
+    "ar": "الغنائم المفقودة",
+    "id": "Lost Loot",
+    "de": "Verlorene Beute",
+    "fr": "Butin Perdu",
+    "it": "Bottino Perduto"
+   },
+   "guide": "lost-loot"
+  },
+  "armament-competition": {
+   "name": {
+    "en": "Armament Competition",
+    "ko": "군비 경쟁",
+    "zh": "军备竞演",
+    "ja": "軍備競技",
+    "es": "Competencia de armamento",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışması",
+    "ar": "مسابقة التسلح",
+    "id": "Armament Competition",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "it": "Gara di Armamenti"
+   },
+   "pointsBy": "alliance",
+   "targets": [
+    [
+     1300,
+     9700,
+     24000,
+     38000
+    ]
+   ],
+   "scoring": [
+    {
+     "action": "fc",
+     "points": 100
+    },
+    {
+     "action": "rfc",
+     "points": 1500
+    },
+    {
+     "action": "fcs",
+     "points": 50
+    },
+    {
+     "action": "mithril",
+     "points": 28800
+    },
+    {
+     "action": "essence",
+     "points": 800
+    },
+    {
+     "action": "widget",
+     "points": 1600
+    },
+    {
+     "action": "amber",
+     "points": 2880
+    },
+    {
+     "action": "plan",
+     "points": 288
+    },
+    {
+     "action": "polish",
+     "points": 57
+    },
+    {
+     "action": "alloy50",
+     "points": 28
+    },
+    {
+     "action": "spd_build",
+     "points": 1
+    },
+    {
+     "action": "spd_research",
+     "points": 1
+    },
+    {
+     "action": "spd_train",
+     "points": 1
+    },
+    {
+     "action": "spd_learn",
+     "points": 1
+    }
+   ]
+  },
+  "officer-project": {
+   "name": {
+    "en": "Officer Project",
+    "ko": "사관의 계획",
+    "zh": "士官计划",
+    "ja": "士官計画",
+    "es": "Proyecto de oficial",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "ar": "مسؤول المشروع",
+    "id": "Officer Project",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d’Officier",
+    "it": "Progetto Ufficiali"
+   },
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "build",
+     "research",
+     "train",
+     "cgear"
+    ]
+   },
+   "pointsBy": "alliance"
+  },
+  "expedition-arena": {
+   "name": {
+    "en": "Expedition Arena",
+    "ko": "원정 경기장",
+    "zh": "远征竞技场",
+    "ja": "遠征競技場",
+    "es": "Arena de Expedición",
+    "pt": "Arena de Expedição",
+    "tr": "Sefer Arenası",
+    "ar": "ساحة الحملة الاستكشافية",
+    "id": "Expedition Arena",
+    "de": "Expeditions-Arena",
+    "fr": "Arène d’expédition",
+    "it": "Arena di Spedizione"
+   }
+  },
+  "svsprep": {
+   "name": {
+    "en": "State-versus-State Preparation",
+    "ko": "최강 왕국 준비 단계",
+    "zh": "最强王国准备阶段",
+    "ja": "最強王国準備フェーズ",
+    "es": "Preparación Estado contra Estado",
+    "pt": "Preparação Estado contra Estado",
+    "tr": "Eyaletler Savaşı Hazırlık Aşaması",
+    "ar": "مرحلة تحضير حرب الولايات",
+    "id": "Persiapan State-versus-State",
+    "de": "State-versus-State-Vorbereitung",
+    "fr": "Préparation State-versus-State",
+    "it": "Preparazione Stato contro Stato"
+   },
+   "guide": "svs",
+   "stages": [
+    {
+     "en": "City Construction",
+     "ko": "도시 건설",
+     "zh": "城镇建设",
+     "ja": "都市建造",
+     "es": "Construcción de Ciudad",
+     "pt": "Construção da Cidade",
+     "tr": "Şehir İnşaatı",
+     "ar": "بناء المدينة",
+     "id": "Pembangunan Kota",
+     "de": "Stadtbau",
+     "fr": "Construction de Ville",
+     "it": "Costruzione della Città"
+    },
+    {
+     "en": "Basic Skills Up",
+     "ko": "기초 능력 향상",
+     "zh": "基础能力提升",
+     "ja": "基礎能力アップ",
+     "es": "Mejora de Habilidades Básicas",
+     "pt": "Melhoria de Habilidades Básicas",
+     "tr": "Temel Becerileri Geliştirme",
+     "ar": "رفع المهارات الأساسية",
+     "id": "Peningkatan Keahlian Dasar",
+     "de": "Grundfähigkeiten verbessern",
+     "fr": "Amélioration des Compétences Basiques",
+     "it": "Miglioramento Abilità di Base"
+    },
+    {
+     "en": "Beast Slay",
+     "ko": "야수 처치",
+     "zh": "击败野兽",
+     "ja": "野獣討伐",
+     "es": "Caza de Bestias",
+     "pt": "Caça às Feras",
+     "tr": "Canavar Avı",
+     "ar": "صيد الوحوش",
+     "id": "Berburu Monster",
+     "de": "Bestienjagd",
+     "fr": "Chasse aux bêtes",
+     "it": "Caccia alle Bestie"
+    },
+    {
+     "en": "Hero Development",
+     "ko": "영웅 성장",
+     "zh": "英雄成长",
+     "ja": "英雄育成",
+     "es": "Desarrollo de Héroes",
+     "pt": "Desenvolvimento de Heróis",
+     "tr": "Kahraman Gelişimi",
+     "ar": "تطوير الأبطال",
+     "id": "Pengembangan Pahlawan",
+     "de": "Heldenentwicklung",
+     "fr": "Développement des héros",
+     "it": "Sviluppo Eroi"
+    },
+    {
+     "en": "Power Boost",
+     "ko": "전투력 부스트",
+     "zh": "战力提升",
+     "ja": "戦力アップ",
+     "es": "Aumento de Poder",
+     "pt": "Aumento de Poder",
+     "tr": "Güç Artışı",
+     "ar": "تعزيز القوة",
+     "id": "Peningkatan Kekuatan",
+     "de": "Kraftschub",
+     "fr": "Gain de puissance",
+     "it": "Aumento di Potere"
+    }
+   ],
+   "stageWord": "day",
+   "scoring": [
+    {
+     "action": "fc",
+     "points": 2000,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "rfc",
+     "points": 30000,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "fcs",
+     "points": 1000,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "spd_build",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "spd_research",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "spd_train",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "action": "spd_learn",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "action": "charm_s",
+     "points": 90000,
+     "stages": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "charm_m",
+     "points": 2800,
+     "stages": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "wheel",
+     "points": 8000,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "shard_m",
+     "points": 3040,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "shard_e",
+     "points": 1220,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "shard_r",
+     "points": 350,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "sigil",
+     "points": 6000,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "book",
+     "points": 60,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "gather",
+     "points": 2,
+     "stages": [
+      2
+     ]
+    },
+    {
+     "action": "polar",
+     "points": 30000,
+     "stages": [
+      3
+     ]
+    },
+    {
+     "action": "beast_26_30",
+     "points": 12000,
+     "stages": [
+      3
+     ]
+    },
+    {
+     "action": "beast_1_10",
+     "points": 9000,
+     "stages": [
+      3
+     ]
+    },
+    {
+     "action": "wild_a",
+     "points": 15000,
+     "stages": [
+      3,
+      5
+     ]
+    },
+    {
+     "action": "wild_c",
+     "points": 1150,
+     "stages": [
+      3,
+      5
+     ]
+    },
+    {
+     "action": "pet_adv",
+     "points": 50,
+     "stages": [
+      3,
+      5
+     ]
+    },
+    {
+     "action": "mithril",
+     "points": 144000,
+     "stages": [
+      4,
+      5
+     ]
+    },
+    {
+     "action": "widget",
+     "points": 8000,
+     "stages": [
+      4,
+      5
+     ]
+    },
+    {
+     "action": "essence",
+     "points": 4000,
+     "stages": [
+      4,
+      5
+     ]
+    },
+    {
+     "action": "t10",
+     "points": 60,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "t11",
+     "points": 75,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "amber",
+     "points": 14400,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "plan",
+     "points": 1440,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "polish",
+     "points": 288,
+     "stages": [
+      5
+     ]
+    },
+    {
+     "action": "alloy50",
+     "points": 144,
+     "stages": [
+      5
+     ]
+    }
+   ]
+  },
+  "svsbattle": {
+   "name": {
+    "en": "State-versus-State Castle Battle",
+    "ko": "최강 왕국 캐슬 전투",
+    "zh": "最强王国王城战",
+    "ja": "最強王国 城の戦い",
+    "es": "Batalla del castillo Estado contra Estado",
+    "pt": "Batalha do castelo Estado contra Estado",
+    "tr": "Eyaletler Savaşı Kale Muharebesi",
+    "ar": "معركة القلعة في حرب الولايات",
+    "id": "Pertempuran Kastil State-versus-State",
+    "de": "State-versus-State-Schlossschlacht",
+    "fr": "Bataille du château State-versus-State",
+    "it": "Battaglia del castello Stato contro Stato"
+   },
+   "guide": "svs"
+  },
+  "iwl-signup": {
+   "name": {
+    "en": "Icefire Warhymn League Sign-up",
+    "ko": "IWL 등록",
+    "zh": "IWL 报名",
+    "ja": "氷炎戦歌リーグの参加登録",
+    "es": "Inscripción a la Liga del Himno de Guerra de Hielo y Fuego",
+    "pt": "Inscrição na IWL",
+    "tr": "IWL Kaydı",
+    "ar": "التسجيل في IWL",
+    "id": "Pendaftaran IWL",
+    "de": "IWL-Anmeldung",
+    "fr": "Inscription à l’IWL",
+    "it": "Iscrizione IWL"
+   }
+  },
+  "iwl": {
+   "name": {
+    "en": "Icefire Warhymn League Rounds",
+    "ko": "IWL 라운드",
+    "zh": "IWL 回合",
+    "ja": "氷炎戦歌リーグのラウンド",
+    "es": "Rondas de la Liga del Himno de Guerra de Hielo y Fuego",
+    "pt": "Rodadas da IWL",
+    "tr": "IWL Turları",
+    "ar": "جولات IWL",
+    "id": "Ronde IWL",
+    "de": "IWL-Runden",
+    "fr": "Manches de l’IWL",
+    "it": "Turni IWL"
+   }
+  },
+  "crazyjoe": {
+   "name": {
+    "en": "Crazy Joe",
+    "ko": "미치광이 조이",
+    "zh": "疯狂的乔伊",
+    "ja": "クレイジー・ジョイ",
+    "es": "Loco Pepe",
+    "pt": "Joe Louco",
+    "tr": "Çılgın Joe",
+    "ar": "جو المجنونة",
+    "id": "Crazy Joe",
+    "de": "Crazy Joe",
+    "fr": "Joe la Dingue",
+    "it": "Crazy Joe"
+   }
+  },
+  "transfer-pre": {
+   "name": {
+    "en": "Pre-Transfer",
+    "ko": "사전 이전",
+    "zh": "转移准备",
+    "ja": "転送前",
+    "es": "Pre-transferencia",
+    "pt": "Pré-transferência",
+    "tr": "Transfer Öncesi",
+    "ar": "ما قبل النقل",
+    "id": "Pra-Transfer",
+    "de": "Vortransfer",
+    "fr": "Pré-transfert",
+    "it": "Pre-trasferimento"
+   },
+   "guide": "transfer"
+  },
+  "transfer-invite": {
+   "name": {
+    "en": "Invitational Transfer",
+    "ko": "초대 이전",
+    "zh": "邀请转移",
+    "ja": "招待制転送",
+    "es": "Transferencia por invitación",
+    "pt": "Transferência por convite",
+    "tr": "Davetli Transfer",
+    "ar": "النقل بالدعوة",
+    "id": "Transfer Undangan",
+    "de": "Einladungstransfer",
+    "fr": "Transfert sur invitation",
+    "it": "Trasferimento su invito"
+   },
+   "guide": "transfer"
+  },
+  "transfer-open": {
+   "name": {
+    "en": "Transfer Opens",
+    "ko": "이전 개방",
+    "zh": "转移开放",
+    "ja": "転送開放",
+    "es": "Transferencia abierta",
+    "pt": "Transferência aberta",
+    "tr": "Transfer Açılıyor",
+    "ar": "النقل المفتوح",
+    "id": "Transfer Dibuka",
+    "de": "Transfer offen",
+    "fr": "Ouverture du transfert",
+    "it": "Trasferimento aperto"
+   },
+   "guide": "transfer"
+  },
+  "showdown": {
+   "name": {
+    "en": "Alliance Showdown",
+    "ko": "연맹 대작전",
+    "zh": "联盟大作战",
+    "ja": "同盟大作戦",
+    "es": "Enfrentamiento de alianzas",
+    "pt": "Confronto da Aliança",
+    "tr": "İttifak Hesaplaşması",
+    "ar": "مواجهة التحالف",
+    "id": "Alliance Showdown",
+    "de": "Allianz-Showdown",
+    "fr": "Duel d’Alliances",
+    "it": "Resa dei conti tra Alleanze"
+   }
+  },
+  "koi": {
+   "name": {
+    "en": "King of Icefield",
+    "ko": "빙원의 왕",
+    "zh": "冻土之王",
+    "ja": "氷原支配者",
+    "es": "Rey del Campo de Hielo",
+    "pt": "Rei Do Campo De Gelo",
+    "tr": "Buz Sahasının Kralı",
+    "ar": "ملك الحقل الجليدي",
+    "id": "King of Icefield",
+    "de": "König des Eisfelds",
+    "fr": "Roi de la Banquise",
+    "it": "Re del Campo di Ghiaccio"
+   }
+  },
+  "suncastle": {
+   "name": {
+    "en": "Sunfire Castle",
+    "ko": "솔라시티",
+    "zh": "太阳城",
+    "ja": "太陽城",
+    "es": "Castillo de Fuego Solar",
+    "pt": "Castelo do Fogo Solar",
+    "tr": "Güneş Ateşi Kalesi",
+    "ar": "قلعة نار الشمس",
+    "id": "Sunfire Castle",
+    "de": "Sonnenfeuer-Schloss",
+    "fr": "Château Solaire",
+    "it": "Castello di Fuoco Solare"
+   }
+  },
+  "ac-signup": {
+   "name": {
+    "en": "Alliance Championship Sign-up",
+    "ko": "연맹 챔피언십 등록",
+    "zh": "联盟争霸赛报名",
+    "ja": "同盟争覇戦の参加登録",
+    "es": "Inscripción al Campeonato de Alianza",
+    "pt": "Inscrição no Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası Kaydı",
+    "ar": "التسجيل في بطولة التحالف",
+    "id": "Pendaftaran Alliance Championship",
+    "de": "Anmeldung zur Allianzmeisterschaft",
+    "fr": "Inscription au Championnat de l'Alliance",
+    "it": "Iscrizione al Campionato dell'Alleanza"
+   },
+   "guide": "ac"
+  },
+  "ac-battles": {
+   "name": {
+    "en": "Alliance Championship Battles",
+    "ko": "연맹 챔피언십 전투",
+    "zh": "联盟争霸赛战斗",
+    "ja": "同盟争覇戦の戦闘",
+    "es": "Batallas del Campeonato de Alianza",
+    "pt": "Batalhas do Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası Savaşları",
+    "ar": "معارك بطولة التحالف",
+    "id": "Pertempuran Alliance Championship",
+    "de": "Kämpfe der Allianzmeisterschaft",
+    "fr": "Batailles du Championnat de l'Alliance",
+    "it": "Battaglie del Campionato dell'Alleanza"
+   },
+   "guide": "ac"
+  },
+  "fortress": {
+   "name": {
+    "en": "Facilities & Fortress Battles",
+    "ko": "시설과 요새 쟁탈전",
+    "zh": "设施与堡垒争夺",
+    "ja": "施設と砦争奪",
+    "es": "Instalaciones y Batallas de Fuerte",
+    "pt": "Instalações e Batalhas de Fortaleza",
+    "tr": "Tesisler ve Kale Savaşları",
+    "ar": "المنشآت ومعارك الحصن",
+    "id": "Fasilitas & Pertempuran Benteng",
+    "de": "Anlagen & Fortkämpfe",
+    "fr": "Installations et Batailles de Fort",
+    "it": "Strutture e Battaglie della Fortezza"
+   },
+   "guide": "fortress"
+  },
+  "frostdragon": {
+   "name": {
+    "en": "Frostdragon Tyrant",
+    "ko": "프로스트 드래곤 엠페러",
+    "zh": "霜龙霸主",
+    "ja": "霜竜の覇者",
+    "es": "Tirano Dragón de Escarcha",
+    "pt": "Dragão de Gelo Tirano",
+    "tr": "Buz Ejderi Tiranı",
+    "ar": "طاغية تنين الصقيع",
+    "id": "Frostdragon Tyrant",
+    "de": "Frostdrachen-Tyrann",
+    "fr": "Tyran des Dragons Givrés",
+    "it": "Tiranno Drago del Gelo"
+   },
+   "guide": "frostdragon"
+  },
+  "treasure-hunt": {
+   "name": {
+    "en": "Treasure Hunt Drill & Frosty Fortune",
+    "ko": "보물찾기 훈련 & 서리 행운",
+    "zh": "寻宝演练与冰霜奇遇",
+    "ja": "トレジャーハント訓練＆フロスティフォーチュン",
+    "es": "Búsqueda del Tesoro y Fortuna Helada",
+    "pt": "Caça ao Tesouro e Fortuna Gelada",
+    "tr": "Hazine Avı Tatbikatı ve Buzul Şansı",
+    "ar": "تدريب البحث عن الكنز والحظ الجليدي",
+    "id": "Treasure Hunt Drill & Frosty Fortune",
+    "de": "Schatzsuche-Übung & Frostiges Glück",
+    "fr": "Chasse au Trésor & Frosty Fortune",
+    "it": "Caccia al Tesoro & Fortuna Gelida"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-25",
+     "2026-12-31"
+    ]
+   ],
+   "daily": {
+    "heal": "speedup",
+    "beast": "beasts",
+    "ekey": "epic",
+    "train": "troops"
+   },
+   "tip": {
+    "en": "Daily missions run through Dec 31",
+    "ko": "12월 31일까지 일일 임무 진행",
+    "zh": "每日任务持续至12月31日",
+    "ja": "デイリー任務は12月31日まで開催",
+    "es": "Misiones diarias activas hasta el 31 de diciembre",
+    "pt": "Missões diárias ativas até 31 de dezembro",
+    "tr": "Günlük görevler 31 Aralıka kadar devam eder",
+    "ar": "تستمر المهام اليومية حتى 31 ديسمبر",
+    "id": "Misi harian berlangsung hingga 31 Des",
+    "de": "Tagesmissionen laufen bis 31. Dezember",
+    "fr": "Missions quotidiennes jusqu'au 31 décembre",
+    "it": "Missioni giornaliere attive fino al 31 dicembre"
+   }
+  },
+  "sop-matchmaking": {
+   "name": {
+    "en": "State of Power: Matchmaking",
+    "ko": "최강 왕국: 매칭 단계",
+    "zh": "最强王国：匹配阶段",
+    "ja": "最強王国：マッチング",
+    "es": "Estado de Poder: Emparejamiento",
+    "pt": "Estado de Poder: Pareamento",
+    "tr": "Güç Eyaleti: Eşleştirme",
+    "ar": "ولاية القوة: التوفيق",
+    "id": "State of Power: Pencocokan",
+    "de": "State of Power: Matchmaking",
+    "fr": "État de Pouvoir : Matchmaking",
+    "it": "Stato di Potere: Abbinamento"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-26",
+     "2026-12-27"
+    ]
+   ],
+   "tip": {
+    "en": "Dec 26–27 Matchmaking — Preparation Phase follows!",
+    "ko": "12월 26–27일 매칭 — 이후 준비 단계 시작!",
+    "zh": "12月26–27日匹配 — 随后开启准备阶段！",
+    "ja": "12月26–27日マッチング — 準備フェーズが続きます！",
+    "es": "26–27 dic Emparejamiento — ¡Luego inicia la Fase de Preparación!",
+    "pt": "26–27 dez Pareamento — A Fase de Preparação vem logo depois!",
+    "tr": "26–27 Aralık Eşleştirme — Ardından Hazırlık Aşaması başlar!",
+    "ar": "26–27 ديسمبر التوفيق — تليها مرحلة التحضير!",
+    "id": "26–27 Des Pencocokan — Fase Persiapan menyusul!",
+    "de": "26.–27. Dez Matchmaking — danach startet die Vorbereitungsphase!",
+    "fr": "26–27 déc Matchmaking — la Phase de Préparation suit !",
+    "it": "26–27 dic Abbinamento — segue la Fase di Preparazione!"
+   }
+  },
+  "mercenary-prestige": {
+   "name": {
+    "en": "Mercenary Prestige",
+    "ko": "용병 명예",
+    "zh": "雇佣兵荣耀",
+    "ja": "傭兵の名誉",
+    "es": "Prestigio Mercenario",
+    "pt": "Prestígio Mercenário",
+    "tr": "Paralı Asker Prestiji",
+    "ar": "هيبة المرتزقة",
+    "id": "Mercenary Prestige",
+    "de": "Söldner-Prestige",
+    "fr": "Prestige Mercenaire",
+    "it": "Prestigio Mercenario"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-26",
+     "2026-12-28"
+    ]
+   ],
+   "tip": {
+    "en": "Dec 26–28 alliance rallies",
+    "ko": "12월 26–28일 연맹 집결 이벤트",
+    "zh": "12月26–28日联盟集结活动",
+    "ja": "12月26–28日 同盟集結イベント",
+    "es": "26–28 dic rallies de alianza",
+    "pt": "26–28 dez ralis da aliança",
+    "tr": "26–28 Aralık ittifak toplu saldırıları",
+    "ar": "26–28 ديسمبر حشود التحالف",
+    "id": "26–28 Des reli aliansi",
+    "de": "26.–28. Dez Allianz-Rallyes",
+    "fr": "26–28 déc ralliements d'alliance",
+    "it": "26–28 dic raduni di alleanza"
+   }
+  },
+  "hall-of-heroes": {
+   "name": {
+    "en": "Hall of Heroes",
+    "ko": "영웅의 전당",
+    "zh": "英雄殿堂",
+    "ja": "英雄の殿堂",
+    "es": "Salón de los Héroes",
+    "pt": "Salão dos Heróis",
+    "tr": "Kahramanlar Salonu",
+    "ar": "قاعة الأبطال",
+    "id": "Hall of Heroes",
+    "de": "Halle der Helden",
+    "fr": "Hall des Héros",
+    "it": "Sala degli Eroi"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-27",
+     "2026-12-29"
+    ]
+   ],
+   "tip": {
+    "en": "Dec 27–29 — Marks of Valor & Hero Shards",
+    "ko": "12월 27–29일 — 용맹의 증표 및 영웅 조각",
+    "zh": "12月27–29日 — 勇者印记与英雄碎片",
+    "ja": "12月27–29日 — 勇気の証＆英雄の欠片",
+    "es": "27–29 dic — Marcas de Valor y Fragmentos de Héroe",
+    "pt": "27–29 dez — Marcas de Valor e Fragmentos de Herói",
+    "tr": "27–29 Aralık — Cesaret İşaretleri ve Kahraman Parçaları",
+    "ar": "27–29 ديسمبر — علامات الشجاعة وشظايا الأبطال",
+    "id": "27–29 Des — Tanda Keberanian & Pecahan Pahlawan",
+    "de": "27.–29. Dez — Zeichen der Tapferkeit & Heldensplitter",
+    "fr": "27–29 déc — Marques de Valeur & Éclats de Héros",
+    "it": "27–29 dic — Marchi del Valore e Frammenti Eroe"
+   }
+  },
+  "flame-and-fangs": {
+   "name": {
+    "en": "Flame and Fangs",
+    "ko": "화염과 송곳니",
+    "zh": "烈焰与獠牙",
+    "ja": "炎と牙",
+    "es": "Llama y Colmillos",
+    "pt": "Chama e Presas",
+    "tr": "Alev ve Dişler",
+    "ar": "اللهب والأنياب",
+    "id": "Flame and Fangs",
+    "de": "Flamme und Reißzähne",
+    "fr": "Flamme et Crocs",
+    "it": "Fiamma e Zanne"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-28",
+     "2026-12-29"
+    ]
+   ],
+   "tip": {
+    "en": "Dec 28–29 — Fire Crystal Mines & Lighthouses",
+    "ko": "12월 28–29일 — 불의 수정 광산 및 등대",
+    "zh": "12月28–29日 — 火晶矿与灯塔任务",
+    "ja": "12月28–29日 — 火晶鉱山＆灯台",
+    "es": "28–29 dic — Minas de Cristal de Fuego y Faros",
+    "pt": "28–29 dez — Minas de Cristal de Fogo e Faróis",
+    "tr": "28–29 Aralık — Ateş Kristali Madenleri ve Fenerler",
+    "ar": "28–29 ديسمبر — مناجم كريستال النار والمنارات",
+    "id": "28–29 Des — Tambang Kristal Api & Mercusuar",
+    "de": "28.–29. Dez — Feuerkristallminen & Leuchttürme",
+    "fr": "28–29 déc — Mines de Cristal de Feu & Phares",
+    "it": "28–29 dic — Miniere di Cristallo di Fuoco e Fari"
+   },
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "beast"
+    ]
+   }
+  },
+  "lucky-wheel": {
+   "name": {
+    "en": "Lucky Wheel",
+    "ko": "행운의 룰렛",
+    "zh": "幸运转盘",
+    "ja": "ラッキールーレット",
+    "es": "Ruleta de la Suerte",
+    "pt": "Roda da Sorte",
+    "tr": "Şans Çarkı",
+    "ar": "عجلة الحظ",
+    "id": "Lucky Wheel",
+    "de": "Glücksrad",
+    "fr": "Roue de la Chance",
+    "it": "Ruota della Fortuna"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-29",
+     "2026-12-31"
+    ]
+   ],
+   "tip": {
+    "en": "Dec 29–31 — Spend saved Gems for Hero Shards",
+    "ko": "12월 29–31일 — 모아둔 보석으로 영웅 조각 획득",
+    "zh": "12月29–31日 — 消耗囤积钻石获取英雄碎片",
+    "ja": "12月29–31日 — 貯めたダイヤで英雄の欠片を獲得",
+    "es": "29–31 dic — Gasta Gemas guardadas en Fragmentos de Héroe",
+    "pt": "29–31 dez — Gaste Gemas salvas em Fragmentos de Herói",
+    "tr": "29–31 Aralık — Kahraman Parçaları için biriktirilen Elmasları harcayın",
+    "ar": "29–31 ديسمبر — أنفق الجواهر المدخرة لشظايا الأبطال",
+    "id": "29–31 Des — Gunakan Permata untuk Pecahan Pahlawan",
+    "de": "29.–31. Dez — Gesparte Edelsteine für Heldensplitter nutzen",
+    "fr": "29–31 déc — Dépensez vos Gemmes pour des Éclats de Héros",
+    "it": "29–31 dic — Spendi le Gemme salvate per Frammenti Eroe"
+   }
+  },
+  "nearby-beasts": {
+   "name": {
+    "en": "Defeat Nearby Beasts",
+    "ko": "주변 야수 처치",
+    "zh": "击败附近野兽",
+    "ja": "周辺の野獣討伐",
+    "es": "Derrotar Bestias Cercanas",
+    "pt": "Derrotar Feras Próximas",
+    "tr": "Yakındaki Canavarları Yen",
+    "ar": "هزيمة الوحوش القريبة",
+    "id": "Kalahkan Monster Sekitar",
+    "de": "Bestien besiegen",
+    "fr": "Vaincre les Bêtes",
+    "it": "Sconfiggi Bestie Vicine"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-29",
+     "2026-12-30"
+    ]
+   ],
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "beast"
+    ]
+   }
+  },
+  "emporium-of-enigma": {
+   "name": {
+    "en": "Frosty Fortune & Emporium of Enigma",
+    "ko": "서리 행운 & 수수께끼 상점",
+    "zh": "冰霜奇遇与谜境商店",
+    "ja": "フロスティフォーチュン＆エニグマ商店",
+    "es": "Fortuna Helada y Emporio del Enigma",
+    "pt": "Fortuna Gelada e Empório do Enigma",
+    "tr": "Buzul Şansı ve Enigma Mağazası",
+    "ar": "الحظ الجليدي ومتجر اللغز",
+    "id": "Frosty Fortune & Emporium of Enigma",
+    "de": "Frostiges Glück & Enigma-Emporium",
+    "fr": "Frosty Fortune & Emporium of Enigma",
+    "it": "Fortuna Gelida & Emporio dell'Enigma"
+   },
+   "by": "alliance",
+   "runs": [
+    [
+     "2026-12-25",
+     "2027-01-01"
+    ]
+   ]
+  }
+ },
+ "guides": {
+  "winter-festivities": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Earn Ice Orbs from the other holiday events, drop them in Penguin Park for Penguin Coins, then spend the coins in the Penguin Shop.",
+     "ko": "다른 겨울 이벤트에서 얼음 수정구를 모아 펭귄의 신기한 놀이터에서 떨어뜨려 펭귄 코인을 얻고, 펭귄 상회에서 사용하세요.",
+     "zh": "从其他节日活动获得冰晶球，在企鹅奇幻乐园投放换取企鹅币，再到企鹅商会消费。",
+     "ja": "他の冬イベントでアイスボールを集め、ペンギンランドで落としてペンギンコインを獲得し、ペンギン商会で使いましょう。",
+     "es": "Consigue Orbes de hielo en los demás eventos navideños, suéltalos en el Parque de pingüinos para ganar Monedas de pingüino y gástalas en la Tienda de pingüinos.",
+     "pt": "Ganhe Orbes de Gelo nos outros eventos festivos, solte-os no Parque do Pinguim para obter Moedas do Pinguim e gaste-as na Loja do Pinguim.",
+     "tr": "Diğer tatil etkinliklerinden Buz Küresi kazanın, Penguen Parkı'nda bırakıp Penguen Parası alın ve Penguen Dükkanı'nda harcayın.",
+     "ar": "اجمع الكرات الجليدية من فعاليات العيد الأخرى، وأسقطها في حديقة البطريق لتحصل على عملات البطريق، ثم أنفقها في متجر البطريق.",
+     "id": "Kumpulkan Bola Es dari acara liburan lainnya, jatuhkan di Taman Penguin untuk Koin Penguin, lalu belanjakan di Toko Penguin.",
+     "de": "Sammle Eiskugeln in den anderen Feiertags-Events, wirf sie im Pinguin Park für Pinguin-Münzen ab und gib die Münzen im Pinguin-Laden aus.",
+     "fr": "Gagnez des Orbes de glace dans les autres événements de fête, lâchez-les au Parc de Manchot pour obtenir des Pièces du manchot, puis dépensez-les au Magasin du manchot.",
+     "it": "Ottieni Sfere di Ghiaccio dagli altri eventi festivi, lasciale cadere nel Parco Pinguini per avere Monete Pinguino e spendile nel Negozio Pinguini."
+    },
+    {
+     "en": "The Penguin Shop stays open one day after the other festival events close.",
+     "ko": "펭귄 상회는 다른 축제 이벤트가 끝난 뒤 하루 더 열려 있습니다.",
+     "zh": "企鹅商会在其他庆典活动结束后会多开放一天。",
+     "ja": "ペンギン商会は、他の祭典イベントの終了後も1日長く開いています。",
+     "es": "La Tienda de pingüinos sigue abierta un día después de que cierran los demás eventos.",
+     "pt": "A Loja do Pinguim fica aberta um dia a mais que os outros eventos do festival.",
+     "tr": "Penguen Dükkanı, diğer şenlik etkinlikleri kapandıktan sonra bir gün daha açık kalır.",
+     "ar": "يبقى متجر البطريق مفتوحاً يوماً إضافياً بعد انتهاء فعاليات المهرجان الأخرى.",
+     "id": "Toko Penguin tetap buka satu hari setelah acara festival lainnya berakhir.",
+     "de": "Der Pinguin-Laden bleibt einen Tag länger offen als die anderen Festival-Events.",
+     "fr": "Le Magasin du manchot reste ouvert un jour de plus que les autres événements.",
+     "it": "Il Negozio Pinguini resta aperto un giorno in più rispetto agli altri eventi del festival."
+    },
+    {
+     "en": "A free player can make about 87 drops over the whole event, worth about 7,600 Penguin Coins.",
+     "ko": "무과금 플레이어는 이벤트 전체에서 약 87번 떨어뜨려 펭귄 코인 약 7,600개를 얻을 수 있습니다.",
+     "zh": "免费玩家整个活动约可投放87次，约得7,600企鹅币。",
+     "ja": "無課金プレイヤーは期間中に約87回落とせ、約7,600ペンギンコインになります。",
+     "es": "Un jugador gratuito puede soltar unos 87 orbes en todo el evento, unas 7600 Monedas de pingüino.",
+     "pt": "Um jogador gratuito consegue cerca de 87 lançamentos em todo o evento, cerca de 7.600 Moedas do Pinguim.",
+     "tr": "Ücretsiz bir oyuncu etkinlik boyunca yaklaşık 87 küre bırakabilir; bu yaklaşık 7.600 Penguen Parası eder.",
+     "ar": "يستطيع اللاعب المجاني إسقاط نحو 87 كرة طوال الفعالية، أي نحو 7,600 من عملات البطريق.",
+     "id": "Pemain gratis bisa menjatuhkan sekitar 87 bola selama acara, senilai sekitar 7.600 Koin Penguin.",
+     "de": "Ohne Käufe sind im ganzen Event etwa 87 Abwürfe möglich, also rund 7.600 Pinguin-Münzen.",
+     "fr": "Un joueur gratuit peut faire environ 87 lâchers sur tout l’événement, soit environ 7 600 Pièces du manchot.",
+     "it": "Un giocatore gratuito può fare circa 87 lanci in tutto l'evento, pari a circa 7.600 Monete Pinguino."
+    }
+   ]
+  },
+  "penguin-park": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "All three penguins have the same odds: 10 coins 48%, 70 coins 28%, 130 coins 20%, 500 coins 4%. That averages about 70 coins per orb.",
+     "ko": "세 펭귄의 확률은 모두 같습니다: 10코인 48%, 70코인 28%, 130코인 20%, 500코인 4%. 수정구 1개당 평균 약 70코인입니다.",
+     "zh": "三只企鹅概率相同：10币48%、70币28%、130币20%、500币4%，平均每球约70币。",
+     "ja": "3羽の確率は同じです：10コイン48%、70コイン28%、130コイン20%、500コイン4%。1個あたり平均約70コインです。",
+     "es": "Los tres pingüinos tienen las mismas probabilidades: 10 monedas 48%, 70 monedas 28%, 130 monedas 20%, 500 monedas 4%. La media es de unas 70 por orbe.",
+     "pt": "Os três pinguins têm as mesmas chances: 10 moedas 48%, 70 moedas 28%, 130 moedas 20%, 500 moedas 4%. A média é de cerca de 70 por orbe.",
+     "tr": "Üç penguenin de olasılığı aynıdır: 10 para %48, 70 para %28, 130 para %20, 500 para %4. Küre başına ortalama yaklaşık 70 para.",
+     "ar": "احتمالات البطاريق الثلاثة متساوية: 10 عملات 48%، و70 عملة 28%، و130 عملة 20%، و500 عملة 4%. المتوسط نحو 70 عملة لكل كرة.",
+     "id": "Ketiga penguin punya peluang yang sama: 10 koin 48%, 70 koin 28%, 130 koin 20%, 500 koin 4%. Rata-rata sekitar 70 koin per bola.",
+     "de": "Alle drei Pinguine haben dieselben Chancen: 10 Münzen 48 %, 70 Münzen 28 %, 130 Münzen 20 %, 500 Münzen 4 %. Das sind im Schnitt etwa 70 pro Kugel.",
+     "fr": "Les trois manchots ont les mêmes chances : 10 pièces 48 %, 70 pièces 28 %, 130 pièces 20 %, 500 pièces 4 %. Soit environ 70 par orbe en moyenne.",
+     "it": "I tre pinguini hanno le stesse probabilità: 10 monete 48%, 70 monete 28%, 130 monete 20%, 500 monete 4%. In media circa 70 per sfera."
+    },
+    {
+     "en": "The first drop each day is free. Use every orb: leftovers turn into basic supply chests when the park closes.",
+     "ko": "매일 첫 번째는 무료입니다. 남은 수정구는 놀이터가 닫히면 기본 보급 상자로 바뀌므로 모두 사용하세요.",
+     "zh": "每天首次投放免费。请用完所有冰晶球：乐园关闭后剩余的会变成普通补给箱。",
+     "ja": "毎日最初の1回は無料です。残ったアイスボールは終了時に通常の補給箱に変わるため、使い切りましょう。",
+     "es": "El primer lanzamiento de cada día es gratis. Usa todos los orbes: los que sobren se convierten en cofres básicos al cerrar el parque.",
+     "pt": "O primeiro lançamento do dia é grátis. Use todos os orbes: os que sobrarem viram baús básicos quando o parque fechar.",
+     "tr": "Her gün ilk bırakış ücretsizdir. Tüm küreleri kullanın: park kapanınca kalanlar temel erzak sandığına dönüşür.",
+     "ar": "أول إسقاط كل يوم مجاني. استخدم كل الكرات، فالمتبقي يتحول إلى صناديق إمداد عادية عند إغلاق الحديقة.",
+     "id": "Lemparan pertama setiap hari gratis. Pakai semua bola: sisanya berubah menjadi peti pasokan biasa saat taman tutup.",
+     "de": "Der erste Abwurf am Tag ist gratis. Nutze alle Kugeln: Reste werden beim Schließen des Parks zu einfachen Vorratstruhen.",
+     "fr": "Le premier lâcher de chaque jour est gratuit. Utilisez toutes les orbes : le reste devient des coffres de base à la fermeture du parc.",
+     "it": "Il primo lancio di ogni giorno è gratuito. Usa tutte le sfere: quelle rimaste diventano casse di rifornimenti base alla chiusura."
+    }
+   ]
+  },
+  "penguin-shop": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Our state is old enough to see Charm Secrets (400 coins each, up to 100). They are the best value, so buy them first.",
+     "ko": "우리 왕국은 보석 비전(개당 400코인, 최대 100개)이 나올 만큼 오래됐습니다. 가성비가 가장 좋으니 먼저 구매하세요.",
+     "zh": "本区开服时间已够久，可购买宝石秘典（每个400币，上限100）。性价比最高，请优先购买。",
+     "ja": "この王国は宝石秘典（1個400コイン、上限100個）が並ぶ日数に達しています。最もお得なので最初に買いましょう。",
+     "es": "Nuestra región ya tiene edad para ver Secretos de talismán (400 monedas cada uno, hasta 100). Son la mejor compra: cómpralos primero.",
+     "pt": "Nosso estado já tem idade para ver Segredos do Talismã (400 moedas cada, até 100). São o melhor valor, então compre-os primeiro.",
+     "tr": "Eyaletimiz Tılsım Sırlarını görecek kadar eski (tanesi 400 para, en fazla 100). En kârlı seçim budur, önce bunları alın.",
+     "ar": "ولايتنا قديمة بما يكفي لظهور أسرار التميمة (400 عملة للواحد، حتى 100). هي الأفضل قيمة، فاشترها أولاً.",
+     "id": "State kita sudah cukup lama untuk melihat Charm Secret (400 koin per buah, maksimal 100). Nilainya terbaik, jadi beli lebih dulu.",
+     "de": "Unser State ist alt genug für Talisman-Geheimnisse (je 400 Münzen, bis zu 100). Sie haben den besten Wert, also zuerst kaufen.",
+     "fr": "Notre État est assez ancien pour voir les Secrets de Talisman (400 pièces chacun, jusqu’à 100). C’est le meilleur rapport : achetez-les en premier.",
+     "it": "Il nostro Stato è abbastanza vecchio per vedere i Segreti del Talismano (400 monete l'uno, fino a 100). Hanno il valore migliore: comprali per primi."
+    },
+    {
+     "en": "Then buy the 10 daily Lucky Hero Gear Chests at 50 coins each.",
+     "ko": "그다음 매일 10개까지 행운의 영웅 장비 상자(개당 50코인)를 구매하세요.",
+     "zh": "然后购买每日10个幸运英雄装备箱，每个50币。",
+     "ja": "次に、1日10個まで買えるラッキー英雄装備箱（1個50コイン）を買いましょう。",
+     "es": "Después compra los 10 Cofres de equipo de héroe de la suerte diarios, a 50 monedas cada uno.",
+     "pt": "Depois compre os 10 Baús da Sorte de Equipamento de Herói diários, a 50 moedas cada.",
+     "tr": "Ardından tanesi 50 paradan günlük 10 Şanslı Kahraman Ekipmanı Sandığını alın.",
+     "ar": "ثم اشترِ صناديق عتاد البطل المحظوظة الـ10 اليومية بسعر 50 عملة للواحد.",
+     "id": "Lalu beli 10 Lucky Hero Gear Chest harian seharga 50 koin per buah.",
+     "de": "Danach täglich die 10 Glücks-Heldenausrüstungstruhen für je 50 Münzen kaufen.",
+     "fr": "Achetez ensuite les 10 Coffres chanceux d’équipement de héros quotidiens, à 50 pièces chacun.",
+     "it": "Poi compra ogni giorno i 10 Forzieri Fortunati Equipaggiamento Eroe a 50 monete l'uno."
+    },
+    {
+     "en": "Spend every coin before the shop closes. Leftover coins turn into meat.",
+     "ko": "상점이 닫히기 전에 코인을 모두 사용하세요. 남은 코인은 고기로 바뀝니다.",
+     "zh": "请在商店关闭前花完所有企鹅币，剩余的会变成肉。",
+     "ja": "閉店前にコインを使い切りましょう。残ったコインは肉に変わります。",
+     "es": "Gasta todas las monedas antes de que cierre la tienda. Las que sobren se convierten en carne.",
+     "pt": "Gaste todas as moedas antes de a loja fechar. As que sobrarem viram carne.",
+     "tr": "Dükkan kapanmadan tüm paraları harcayın. Kalan paralar ete dönüşür.",
+     "ar": "أنفق كل العملات قبل إغلاق المتجر، فالمتبقي يتحول إلى لحم.",
+     "id": "Habiskan semua koin sebelum toko tutup. Sisa koin berubah menjadi daging.",
+     "de": "Gib alle Münzen aus, bevor der Laden schließt. Übrige Münzen werden zu Fleisch.",
+     "fr": "Dépensez toutes vos pièces avant la fermeture. Le reste devient de la viande.",
+     "it": "Spendi tutte le monete prima della chiusura. Quelle rimaste diventano carne."
+    }
+   ]
+  },
+  "chiefs-of-wintertide": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "There are 7 stages of one day each. Every stage has 5 point targets, and each target pays 1 Ice Orb.",
+     "ko": "하루씩 진행되는 7개 단계가 있습니다. 단계마다 목표 점수가 5개 있고, 목표마다 얼음 수정구 1개를 받습니다.",
+     "zh": "共7个阶段，每个阶段一天。每阶段有5个积分目标，每个目标奖励1颗冰晶球。",
+     "ja": "1日ずつの全7ステージです。各ステージに5つのポイント目標があり、目標ごとにアイスボールを1個もらえます。",
+     "es": "Hay 7 etapas de un día. Cada etapa tiene 5 metas de puntos y cada meta da 1 Orbe de hielo.",
+     "pt": "São 7 fases de um dia. Cada fase tem 5 metas de pontos, e cada meta dá 1 Orbe de Gelo.",
+     "tr": "Her biri bir gün süren 7 aşama vardır. Her aşamada 5 puan hedefi bulunur ve her hedef 1 Buz Küresi verir.",
+     "ar": "هناك 7 مراحل، كل منها يوم واحد. لكل مرحلة 5 أهداف نقاط، وكل هدف يمنح كرة جليدية واحدة.",
+     "id": "Ada 7 tahap, masing-masing satu hari. Setiap tahap punya 5 target poin, dan tiap target memberi 1 Bola Es.",
+     "de": "Es gibt 7 Phasen zu je einem Tag. Jede hat 5 Punkteziele, und jedes Ziel bringt 1 Eiskugel.",
+     "fr": "Il y a 7 étapes d’un jour. Chaque étape a 5 objectifs de points, et chaque objectif rapporte 1 Orbe de glace.",
+     "it": "Ci sono 7 fasi di un giorno. Ogni fase ha 5 obiettivi di punti e ogni obiettivo dà 1 Sfera di Ghiaccio."
+    },
+    {
+     "en": "40,000,000 total points earns the permanent Dream Express Name Card. Gem speedups do not count.",
+     "ko": "총 40,000,000점을 달성하면 영구 Dream Express 이름표를 받습니다. 보석으로 단축한 시간은 인정되지 않습니다.",
+     "zh": "总积分达到40,000,000可获得永久 Dream Express 名牌。钻石加速不计分。",
+     "ja": "合計40,000,000ポイントで永久の Dream Express ネームカードを獲得できます。ダイヤでの加速は対象外です。",
+     "es": "Con 40 000 000 de puntos totales obtienes la tarjeta de nombre permanente Dream Express. Acelerar con Gemas no cuenta.",
+     "pt": "Com 40.000.000 de pontos totais você ganha o cartão de nome permanente Dream Express. Acelerar com gemas não conta.",
+     "tr": "Toplam 40.000.000 puan kalıcı Dream Express İsim Kartını kazandırır. Elmasla hızlandırma sayılmaz.",
+     "ar": "مجموع 40,000,000 نقطة يمنح بطاقة اسم Dream Express الدائمة. التسريع بالجواهر لا يُحتسب.",
+     "id": "Total 40.000.000 poin memberi Kartu Nama Dream Express permanen. Percepatan dengan permata tidak dihitung.",
+     "de": "40.000.000 Gesamtpunkte bringen die dauerhafte Dream-Express-Namenskarte. Beschleunigen mit Edelsteinen zählt nicht.",
+     "fr": "40 000 000 de points au total donnent la carte de nom permanente Dream Express. Accélérer avec des gemmes ne compte pas.",
+     "it": "40.000.000 di punti totali danno la Targhetta permanente Dream Express. Le accelerazioni con gemme non contano."
+    }
+   ]
+  },
+  "ice-bomb-frenzy": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Six daily missions reset at 00:00 UTC. Logging in, using 1,000 minutes of speedups and defeating 10 beasts pay 1 Ice Orb each.",
+     "ko": "일일 임무 6개가 00:00 UTC에 초기화됩니다. 로그인, 가속 1,000분 사용, 야수 10마리 처치는 각각 얼음 수정구 1개를 줍니다.",
+     "zh": "六个每日任务在 00:00 UTC 重置。登录、使用1,000分钟加速、击败10只野兽各奖励1颗冰晶球。",
+     "ja": "6つのデイリーミッションは 00:00 UTC にリセットされます。ログイン、加速1,000分使用、野獣10体討伐でアイスボールが1個ずつもらえます。",
+     "es": "Seis misiones diarias se reinician a las 00:00 UTC. Iniciar sesión, usar 1000 minutos de aceleradores y derrotar 10 bestias dan 1 Orbe de hielo cada una.",
+     "pt": "Seis missões diárias reiniciam às 00:00 UTC. Entrar no jogo, usar 1.000 minutos de aceleradores e derrotar 10 feras dão 1 Orbe de Gelo cada.",
+     "tr": "Altı günlük görev 00:00 UTC'de sıfırlanır. Giriş yapmak, 1.000 dakika hızlandırma kullanmak ve 10 canavar yenmek 1'er Buz Küresi verir.",
+     "ar": "ست مهام يومية تتجدد عند 00:00 UTC. تسجيل الدخول واستخدام 1,000 دقيقة تسريع وهزيمة 10 وحوش تمنح كل منها كرة جليدية.",
+     "id": "Enam misi harian direset pukul 00:00 UTC. Masuk, memakai 1.000 menit percepatan, dan mengalahkan 10 monster masing-masing memberi 1 Bola Es.",
+     "de": "Sechs Tagesmissionen, Reset um 00:00 UTC. Anmelden, 1.000 Minuten Beschleunigung nutzen und 10 Bestien besiegen bringen je 1 Eiskugel.",
+     "fr": "Six missions quotidiennes, réinitialisées à 00:00 UTC. Se connecter, utiliser 1 000 minutes d’accélérateurs et vaincre 10 bêtes donnent 1 Orbe de glace chacune.",
+     "it": "Sei missioni giornaliere si azzerano alle 00:00 UTC. Accedere, usare 1.000 minuti di acceleratori e sconfiggere 10 bestie danno 1 Sfera di Ghiaccio ciascuna."
+    },
+    {
+     "en": "The other three are 2 Epic Recruitments, 5 Intel Missions, and 30,000 Troop Power trained or promoted.",
+     "ko": "나머지 세 임무는 에픽 모집 2회, 정보 임무 5회, 병력 훈련 또는 승급으로 전투력 30,000입니다.",
+     "zh": "另外三个是：史诗招募2次、情报任务5次、训练或晋升部队提升30,000战力。",
+     "ja": "残りの3つは、エピック募集2回、情報ミッション5回、兵士の訓練・昇格で戦力30,000です。",
+     "es": "Las otras tres son 2 Reclutamientos épicos, 5 Misiones de Inteligencia y 30 000 de Poder de Tropas entrenando o ascendiendo.",
+     "pt": "As outras três são 2 Recrutamentos Épicos, 5 Missões de Inteligência e 30.000 de Poder de Tropas treinando ou promovendo.",
+     "tr": "Diğer üçü: 2 Epik Alım, 5 İstihbarat Görevi ve eğitim ya da terfiyle 30.000 Birlik Gücü.",
+     "ar": "الثلاث الأخرى: تجنيدان ملحميان، و5 مهام استخبارات، و30,000 قوة قوات بالتدريب أو الترقية.",
+     "id": "Tiga lainnya: 2 Rekrutmen Epik, 5 Misi Intel, dan 30.000 Kekuatan Pasukan dari latihan atau promosi.",
+     "de": "Die anderen drei: 2 epische Rekrutierungen, 5 Geheimdienst-Missionen und 30.000 Truppenkraft durch Ausbilden oder Befördern.",
+     "fr": "Les trois autres : 2 recrutements épiques, 5 missions de renseignement et 30 000 de Puissance des troupes par entraînement ou promotion.",
+     "it": "Le altre tre: 2 Reclutamenti Epici, 5 Missioni Intelligence e 30.000 Potere Truppe addestrando o promuovendo."
+    }
+   ]
+  },
+  "lost-loot": {
+   "url": "https://wosguru.com/winter-festivities",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Earn 30 Snow Shovels a day: 10 for logging in, 10 for a Polar Terror rally, and 10 for 30,000 Troop Power trained or promoted.",
+     "ko": "하루에 눈삽 30개를 얻으세요: 로그인 10개, 빙원 괴수 집결 10개, 병력 훈련 또는 승급 전투력 30,000 달성 10개.",
+     "zh": "每天可得30把雪铲：登录10把、集结冰原巨兽10把、训练或晋升部队提升30,000战力10把。",
+     "ja": "1日にスコップを30個入手できます：ログインで10、氷原の巨獣の集結で10、兵士の訓練・昇格で戦力30,000達成で10。",
+     "es": "Consigue 30 Palas de nieve al día: 10 por iniciar sesión, 10 por una reunión contra el Terror Polar y 10 por 30 000 de Poder de Tropas.",
+     "pt": "Ganhe 30 Pás de Neve por dia: 10 ao entrar, 10 por um rally contra o Terror Polar e 10 por 30.000 de Poder de Tropas.",
+     "tr": "Günde 30 Kar Küreği kazanın: giriş için 10, Kutup Dehşeti rallisi için 10, 30.000 Birlik Gücü için 10.",
+     "ar": "احصل على 30 مجرفة ثلج يومياً: 10 لتسجيل الدخول، و10 لحشد على الوحش القطبي، و10 مقابل 30,000 قوة قوات.",
+     "id": "Dapatkan 30 Sekop Salju per hari: 10 untuk masuk, 10 untuk rally Polar Terror, dan 10 untuk 30.000 Kekuatan Pasukan.",
+     "de": "Täglich 30 Schneeschaufeln: 10 fürs Anmelden, 10 für eine Polar-Terror-Rally und 10 für 30.000 Truppenkraft.",
+     "fr": "Gagnez 30 Pelles à neige par jour : 10 pour la connexion, 10 pour un ralliement contre la Terreur Polaire et 10 pour 30 000 de Puissance des troupes.",
+     "it": "Ottieni 30 Pale da Neve al giorno: 10 per l'accesso, 10 per un raduno contro il Terrore Polare e 10 per 30.000 Potere Truppe."
+    },
+    {
+     "en": "A tile under ice costs 2 shovels instead of 1. Use every shovel before the event ends.",
+     "ko": "얼음이 덮인 칸은 눈삽 1개가 아니라 2개가 듭니다. 이벤트가 끝나기 전에 모두 사용하세요.",
+     "zh": "冰下的格子需要2把雪铲而不是1把。请在活动结束前用完。",
+     "ja": "氷の下のマスはスコップが1個ではなく2個必要です。終了前に使い切りましょう。",
+     "es": "Una casilla con hielo cuesta 2 palas en lugar de 1. Úsalas todas antes de que termine el evento.",
+     "pt": "Um bloco com gelo custa 2 pás em vez de 1. Use todas antes do fim do evento.",
+     "tr": "Buz altındaki kare 1 yerine 2 kürek ister. Etkinlik bitmeden hepsini kullanın.",
+     "ar": "المربع المغطى بالجليد يكلف مجرفتين بدل واحدة. استخدم كل المجارف قبل انتهاء الفعالية.",
+     "id": "Petak berlapis es butuh 2 sekop, bukan 1. Pakai semua sekop sebelum acara berakhir.",
+     "de": "Ein Feld unter Eis kostet 2 Schaufeln statt 1. Nutze alle Schaufeln vor dem Ende.",
+     "fr": "Une case sous la glace coûte 2 pelles au lieu de 1. Utilisez-les toutes avant la fin.",
+     "it": "Una casella ghiacciata costa 2 pale invece di 1. Usale tutte prima della fine."
+    }
+   ]
+  },
+  "mobilization": {
+   "url": "https://wosguru.com/alliance-mobilization",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "The first exclusive mission you complete each day pays 200%, and the others pay 120%. Put the 200% on your most expensive mission.",
+     "ko": "매일 처음 완료하는 전용 임무는 200%, 나머지는 120%를 줍니다. 200%는 가장 비싼 임무에 쓰세요.",
+     "zh": "每天完成的第一个专属任务获得200%积分，其余为120%。请把200%用在最贵的任务上。",
+     "ja": "毎日最初に完了した専用ミッションは200%、それ以外は120%です。200%は最も高価なミッションに使いましょう。",
+     "es": "La primera misión exclusiva que completas cada día paga el 200% y las demás el 120%. Usa el 200% en la misión más cara.",
+     "pt": "A primeira missão exclusiva concluída no dia paga 200% e as outras pagam 120%. Use os 200% na missão mais cara.",
+     "tr": "Her gün tamamladığınız ilk özel görev %200, diğerleri %120 verir. %200'ü en pahalı göreve kullanın.",
+     "ar": "أول مهمة حصرية تكملها كل يوم تمنح 200%، والبقية 120%. اجعل 200% لأغلى مهمة.",
+     "id": "Misi eksklusif pertama yang selesai tiap hari memberi 200%, lainnya 120%. Pakai 200% untuk misi termahal.",
+     "de": "Die erste exklusive Mission am Tag zahlt 200 %, die anderen 120 %. Nutze die 200 % für deine teuerste Mission.",
+     "fr": "La première mission exclusive terminée chaque jour rapporte 200 %, les autres 120 %. Gardez les 200 % pour la mission la plus coûteuse.",
+     "it": "La prima missione esclusiva completata ogni giorno paga il 200%, le altre il 120%. Usa il 200% per la missione più costosa."
+    },
+    {
+     "en": "Refreshing an exclusive mission is free. Keep refreshing until it matches resources you already have.",
+     "ko": "전용 임무 새로고침은 무료입니다. 이미 가진 자원에 맞는 임무가 나올 때까지 새로고침하세요.",
+     "zh": "刷新专属任务是免费的。请一直刷新，直到匹配你已有的资源。",
+     "ja": "専用ミッションの更新は無料です。手持ちの資源に合うものが出るまで更新しましょう。",
+     "es": "Actualizar una misión exclusiva es gratis. Hazlo hasta que coincida con recursos que ya tienes.",
+     "pt": "Atualizar uma missão exclusiva é grátis. Atualize até combinar com recursos que você já tem.",
+     "tr": "Özel görevi yenilemek ücretsizdir. Elinizdeki kaynaklara uyana kadar yenileyin.",
+     "ar": "تحديث المهمة الحصرية مجاني. استمر في التحديث حتى تناسب موارد لديك.",
+     "id": "Menyegarkan misi eksklusif gratis. Ulangi sampai cocok dengan sumber daya yang sudah dimiliki.",
+     "de": "Exklusive Missionen kannst du kostenlos neu würfeln, bis eine zu deinen vorhandenen Ressourcen passt.",
+     "fr": "Actualiser une mission exclusive est gratuit. Recommencez jusqu’à ce qu’elle corresponde à vos ressources.",
+     "it": "Aggiornare una missione esclusiva è gratis. Continua finché corrisponde a risorse che hai già."
+    },
+    {
+     "en": "Do not change alliance during the season, or you lose the alliance rewards.",
+     "ko": "시즌 중에는 연맹을 옮기지 마세요. 연맹 보상을 잃습니다.",
+     "zh": "赛季期间不要更换联盟，否则会失去联盟奖励。",
+     "ja": "シーズン中に同盟を移らないでください。同盟報酬を失います。",
+     "es": "No cambies de alianza durante la temporada o perderás las recompensas de alianza.",
+     "pt": "Não troque de aliança durante a temporada ou você perde as recompensas da aliança.",
+     "tr": "Sezon sırasında ittifak değiştirmeyin, yoksa ittifak ödüllerini kaybedersiniz.",
+     "ar": "لا تغيّر تحالفك خلال الموسم وإلا خسرت مكافآت التحالف.",
+     "id": "Jangan pindah aliansi selama musim, atau hadiah aliansi hilang.",
+     "de": "Wechsle während der Saison nicht die Allianz, sonst verlierst du die Allianzbelohnungen.",
+     "fr": "Ne changez pas d’alliance pendant la saison, sinon vous perdez les récompenses d’alliance.",
+     "it": "Non cambiare alleanza durante la stagione o perdi le ricompense dell'alleanza."
+    }
+   ]
+  },
+  "svs": {
+   "url": "https://wosguru.com/svs",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Each resource scores only on its listed days. Save it for one of those days.",
+     "ko": "각 자원은 표시된 날에만 점수를 줍니다. 그날까지 아끼세요.",
+     "zh": "每种资源只在标明的日子计分，请留到那天使用。",
+     "ja": "各資源は表示された日にだけポイントになります。その日まで温存しましょう。",
+     "es": "Cada recurso solo puntúa en los días indicados. Guárdalo para uno de esos días.",
+     "pt": "Cada recurso só pontua nos dias indicados. Guarde-o para um desses dias.",
+     "tr": "Her kaynak yalnızca belirtilen günlerde puan verir. O günlere saklayın.",
+     "ar": "كل مورد يُحتسب فقط في أيامه المحددة. احتفظ به لأحد تلك الأيام.",
+     "id": "Setiap sumber daya hanya memberi poin pada hari yang tercantum. Simpan untuk hari itu.",
+     "de": "Jede Ressource zählt nur an den genannten Tagen. Spare sie für einen dieser Tage.",
+     "fr": "Chaque ressource ne compte que les jours indiqués. Gardez-la pour l’un de ces jours.",
+     "it": "Ogni risorsa dà punti solo nei giorni indicati. Conservala per uno di quei giorni."
+    },
+    {
+     "en": "Win Preparation first: the castle battle is fought in the state that lost it.",
+     "ko": "먼저 준비 단계에서 이기세요. 캐슬 전투는 준비 단계에서 진 왕국에서 열립니다.",
+     "zh": "先赢下准备阶段：王城战在准备阶段落败的一方进行。",
+     "ja": "まず準備フェーズに勝ちましょう。城の戦いは準備フェーズに負けた王国で行われます。",
+     "es": "Gana primero la Preparación: la batalla del castillo se libra en la región que la perdió.",
+     "pt": "Vença primeiro a Preparação: a batalha do castelo acontece no estado que a perdeu.",
+     "tr": "Önce Hazırlığı kazanın: kale muharebesi hazırlığı kaybeden eyalette yapılır.",
+     "ar": "افز بمرحلة التحضير أولاً، فمعركة القلعة تُقام في الولاية الخاسرة فيها.",
+     "id": "Menangkan Persiapan lebih dulu: pertempuran kastil terjadi di state yang kalah.",
+     "de": "Gewinnt zuerst die Vorbereitung: Die Schlossschlacht findet im State statt, der sie verloren hat.",
+     "fr": "Gagnez d’abord la Préparation : la bataille du château a lieu dans l’État qui l’a perdue.",
+     "it": "Vincete prima la Preparazione: la battaglia del castello si combatte nello Stato che l'ha persa."
+    },
+    {
+     "en": "Day 5 runs until Saturday 10:00 UTC. The castle battle opens on Saturday at 12:00 UTC.",
+     "ko": "5일차는 토요일 10:00 UTC까지입니다. 캐슬 전투는 토요일 12:00 UTC에 시작됩니다.",
+     "zh": "第5天持续到星期六 10:00 UTC。王城战于星期六 12:00 UTC 开启。",
+     "ja": "5日目は土曜日 10:00 UTC までです。城の戦いは土曜日 12:00 UTC に始まります。",
+     "es": "El Día 5 dura hasta el sábado a las 10:00 UTC. La batalla del castillo empieza el sábado a las 12:00 UTC.",
+     "pt": "O Dia 5 vai até sábado às 10:00 UTC. A batalha do castelo começa no sábado às 12:00 UTC.",
+     "tr": "5. Gün cumartesi 10:00 UTC'ye kadar sürer. Kale muharebesi cumartesi 12:00 UTC'de başlar.",
+     "ar": "يستمر اليوم 5 حتى السبت 10:00 UTC. تبدأ معركة القلعة السبت 12:00 UTC.",
+     "id": "Hari 5 berlangsung sampai Sabtu 10:00 UTC. Pertempuran kastil dimulai Sabtu 12:00 UTC.",
+     "de": "Tag 5 läuft bis Samstag 10:00 UTC. Die Schlossschlacht beginnt am Samstag um 12:00 UTC.",
+     "fr": "Le Jour 5 dure jusqu’à samedi 10:00 UTC. La bataille du château ouvre samedi à 12:00 UTC.",
+     "it": "Il Giorno 5 dura fino a sabato alle 10:00 UTC. La battaglia del castello inizia sabato alle 12:00 UTC."
+    }
+   ]
+  },
+  "ac": {
+   "url": "https://wosguru.com/alliance-championship",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Sign up Monday to Tuesday. Your army’s strength is frozen when you register, so turn your buffs on first.",
+     "ko": "월요일~화요일에 등록하세요. 등록하는 순간 부대 전력이 고정되므로 먼저 버프를 켜세요.",
+     "zh": "星期一至星期二报名。报名时部队实力即被锁定，请先开启增益。",
+     "ja": "月曜〜火曜に登録します。登録時の部隊戦力で固定されるため、先にバフを使いましょう。",
+     "es": "Inscríbete de lunes a martes. La fuerza de tu ejército se fija al inscribirte, así que activa antes tus mejoras.",
+     "pt": "Inscreva-se de segunda a terça. A força do exército é fixada no registro, então ative seus buffs antes.",
+     "tr": "Pazartesi–salı kaydolun. Ordunuzun gücü kayıt anında sabitlenir, bu yüzden önce güçlendirmeleri açın.",
+     "ar": "سجّل من الاثنين إلى الثلاثاء. تُثبَّت قوة جيشك لحظة التسجيل، لذا فعّل التعزيزات أولاً.",
+     "id": "Daftar Senin sampai Selasa. Kekuatan pasukan dikunci saat mendaftar, jadi aktifkan buff lebih dulu.",
+     "de": "Anmeldung Montag bis Dienstag. Die Armeestärke wird beim Anmelden eingefroren, also vorher Buffs aktivieren.",
+     "fr": "Inscription du lundi au mardi. La force de votre armée est figée à l’inscription : activez vos bonus avant.",
+     "it": "Iscrizione da lunedì a martedì. La forza dell'esercito si blocca all'iscrizione, quindi attiva prima i bonus."
+    },
+    {
+     "en": "Do not register again after your buffs expire. It replaces your stronger army with a weaker one.",
+     "ko": "버프가 끝난 뒤 다시 등록하지 마세요. 더 약한 전력으로 바뀝니다.",
+     "zh": "增益过期后不要重新报名，否则会以较弱的实力覆盖。",
+     "ja": "バフが切れた後に再登録しないでください。弱い戦力で上書きされます。",
+     "es": "No vuelvas a inscribirte cuando caduquen las mejoras: se guardaría un ejército más débil.",
+     "pt": "Não se registre de novo depois que os buffs acabarem: isso salva um exército mais fraco.",
+     "tr": "Güçlendirmeler bitince yeniden kaydolmayın; daha zayıf ordunuz kaydedilir.",
+     "ar": "لا تسجّل مجدداً بعد انتهاء التعزيزات، فسيُستبدل جيشك بآخر أضعف.",
+     "id": "Jangan mendaftar ulang setelah buff habis. Pasukan yang tersimpan jadi lebih lemah.",
+     "de": "Nicht erneut anmelden, wenn die Buffs abgelaufen sind. Sonst zählt die schwächere Armee.",
+     "fr": "Ne vous réinscrivez pas une fois les bonus expirés : une armée plus faible serait enregistrée.",
+     "it": "Non iscriverti di nuovo quando i bonus scadono: verrebbe salvato un esercito più debole."
+    },
+    {
+     "en": "Five rounds run Wednesday to Friday. An alliance wins a round by winning two of the three lanes.",
+     "ko": "수요일~금요일에 5라운드가 진행됩니다. 세 라인 중 두 라인을 이기면 라운드에서 승리합니다.",
+     "zh": "星期三至星期五进行五轮。三路中赢下两路即赢得该轮。",
+     "ja": "水曜〜金曜に5ラウンド行われます。3レーンのうち2レーンを取ればラウンド勝利です。",
+     "es": "Hay cinco rondas de miércoles a viernes. Se gana una ronda ganando dos de las tres líneas.",
+     "pt": "São cinco rodadas de quarta a sexta. Vence a rodada quem ganhar duas das três rotas.",
+     "tr": "Çarşamba–cuma beş tur oynanır. Üç hattan ikisini kazanan turu kazanır.",
+     "ar": "تُقام خمس جولات من الأربعاء إلى الجمعة. يفوز بالجولة من يكسب مسارين من ثلاثة.",
+     "id": "Lima ronde berlangsung Rabu sampai Jumat. Menang dua dari tiga jalur berarti menang ronde.",
+     "de": "Fünf Runden von Mittwoch bis Freitag. Wer zwei der drei Bahnen gewinnt, gewinnt die Runde.",
+     "fr": "Cinq manches du mercredi au vendredi. Il faut gagner deux des trois lignes pour remporter une manche.",
+     "it": "Cinque turni da mercoledì a venerdì. Si vince un turno vincendo due delle tre corsie."
+    }
+   ]
+  },
+  "fortress": {
+   "url": "https://wosguru.com/facilities-fortresses",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Fortress battles are fought every Friday in a 2-hour window.",
+     "ko": "요새 쟁탈전은 매주 금요일 2시간 동안 진행됩니다.",
+     "zh": "堡垒争夺战于每周五进行，时长2小时。",
+     "ja": "砦の戦いは毎週金曜日に2時間行われます。",
+     "es": "Las batallas de fuerte se libran cada viernes en una ventana de 2 horas.",
+     "pt": "As batalhas de fortaleza acontecem toda sexta em uma janela de 2 horas.",
+     "tr": "Kale savaşları her cuma 2 saatlik bir aralıkta yapılır.",
+     "ar": "تُقام معارك الحصون كل جمعة خلال ساعتين.",
+     "id": "Pertempuran benteng berlangsung tiap Jumat selama 2 jam.",
+     "de": "Fortkämpfe finden jeden Freitag in einem 2-Stunden-Fenster statt.",
+     "fr": "Les batailles de fort ont lieu chaque vendredi pendant 2 heures.",
+     "it": "Le battaglie della fortezza si combattono ogni venerdì in una finestra di 2 ore."
+    },
+    {
+     "en": "Do not capture more buildings than your alliance can defend at the same time.",
+     "ko": "연맹이 동시에 방어할 수 있는 것보다 많은 건물을 점령하지 마세요.",
+     "zh": "不要占领超过联盟能同时防守的建筑。",
+     "ja": "同盟が同時に防衛できる数を超えて占領しないでください。",
+     "es": "No captures más edificios de los que tu alianza puede defender a la vez.",
+     "pt": "Não capture mais construções do que sua aliança consegue defender ao mesmo tempo.",
+     "tr": "İttifakınızın aynı anda savunabileceğinden fazla bina almayın.",
+     "ar": "لا تحتلوا مبانيَ أكثر مما يستطيع تحالفكم الدفاع عنه في وقت واحد.",
+     "id": "Jangan merebut lebih banyak bangunan daripada yang bisa dipertahankan sekaligus.",
+     "de": "Erobert nicht mehr Gebäude, als eure Allianz gleichzeitig verteidigen kann.",
+     "fr": "Ne capturez pas plus de bâtiments que votre alliance ne peut en défendre à la fois.",
+     "it": "Non conquistate più edifici di quanti l'alleanza possa difendere insieme."
+    },
+    {
+     "en": "Fights at a level 4 facility kill troops permanently. Lower levels only injure them.",
+     "ko": "4레벨 시설 전투에서는 병력이 영구히 사망합니다. 낮은 레벨에서는 부상만 입습니다.",
+     "zh": "4级设施的战斗会永久损失部队，低等级设施只会造成伤兵。",
+     "ja": "Lv.4施設の戦闘では兵士が完全に失われます。それ以下のレベルでは負傷のみです。",
+     "es": "En una instalación de nivel 4 las tropas mueren de forma permanente. En niveles inferiores solo quedan heridas.",
+     "pt": "Em uma instalação de nível 4 as tropas morrem de vez. Em níveis menores elas só ficam feridas.",
+     "tr": "4. seviye tesis savaşlarında birlikler kalıcı olarak ölür. Daha düşük seviyelerde yalnızca yaralanır.",
+     "ar": "القتال في منشأة من المستوى 4 يقتل القوات نهائياً. في المستويات الأدنى تُصاب فقط.",
+     "id": "Pertempuran di fasilitas level 4 membunuh pasukan secara permanen. Level lebih rendah hanya melukai.",
+     "de": "Kämpfe an Anlagen der Stufe 4 töten Truppen dauerhaft. Auf niedrigeren Stufen werden sie nur verletzt.",
+     "fr": "Les combats dans une installation de niveau 4 tuent les troupes définitivement. Aux niveaux inférieurs, elles sont seulement blessées.",
+     "it": "Nelle strutture di livello 4 le truppe muoiono in modo permanente. Ai livelli inferiori restano solo ferite."
+    }
+   ]
+  },
+  "transfer": {
+   "url": "https://wosguru.com/transfers",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "The transfer has three phases in this order: Pre-Transfer, Invitational Transfer, Transfer Opens.",
+     "ko": "이전은 사전 이전, 초대 이전, 이전 개방의 세 단계로 진행됩니다.",
+     "zh": "转移分三个阶段依次进行：转移准备、邀请转移、转移开放。",
+     "ja": "転送は、転送前、招待制転送、転送開放の順に3段階で行われます。",
+     "es": "La transferencia tiene tres fases en este orden: Pre-transferencia, Transferencia por invitación y Transferencia abierta.",
+     "pt": "A transferência tem três fases nesta ordem: Pré-transferência, Transferência por convite e Transferência aberta.",
+     "tr": "Transfer üç aşamada yapılır: Transfer Öncesi, Davetli Transfer, Transfer Açılıyor.",
+     "ar": "للنقل ثلاث مراحل بهذا الترتيب: ما قبل النقل، ثم النقل بالدعوة، ثم النقل المفتوح.",
+     "id": "Transfer punya tiga fase berurutan: Pra-Transfer, Transfer Undangan, Transfer Dibuka.",
+     "de": "Der Transfer hat drei Phasen in dieser Reihenfolge: Vortransfer, Einladungstransfer, Transfer offen.",
+     "fr": "Le transfert a trois phases dans cet ordre : Pré-transfert, Transfert sur invitation, Ouverture du transfert.",
+     "it": "Il trasferimento ha tre fasi in questo ordine: Pre-trasferimento, Trasferimento su invito, Trasferimento aperto."
+    },
+    {
+     "en": "You can only move to a state in the same transfer group as ours.",
+     "ko": "우리와 같은 이전 그룹의 왕국으로만 이동할 수 있습니다.",
+     "zh": "只能转移到与本区同一转移组的王国。",
+     "ja": "同じ転送グループの王国にのみ移動できます。",
+     "es": "Solo puedes mudarte a una región del mismo grupo de transferencia que la nuestra.",
+     "pt": "Só é possível ir para um estado do mesmo grupo de transferência que o nosso.",
+     "tr": "Yalnızca bizimle aynı transfer grubundaki bir eyalete geçebilirsiniz.",
+     "ar": "يمكنك الانتقال فقط إلى ولاية في مجموعة النقل نفسها.",
+     "id": "Kamu hanya bisa pindah ke state dalam grup transfer yang sama.",
+     "de": "Du kannst nur in einen State derselben Transfergruppe wechseln.",
+     "fr": "Vous ne pouvez rejoindre qu’un État du même groupe de transfert que le nôtre.",
+     "it": "Puoi spostarti solo in uno Stato del nostro stesso gruppo di trasferimento."
+    }
+   ]
+  },
+  "frostdragon": {
+   "url": "https://wosguru.com/frostdragon-tyrant",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Alliance sign-up runs from Monday 00:00 to Wednesday 00:00 UTC in event week. Only the strongest alliances in the zone qualify.",
+     "ko": "이벤트 주의 월요일 00:00~수요일 00:00 UTC에 연맹 등록을 합니다. 구역에서 가장 강한 연맹만 참가합니다.",
+     "zh": "活动周的星期一 00:00 至星期三 00:00 UTC 进行联盟报名。只有分区内最强的联盟能入选。",
+     "ja": "開催週の月曜 00:00〜水曜 00:00 UTC に同盟登録を行います。区域内の上位同盟のみ出場できます。",
+     "es": "La inscripción de alianzas va del lunes 00:00 al miércoles 00:00 UTC de la semana del evento. Solo se clasifican las alianzas más fuertes de la zona.",
+     "pt": "A inscrição das alianças vai de segunda 00:00 a quarta 00:00 UTC na semana do evento. Só as alianças mais fortes da zona se classificam.",
+     "tr": "İttifak kaydı etkinlik haftasında pazartesi 00:00 – çarşamba 00:00 UTC arasındadır. Yalnızca bölgenin en güçlü ittifakları katılır.",
+     "ar": "تسجيل التحالفات من الاثنين 00:00 إلى الأربعاء 00:00 UTC في أسبوع الفعالية. تتأهل أقوى تحالفات المنطقة فقط.",
+     "id": "Pendaftaran aliansi dari Senin 00:00 sampai Rabu 00:00 UTC di minggu acara. Hanya aliansi terkuat di zona yang lolos.",
+     "de": "Die Allianz-Anmeldung läuft in der Event-Woche von Montag 00:00 bis Mittwoch 00:00 UTC. Nur die stärksten Allianzen der Zone qualifizieren sich.",
+     "fr": "L’inscription des alliances va du lundi 00:00 au mercredi 00:00 UTC la semaine de l’événement. Seules les alliances les plus fortes de la zone sont qualifiées.",
+     "it": "L'iscrizione delle alleanze va da lunedì 00:00 a mercoledì 00:00 UTC nella settimana dell'evento. Si qualificano solo le alleanze più forti della zona."
+    },
+    {
+     "en": "Each qualified alliance sends up to 60 chiefs. On Sunday the battlefield opens at 11:00 UTC and the Capital at 12:00 UTC.",
+     "ko": "참가 연맹은 최대 60명을 보냅니다. 일요일 11:00 UTC에 전장이, 12:00 UTC에 수도가 열립니다.",
+     "zh": "每个入选联盟最多派出60名成员。星期日 11:00 UTC 开放战场，12:00 UTC 开放首都。",
+     "ja": "出場同盟は最大60人を派遣します。日曜 11:00 UTC に戦場、12:00 UTC に首都が開放されます。",
+     "es": "Cada alianza clasificada envía hasta 60 jugadores. El domingo el campo de batalla abre a las 11:00 UTC y la Capital a las 12:00 UTC.",
+     "pt": "Cada aliança classificada envia até 60 jogadores. No domingo o campo de batalha abre às 11:00 UTC e a Capital às 12:00 UTC.",
+     "tr": "Katılan her ittifak en fazla 60 şef gönderir. Pazar günü savaş alanı 11:00 UTC'de, Başkent 12:00 UTC'de açılır.",
+     "ar": "يرسل كل تحالف متأهل حتى 60 لاعباً. يوم الأحد تُفتح ساحة المعركة 11:00 UTC والعاصمة 12:00 UTC.",
+     "id": "Setiap aliansi yang lolos mengirim hingga 60 pemain. Minggu, medan perang dibuka 11:00 UTC dan Ibu Kota 12:00 UTC.",
+     "de": "Jede qualifizierte Allianz schickt bis zu 60 Spieler. Am Sonntag öffnet das Schlachtfeld um 11:00 UTC und die Hauptstadt um 12:00 UTC.",
+     "fr": "Chaque alliance qualifiée envoie jusqu’à 60 joueurs. Le dimanche, le champ de bataille ouvre à 11:00 UTC et la Capitale à 12:00 UTC.",
+     "it": "Ogni alleanza qualificata invia fino a 60 giocatori. Domenica il campo di battaglia apre alle 11:00 UTC e la Capitale alle 12:00 UTC."
+    },
+    {
+     "en": "Troops are only injured at the Capital and Spires. Attacking cities can kill them.",
+     "ko": "수도와 석탑에서는 병력이 부상만 입습니다. 도시 공격 시에는 사망할 수 있습니다.",
+     "zh": "在首都和石塔战斗只会造成伤兵，攻击城市则可能阵亡。",
+     "ja": "首都と石塔では兵士は負傷のみです。都市への攻撃では死亡することがあります。",
+     "es": "En la Capital y las Agujas las tropas solo quedan heridas. Atacar ciudades puede matarlas.",
+     "pt": "Na Capital e nas Torres as tropas só ficam feridas. Atacar cidades pode matá-las.",
+     "tr": "Başkent ve Kulelerde birlikler yalnızca yaralanır. Şehirlere saldırmak onları öldürebilir.",
+     "ar": "في العاصمة والأبراج تُصاب القوات فقط. مهاجمة المدن قد تقتلها.",
+     "id": "Di Ibu Kota dan Menara pasukan hanya terluka. Menyerang kota bisa membunuh mereka.",
+     "de": "An der Hauptstadt und den Türmen werden Truppen nur verletzt. Angriffe auf Städte können sie töten.",
+     "fr": "À la Capitale et aux Flèches, les troupes sont seulement blessées. Attaquer des villes peut les tuer.",
+     "it": "Alla Capitale e alle Guglie le truppe restano solo ferite. Attaccare le città può ucciderle."
+    }
+   ]
+  }
+ },
+ "actions": {
+  "fc": {
+   "row": "fc",
+   "name": {
+    "en": "Fire Crystal",
+    "ko": "불의 수정",
+    "zh": "火晶",
+    "ja": "火晶",
+    "es": "Cristal de Fuego",
+    "pt": "Cristal de Fogo",
+    "tr": "Ateş Kristali",
+    "ar": "كريستال ناري",
+    "id": "Kristal Api",
+    "de": "Feuerkristall",
+    "fr": "Cristal Ardent",
+    "it": "Cristallo di Fuoco"
+   }
+  },
+  "rfc": {
+   "row": "rfc",
+   "name": {
+    "en": "Refined Fire Crystal",
+    "ko": "제련된 불의 수정",
+    "zh": "精炼火晶",
+    "ja": "精錬火晶",
+    "es": "Cristal de Fuego Refinado",
+    "pt": "Cristal de Fogo Refinado",
+    "tr": "Rafine Ateş Kristali",
+    "ar": "كريستال ناري مكرر",
+    "id": "Kristal Api Murni",
+    "de": "Veredelter Feuerkristall",
+    "fr": "Cristal Ardent Raffiné",
+    "it": "Cristallo di Fuoco Raffinato"
+   }
+  },
+  "fcs": {
+   "row": "fcs",
+   "name": {
+    "en": "Fire Crystal Shard (Research)",
+    "ko": "불의 수정 조각 (연구)",
+    "zh": "火晶微粒（科研）",
+    "ja": "火晶微粒子（研究）",
+    "es": "Fragmento de Cristal de Fuego (Investigación)",
+    "pt": "Fragmento de Cristal de Fogo (Pesquisa)",
+    "tr": "Ateş Kristali Parçası (Araştırma)",
+    "ar": "شظية كريستال ناري (البحث)",
+    "id": "Pecahan Kristal Api (Riset)",
+    "de": "Feuerkristall-Splitter (Forschung)",
+    "fr": "Fragment de Cristal Ardent (Recherche)",
+    "it": "Frammento di Cristallo di Fuoco (Ricerca)"
+   }
+  },
+  "spd_train": {
+   "row": "train",
+   "name": {
+    "en": "Training Speedup, 1 minute",
+    "ko": "훈련 가속 1분",
+    "zh": "训练加速 1分钟",
+    "ja": "訓練加速 1分",
+    "es": "Acelerador de Entrenamiento, 1 minuto",
+    "pt": "Acelerador de Treino, 1 minuto",
+    "tr": "Eğitim Hızlandırma, 1 dakika",
+    "ar": "تسريع التدريب، دقيقة واحدة",
+    "id": "Percepatan Latihan, 1 menit",
+    "de": "Ausbildungs-Beschleunigung, 1 Minute",
+    "fr": "Accélérateur d’entraînement, 1 minute",
+    "it": "Acceleratore Addestramento, 1 minuto"
+   }
+  },
+  "spd_build": {
+   "row": "build",
+   "name": {
+    "en": "Construction Speedup, 1 minute",
+    "ko": "건설 가속 1분",
+    "zh": "建筑加速 1分钟",
+    "ja": "建設加速 1分",
+    "es": "Acelerador de Construcción, 1 minuto",
+    "pt": "Acelerador de Construção, 1 minuto",
+    "tr": "İnşaat Hızlandırma, 1 dakika",
+    "ar": "تسريع البناء، دقيقة واحدة",
+    "id": "Percepatan Konstruksi, 1 menit",
+    "de": "Bau-Beschleunigung, 1 Minute",
+    "fr": "Accélérateur de construction, 1 minute",
+    "it": "Acceleratore Costruzione, 1 minuto"
+   }
+  },
+  "spd_research": {
+   "row": "research",
+   "name": {
+    "en": "Research Speedup, 1 minute",
+    "ko": "연구 가속 1분",
+    "zh": "科研加速 1分钟",
+    "ja": "研究加速 1分",
+    "es": "Acelerador de Investigación, 1 minuto",
+    "pt": "Acelerador de Pesquisa, 1 minuto",
+    "tr": "Araştırma Hızlandırma, 1 dakika",
+    "ar": "تسريع البحث، دقيقة واحدة",
+    "id": "Percepatan Riset, 1 menit",
+    "de": "Forschungs-Beschleunigung, 1 Minute",
+    "fr": "Accélérateur de recherche, 1 minute",
+    "it": "Acceleratore Ricerca, 1 minuto"
+   }
+  },
+  "spd_learn": {
+   "row": "learn",
+   "name": {
+    "en": "Expert Learning Speedup, 1 minute",
+    "ko": "전문가 학습 가속 1분",
+    "zh": "专家学习加速 1分钟",
+    "ja": "専門家の学習加速 1分",
+    "es": "Acelerador de Estudio de Experto, 1 minuto",
+    "pt": "Acelerador de Estudo de Especialista, 1 minuto",
+    "tr": "Uzman Öğrenme Hızlandırma, 1 dakika",
+    "ar": "تسريع تعلم الخبير، دقيقة واحدة",
+    "id": "Percepatan Belajar Ahli, 1 menit",
+    "de": "Experten-Lern-Beschleunigung, 1 Minute",
+    "fr": "Accélérateur d’étude d’Expert, 1 minute",
+    "it": "Acceleratore Studio Esperto, 1 minuto"
+   }
+  },
+  "t9": {
+   "row": "train",
+   "name": {
+    "en": "Level 9 Troop trained",
+    "ko": "9레벨 병력 훈련 1명",
+    "zh": "训练9级部队 1名",
+    "ja": "Lv.9兵士の訓練 1体",
+    "es": "Tropa de nivel 9 entrenada",
+    "pt": "Tropa de Nv. 9 treinada",
+    "tr": "Eğitilen 9. seviye birlik",
+    "ar": "تدريب جندي من المستوى 9",
+    "id": "Pasukan Level 9 dilatih",
+    "de": "Ausgebildete Truppe Stufe 9",
+    "fr": "Troupe niv. 9 entraînée",
+    "it": "Truppa di livello 9 addestrata"
+   }
+  },
+  "t10": {
+   "row": "train",
+   "name": {
+    "en": "Level 10 Troop trained",
+    "ko": "10레벨 병력 훈련 1명",
+    "zh": "训练10级部队 1名",
+    "ja": "Lv.10兵士の訓練 1体",
+    "es": "Tropa de nivel 10 entrenada",
+    "pt": "Tropa de Nv. 10 treinada",
+    "tr": "Eğitilen 10. seviye birlik",
+    "ar": "تدريب جندي من المستوى 10",
+    "id": "Pasukan Level 10 dilatih",
+    "de": "Ausgebildete Truppe Stufe 10",
+    "fr": "Troupe niv. 10 entraînée",
+    "it": "Truppa di livello 10 addestrata"
+   }
+  },
+  "t11": {
+   "row": "train",
+   "name": {
+    "en": "Level 11 Troop trained",
+    "ko": "11레벨 병력 훈련 1명",
+    "zh": "训练11级部队 1名",
+    "ja": "Lv.11兵士の訓練 1体",
+    "es": "Tropa de nivel 11 entrenada",
+    "pt": "Tropa de Nv. 11 treinada",
+    "tr": "Eğitilen 11. seviye birlik",
+    "ar": "تدريب جندي من المستوى 11",
+    "id": "Pasukan Level 11 dilatih",
+    "de": "Ausgebildete Truppe Stufe 11",
+    "fr": "Troupe niv. 11 entraînée",
+    "it": "Truppa di livello 11 addestrata"
+   }
+  },
+  "pow_build": {
+   "row": "build",
+   "name": {
+    "en": "Building Power, 1 point",
+    "ko": "건물 전투력 1",
+    "zh": "建筑战力 1点",
+    "ja": "建物の戦力 1",
+    "es": "Poder de Edificios, 1 punto",
+    "pt": "Poder de Construções, 1 ponto",
+    "tr": "Bina Gücü, 1 puan",
+    "ar": "قوة المباني، نقطة واحدة",
+    "id": "Kekuatan Bangunan, 1 poin",
+    "de": "Gebäudekraft, 1 Punkt",
+    "fr": "Puissance des bâtiments, 1 point",
+    "it": "Potere Edifici, 1 punto"
+   }
+  },
+  "pow_tech": {
+   "row": "research",
+   "name": {
+    "en": "Tech Power, 1 point",
+    "ko": "기술 전투력 1",
+    "zh": "科技战力 1点",
+    "ja": "科学技術の戦力 1",
+    "es": "Poder Tecnológico, 1 punto",
+    "pt": "Poder Tecnológico, 1 ponto",
+    "tr": "Teknoloji Gücü, 1 puan",
+    "ar": "قوة التقنية، نقطة واحدة",
+    "id": "Kekuatan Teknologi, 1 poin",
+    "de": "Technologiekraft, 1 Punkt",
+    "fr": "Puissance technologique, 1 point",
+    "it": "Potere Tecnologico, 1 punto"
+   }
+  },
+  "pow_troop": {
+   "row": "train",
+   "name": {
+    "en": "Troop Power, 1 point",
+    "ko": "병력 전투력 1",
+    "zh": "部队战力 1点",
+    "ja": "兵士の戦力 1",
+    "es": "Poder de Tropas, 1 punto",
+    "pt": "Poder de Tropas, 1 ponto",
+    "tr": "Birlik Gücü, 1 puan",
+    "ar": "قوة القوات، نقطة واحدة",
+    "id": "Kekuatan Pasukan, 1 poin",
+    "de": "Truppenkraft, 1 Punkt",
+    "fr": "Puissance des troupes, 1 point",
+    "it": "Potere Truppe, 1 punto"
+   }
+  },
+  "ekey": {
+   "row": "ekey",
+   "name": {
+    "en": "Epic Recruitment",
+    "ko": "에픽 모집 1회",
+    "zh": "史诗招募 1次",
+    "ja": "エピック募集 1回",
+    "es": "Reclutamiento épico",
+    "pt": "Recrutamento Épico",
+    "tr": "Epik Alım",
+    "ar": "تجنيد ملحمي",
+    "id": "Rekrutmen Epik",
+    "de": "Epische Rekrutierung",
+    "fr": "Recrutement épique",
+    "it": "Reclutamento Epico"
+   }
+  },
+  "akey": {
+   "row": "akey",
+   "name": {
+    "en": "Advanced Recruitment",
+    "ko": "고급 모집 1회",
+    "zh": "高级招募 1次",
+    "ja": "上級募集 1回",
+    "es": "Reclutamiento avanzado",
+    "pt": "Recrutamento Avançado",
+    "tr": "Gelişmiş Alım",
+    "ar": "تجنيد متقدم",
+    "id": "Rekrutmen Lanjutan",
+    "de": "Fortgeschrittene Rekrutierung",
+    "fr": "Recrutement avancé",
+    "it": "Reclutamento Avanzato"
+   }
+  },
+  "shard_m": {
+   "row": "shard",
+   "name": {
+    "en": "Mythic Hero Shard",
+    "ko": "레전드 영웅 조각",
+    "zh": "传说英雄碎片",
+    "ja": "レジェンド英雄の欠片",
+    "es": "Fragmento de héroe Mítico",
+    "pt": "Fragmento de Herói Mítico",
+    "tr": "Efsanevi Kahraman Parçası",
+    "ar": "شظية بطل خيالية",
+    "id": "Pecahan Pahlawan Mythic",
+    "de": "Mythischer Heldensplitter",
+    "fr": "Fragment de Héros mythique",
+    "it": "Frammento Eroe Mitico"
+   }
+  },
+  "shard_e": {
+   "row": "shard",
+   "name": {
+    "en": "Epic Hero Shard",
+    "ko": "에픽 영웅 조각",
+    "zh": "史诗英雄碎片",
+    "ja": "エピック英雄の欠片",
+    "es": "Fragmento de héroe Épico",
+    "pt": "Fragmento de Herói Épico",
+    "tr": "Epik Kahraman Parçası",
+    "ar": "شظية بطل ملحمية",
+    "id": "Pecahan Pahlawan Epik",
+    "de": "Epischer Heldensplitter",
+    "fr": "Fragment de Héros épique",
+    "it": "Frammento Eroe Epico"
+   }
+  },
+  "shard_r": {
+   "row": "shard",
+   "name": {
+    "en": "Rare Hero Shard",
+    "ko": "레어 영웅 조각",
+    "zh": "稀有英雄碎片",
+    "ja": "レア英雄の欠片",
+    "es": "Fragmento de héroe Raro",
+    "pt": "Fragmento de Herói Raro",
+    "tr": "Nadir Kahraman Parçası",
+    "ar": "شظية بطل نادرة",
+    "id": "Pecahan Pahlawan Langka",
+    "de": "Seltener Heldensplitter",
+    "fr": "Fragment de Héros rare",
+    "it": "Frammento Eroe Raro"
+   }
+  },
+  "beast_1_30": {
+   "row": "beast",
+   "name": {
+    "en": "Beast, level 1–30",
+    "ko": "야수 1–30레벨",
+    "zh": "野兽 1–30级",
+    "ja": "野獣 Lv.1–30",
+    "es": "Bestia, nivel 1–30",
+    "pt": "Fera, Nv. 1–30",
+    "tr": "Canavar, seviye 1–30",
+    "ar": "وحش، المستوى 1–30",
+    "id": "Monster, level 1–30",
+    "de": "Bestie, Stufe 1–30",
+    "fr": "Bête, niv. 1–30",
+    "it": "Bestia, livello 1–30"
+   }
+  },
+  "beast_1_10": {
+   "row": "beast",
+   "name": {
+    "en": "Beast, level 1–10",
+    "ko": "야수 1–10레벨",
+    "zh": "野兽 1–10级",
+    "ja": "野獣 Lv.1–10",
+    "es": "Bestia, nivel 1–10",
+    "pt": "Fera, Nv. 1–10",
+    "tr": "Canavar, seviye 1–10",
+    "ar": "وحش، المستوى 1–10",
+    "id": "Monster, level 1–10",
+    "de": "Bestie, Stufe 1–10",
+    "fr": "Bête, niv. 1–10",
+    "it": "Bestia, livello 1–10"
+   }
+  },
+  "beast_26_30": {
+   "row": "beast",
+   "name": {
+    "en": "Beast, level 26–30",
+    "ko": "야수 26–30레벨",
+    "zh": "野兽 26–30级",
+    "ja": "野獣 Lv.26–30",
+    "es": "Bestia, nivel 26–30",
+    "pt": "Fera, Nv. 26–30",
+    "tr": "Canavar, seviye 26–30",
+    "ar": "وحش، المستوى 26–30",
+    "id": "Monster, level 26–30",
+    "de": "Bestie, Stufe 26–30",
+    "fr": "Bête, niv. 26–30",
+    "it": "Bestia, livello 26–30"
+   }
+  },
+  "polar": {
+   "row": "beast",
+   "name": {
+    "en": "Polar Terror rally",
+    "ko": "빙원 괴수 집결",
+    "zh": "冰原巨兽集结",
+    "ja": "氷原の巨獣の集結",
+    "es": "Reunión contra el Terror Polar",
+    "pt": "Rally contra o Terror Polar",
+    "tr": "Kutup Dehşeti rallisi",
+    "ar": "حشد على الوحش القطبي",
+    "id": "Rally Polar Terror",
+    "de": "Polar-Terror-Rally",
+    "fr": "Ralliement contre la Terreur Polaire",
+    "it": "Raduno contro il Terrore Polare"
+   }
+  },
+  "essence": {
+   "row": "essence",
+   "name": {
+    "en": "Hero Gear Essence Stone",
+    "ko": "마스터리 에너지석",
+    "zh": "专精能源石",
+    "ja": "精錬エナジー源石",
+    "es": "Piedra de esencia",
+    "pt": "Pedra de Essência",
+    "tr": "Kahraman Ekipmanı Öz Taşı",
+    "ar": "حجر الجوهر",
+    "id": "Batu Esensi",
+    "de": "Essenzstein",
+    "fr": "Pierre d’Essence",
+    "it": "Pietra Essenza"
+   }
+  },
+  "widget": {
+   "row": "widget",
+   "name": {
+    "en": "Exclusive Gear Widget",
+    "ko": "전용 장비 부속품",
+    "zh": "专属装备零件",
+    "ja": "専用装備パーツ",
+    "es": "Complemento exclusivo",
+    "pt": "Ferramenta exclusiva",
+    "tr": "Özel Ekipman Parçası",
+    "ar": "جزء عتاد حصري",
+    "id": "Widget Perlengkapan Khusus",
+    "de": "Exklusives Element",
+    "fr": "Composant d’Équipement Exclusif",
+    "it": "Widget Equipaggiamento Esclusivo"
+   }
+  },
+  "mithril": {
+   "row": "mithril",
+   "name": {
+    "en": "Mithril",
+    "ko": "미스릴",
+    "zh": "秘银",
+    "ja": "ミスリル",
+    "es": "Mithril",
+    "pt": "Mithril",
+    "tr": "Mitril",
+    "ar": "ميثريل",
+    "id": "Mithril",
+    "de": "Mithril",
+    "fr": "Mithril",
+    "it": "Mithril"
+   }
+  },
+  "sigil": {
+   "row": "sigil",
+   "name": {
+    "en": "Expert Sigil",
+    "ko": "전문가 표식",
+    "zh": "专家印记",
+    "ja": "専門家の印",
+    "es": "Emblema de Experto",
+    "pt": "Sigilo de Especialista",
+    "tr": "Uzman Mührü",
+    "ar": "ختم الخبير",
+    "id": "Sigil Ahli",
+    "de": "Siegel der Experten",
+    "fr": "Emblème d’Expert",
+    "it": "Sigillo Esperto"
+   }
+  },
+  "book": {
+   "row": "book",
+   "name": {
+    "en": "Book of Knowledge",
+    "ko": "지식의 서",
+    "zh": "知识之书",
+    "ja": "知識の書",
+    "es": "Libro del Saber",
+    "pt": "Livro do Saber",
+    "tr": "Bilgi Kitabı",
+    "ar": "كتاب المعرفة",
+    "id": "Buku Pengetahuan",
+    "de": "Buch des Wissens",
+    "fr": "Livre du Savoir",
+    "it": "Libro della Conoscenza"
+   }
+  },
+  "wheel": {
+   "row": null,
+   "name": {
+    "en": "Lucky Wheel spin",
+    "ko": "행운의 룰렛 1회",
+    "zh": "幸运大转盘 1次",
+    "ja": "ラッキールーレット 1回",
+    "es": "Giro de la Rueda",
+    "pt": "Giro da Roda",
+    "tr": "Şans Çarkı çevirme",
+    "ar": "دورة عجلة الحظ",
+    "id": "Putaran Lucky Wheel",
+    "de": "Glücksrad-Dreh",
+    "fr": "Tour de la Roue de la Chance",
+    "it": "Giro della Ruota della Fortuna"
+   }
+  },
+  "wild_a": {
+   "row": "pet",
+   "name": {
+    "en": "Advanced Wild Mark",
+    "ko": "고급 야성의 표식",
+    "zh": "高级野性印记",
+    "ja": "上級野生の印",
+    "es": "Marca Salvaje Avanzada",
+    "pt": "Marca Selvagem Avançada",
+    "tr": "Gelişmiş Vahşi İşaret",
+    "ar": "علامة برية متقدمة",
+    "id": "Advanced Wild Mark",
+    "de": "Fortgeschrittenes Wildniszeichen",
+    "fr": "Marque Sauvage Avancée",
+    "it": "Marchio Selvaggio Avanzato"
+   }
+  },
+  "wild_c": {
+   "row": "pet",
+   "name": {
+    "en": "Common Wild Mark",
+    "ko": "일반 야성의 표식",
+    "zh": "普通野性印记",
+    "ja": "通常野生の印",
+    "es": "Marca Salvaje Común",
+    "pt": "Marca Selvagem Comum",
+    "tr": "Sıradan Vahşi İşaret",
+    "ar": "علامة برية شائعة",
+    "id": "Common Wild Mark",
+    "de": "Gewöhnliches Wildniszeichen",
+    "fr": "Marque Sauvage commune",
+    "it": "Marchio Selvaggio Comune"
+   }
+  },
+  "pet_adv": {
+   "row": "pet",
+   "name": {
+    "en": "Pet advancement, 1 point",
+    "ko": "펫 승급 1포인트",
+    "zh": "宠物晋升 1点",
+    "ja": "ペット昇進 1ポイント",
+    "es": "Avance de mascota, 1 punto",
+    "pt": "Avanço de pet, 1 ponto",
+    "tr": "Evcil hayvan yükseltme, 1 puan",
+    "ar": "تطوير حيوان أليف، نقطة واحدة",
+    "id": "Peningkatan hewan peliharaan, 1 poin",
+    "de": "Haustier-Aufstieg, 1 Punkt",
+    "fr": "Évolution d’animal, 1 point",
+    "it": "Avanzamento animale, 1 punto"
+   }
+  },
+  "charm_s": {
+   "row": "charm",
+   "name": {
+    "en": "Charm Secret",
+    "ko": "보석 비전",
+    "zh": "宝石秘典",
+    "ja": "宝石秘典",
+    "es": "Secreto de talismán",
+    "pt": "Segredo do Talismã",
+    "tr": "Tılsım Sırrı",
+    "ar": "سر التميمة",
+    "id": "Charm Secret",
+    "de": "Talisman-Geheimnis",
+    "fr": "Secret de Talisman",
+    "it": "Segreto del Talismano"
+   }
+  },
+  "charm_m": {
+   "row": "charm",
+   "name": {
+    "en": "Charm Guide or Charm Design",
+    "ko": "보석 매뉴얼 또는 도면",
+    "zh": "宝石手册或图纸",
+    "ja": "宝石ハンドブックまたは図面",
+    "es": "Guía o Plano de talismán",
+    "pt": "Guia ou Design de Talismã",
+    "tr": "Tılsım Rehberi veya Tasarımı",
+    "ar": "دليل أو تصميم التميمة",
+    "id": "Charm Guide atau Charm Design",
+    "de": "Talisman-Leitfaden oder -Plan",
+    "fr": "Guide ou Plan de Talisman",
+    "it": "Guida o Progetto del Talismano"
+   }
+  },
+  "amber": {
+   "row": "cgear",
+   "name": {
+    "en": "Lunar Amber",
+    "ko": "달빛 앰버",
+    "zh": "月光琥珀",
+    "ja": "月光琥珀",
+    "es": "Ámbar Lunar",
+    "pt": "Âmbar Lunar",
+    "tr": "Ay Kehribarı",
+    "ar": "الكهرمان القمري",
+    "id": "Lunar Amber",
+    "de": "Mondbernstein",
+    "fr": "Ambre Lunaire",
+    "it": "Ambra Lunare"
+   }
+  },
+  "plan": {
+   "row": "cgear",
+   "name": {
+    "en": "Design Plan",
+    "ko": "설계 도면",
+    "zh": "设计图纸",
+    "ja": "設計図面",
+    "es": "Plano de Diseño",
+    "pt": "Plano de Design",
+    "tr": "Tasarım Planı",
+    "ar": "خطة تصميم",
+    "id": "Design Plan",
+    "de": "Entwurfsplan",
+    "fr": "Plan de Conception",
+    "it": "Progetto di Design"
+   }
+  },
+  "polish": {
+   "row": "cgear",
+   "name": {
+    "en": "Polishing Solution",
+    "ko": "광택제",
+    "zh": "抛光液",
+    "ja": "研磨材",
+    "es": "Solución pulidora",
+    "pt": "Solução de Polimento",
+    "tr": "Parlatma Solüsyonu",
+    "ar": "محلول التلميع",
+    "id": "Polishing Solution",
+    "de": "Polierlösung",
+    "fr": "Solution de Polissage",
+    "it": "Soluzione Lucidante"
+   }
+  },
+  "alloy50": {
+   "row": "cgear",
+   "name": {
+    "en": "Hardened Alloy ×50",
+    "ko": "단단한 합금 ×50",
+    "zh": "强韧合金 ×50",
+    "ja": "強靭な合金 ×50",
+    "es": "Aleación endurecida ×50",
+    "pt": "Liga endurecida ×50",
+    "tr": "Sertleştirilmiş Alaşım ×50",
+    "ar": "سبيكة صلبة ×50",
+    "id": "Hardened Alloy ×50",
+    "de": "Gehärtete Legierung ×50",
+    "fr": "Alliage Trempé ×50",
+    "it": "Lega Temprata ×50"
+   }
+  },
+  "gem": {
+   "row": null,
+   "name": {
+    "en": "Gem spent",
+    "ko": "사용한 다이아 1개",
+    "zh": "消耗钻石 1颗",
+    "ja": "使ったダイヤ 1個",
+    "es": "Gema gastada",
+    "pt": "Gema gasta",
+    "tr": "Harcanan Elmas",
+    "ar": "جوهرة تُنفق",
+    "id": "Permata dipakai",
+    "de": "Ausgegebener Edelstein",
+    "fr": "Gemme dépensée",
+    "it": "Gemma spesa"
+   }
+  },
+  "gather": {
+   "row": null,
+   "name": {
+    "en": "Gathering: 1,000 Meat, 1,000 Wood, 200 Coal or 50 Iron",
+    "ko": "채집: 고기 1,000 · 목재 1,000 · 석탄 200 · 철 50 중 하나",
+    "zh": "采集：1,000肉、1,000木、200煤或50铁",
+    "ja": "採集：肉1,000・木材1,000・石炭200・鉄50のいずれか",
+    "es": "Recolección: 1000 de Carne, 1000 de Madera, 200 de Carbón o 50 de Hierro",
+    "pt": "Coleta: 1.000 de Carne, 1.000 de Madeira, 200 de Carvão ou 50 de Ferro",
+    "tr": "Toplama: 1.000 Et, 1.000 Odun, 200 Kömür veya 50 Demir",
+    "ar": "الجمع: 1,000 لحم أو 1,000 خشب أو 200 فحم أو 50 حديد",
+    "id": "Mengumpulkan: 1.000 Daging, 1.000 Kayu, 200 Batu Bara, atau 50 Besi",
+    "de": "Sammeln: 1.000 Fleisch, 1.000 Holz, 200 Kohle oder 50 Eisen",
+    "fr": "Collecte : 1 000 Viande, 1 000 Bois, 200 Charbon ou 50 Fer",
+    "it": "Raccolta: 1.000 Carne, 1.000 Legno, 200 Carbone o 50 Ferro"
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "fc",
+   "icon": "🔥",
+   "name": {
+    "en": "Fire Crystal",
+    "ko": "불의 수정",
+    "zh": "火晶",
+    "ja": "火晶",
+    "es": "Cristal de Fuego",
+    "pt": "Cristal de Fogo",
+    "tr": "Ateş Kristali",
+    "ar": "كريستال ناري",
+    "id": "Kristal Api",
+    "de": "Feuerkristall",
+    "fr": "Cristal Ardent",
+    "it": "Cristallo di Fuoco"
+   },
+   "svs": [
+    "best",
+    "ok",
+    "hold",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "rfc",
+   "icon": "💎",
+   "name": {
+    "en": "Refined Fire Crystal",
+    "ko": "제련된 불의 수정",
+    "zh": "精炼火晶",
+    "ja": "精錬火晶",
+    "es": "Cristal de Fuego Refinado",
+    "pt": "Cristal de Fogo Refinado",
+    "tr": "Rafine Ateş Kristali",
+    "ar": "كريستال ناري مكرر",
+    "id": "Kristal Api Murni",
+    "de": "Veredelter Feuerkristall",
+    "fr": "Cristal Ardent Raffiné",
+    "it": "Cristallo di Fuoco Raffinato"
+   },
+   "svs": [
+    "best",
+    "ok",
+    "hold",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "fcs",
+   "icon": "✨",
+   "name": {
+    "en": "Fire Crystal Shard",
+    "ko": "불의 수정 조각",
+    "zh": "火晶微粒",
+    "ja": "火晶の欠片",
+    "es": "Fragmento de Cristal de Fuego",
+    "pt": "Fragmento de Cristal de Fogo",
+    "tr": "Ateş Kristali Parçası",
+    "ar": "شظية كريستال النار",
+    "id": "Pecahan Kristal Api",
+    "de": "Feuerkristall-Splitter",
+    "fr": "Éclat de Cristal de Feu",
+    "it": "Frammento Cristallo di Fuoco"
+   },
+   "svs": [
+    "ok",
+    "best",
+    "hold",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "train",
+   "icon": "⚔️",
+   "name": {
+    "en": "Troop Training Speedup",
+    "ko": "병력 훈련 가속",
+    "zh": "部队训练加速",
+    "ja": "兵士訓練加速",
+    "es": "Acelerador de Entrenamiento",
+    "pt": "Acelerador de Treino",
+    "tr": "Birlik Eğitim Hızlandırma",
+    "ar": "تسريع تدريب القوات",
+    "id": "Percepatan Latihan Pasukan",
+    "de": "Truppenausbildungs-Beschleunigung",
+    "fr": "Accélération Entraînement",
+    "it": "Acceleratore Addestramento"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "best",
+    "ok"
+   ]
+  },
+  {
+   "id": "build",
+   "icon": "🏗️",
+   "name": {
+    "en": "Construction Speedup",
+    "ko": "건설 가속",
+    "zh": "建筑加速",
+    "ja": "建造加速",
+    "es": "Acelerador de Construcción",
+    "pt": "Acelerador de Construção",
+    "tr": "İnşaat Hızlandırma",
+    "ar": "تسريع البناء",
+    "id": "Percepatan Konstruksi",
+    "de": "Bau-Beschleunigung",
+    "fr": "Accélération Construction",
+    "it": "Acceleratore Costruzione"
+   },
+   "svs": [
+    "best",
+    "ok",
+    "hold",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "research",
+   "icon": "🔬",
+   "name": {
+    "en": "Research Speedup",
+    "ko": "연구 가속",
+    "zh": "科研加速",
+    "ja": "研究加速",
+    "es": "Acelerador de Investigación",
+    "pt": "Acelerador de Pesquisa",
+    "tr": "Araştırma Hızlandırma",
+    "ar": "تسريع البحث",
+    "id": "Percepatan Riset",
+    "de": "Forschungs-Beschleunigung",
+    "fr": "Accélération Recherche",
+    "it": "Acceleratore Ricerca"
+   },
+   "svs": [
+    "ok",
+    "best",
+    "hold",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "heal",
+   "icon": "🩹",
+   "name": {
+    "en": "Troop Healing Speedup",
+    "ko": "병력 치료 가속",
+    "zh": "部队治疗加速",
+    "ja": "兵士治療加速",
+    "es": "Acelerador de Curación",
+    "pt": "Acelerador de Cura",
+    "tr": "İyileştirme Hızlandırma",
+    "ar": "تسريع شفاء القوات",
+    "id": "Percepatan Penyembuhan",
+    "de": "Heilungs-Beschleunigung",
+    "fr": "Accélération Soins",
+    "it": "Acceleratore Guarigione"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "learn",
+   "icon": "⚡",
+   "name": {
+    "en": "Expert - Learning Speedup",
+    "ko": "전문가 - 학습 가속",
+    "zh": "专家 - 学习加速",
+    "ja": "専門家 - 学習加速",
+    "es": "Experto - Acelerador de Estudio",
+    "pt": "Especialista - Acelerador de Estudo",
+    "tr": "Uzman - Öğrenme Hızlandırma",
+    "ar": "خبير - تسريع التعلم",
+    "id": "Ahli - Percepatan Belajar",
+    "de": "Experte - Lern-Beschleunigung",
+    "fr": "Expert - Accélération Étude",
+    "it": "Esperto - Acceleratore Studio"
+   },
+   "svs": [
+    "ok",
+    "best",
+    "ok",
+    "hold",
+    "ok"
+   ]
+  },
+  {
+   "id": "sigil",
+   "icon": "🎖️",
+   "name": {
+    "en": "Expert - Sigils",
+    "ko": "전문가 표식",
+    "zh": "专家印记",
+    "ja": "専門家の印",
+    "es": "Emblema de Experto",
+    "pt": "Sigilo de Especialista",
+    "tr": "Uzman - Mühürler",
+    "ar": "ختم الخبير",
+    "id": "Ahli - Sigil",
+    "de": "Siegel der Experten",
+    "fr": "Emblème d’Expert",
+    "it": "Esperto - Sigilli"
+   },
+   "svs": [
+    "hold",
+    "best",
+    "ok",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "book",
+   "icon": "📘",
+   "name": {
+    "en": "Expert - Book of Knowledge",
+    "ko": "지식의 서",
+    "zh": "知识之书",
+    "ja": "知識の書",
+    "es": "Libro del Saber",
+    "pt": "Livro do Saber",
+    "tr": "Uzman - Bilgi Kitabı",
+    "ar": "كتاب المعرفة",
+    "id": "Ahli - Buku Pengetahuan",
+    "de": "Buch des Wissens",
+    "fr": "Livre du Savoir",
+    "it": "Esperto - Libro della Conoscenza"
+   },
+   "svs": [
+    "hold",
+    "best",
+    "ok",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "beast",
+   "icon": "🐺",
+   "name": {
+    "en": "Beast - Hunt",
+    "ko": "야수 사냥",
+    "zh": "狩猎野兽",
+    "ja": "野獣討伐",
+    "es": "Caza de Bestias",
+    "pt": "Caça às Feras",
+    "tr": "Canavar Avı",
+    "ar": "صيد الوحوش",
+    "id": "Berburu Monster",
+    "de": "Bestienjagd",
+    "fr": "Chasse aux Bêtes",
+    "it": "Caccia alle Bestie"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "best",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "pet",
+   "icon": "🐾",
+   "name": {
+    "en": "Pets - Advance",
+    "ko": "펫 승급",
+    "zh": "宠物进阶",
+    "ja": "ペット突破",
+    "es": "Avance de Mascotas",
+    "pt": "Avanço de Mascotes",
+    "tr": "Evcil Hayvan Yükseltme",
+    "ar": "ترقية الحيوانات الأليفة",
+    "id": "Peningkatan Hewan Peliharaan",
+    "de": "Haustier-Aufstieg",
+    "fr": "Évolution des Animaux",
+    "it": "Avanzamento Animali"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "ok",
+    "hold",
+    "best"
+   ]
+  },
+  {
+   "id": "charm",
+   "icon": "🔮",
+   "name": {
+    "en": "Chief - Charm",
+    "ko": "영주 보석",
+    "zh": "领主宝石",
+    "ja": "領主宝石",
+    "es": "Amuleto de Jefe",
+    "pt": "Amuleto de Chefe",
+    "tr": "Şef Tılsımı",
+    "ar": "تميمة الحاكم",
+    "id": "Jimat Kepala",
+    "de": "Anführer-Talisman",
+    "fr": "Charme de Chef",
+    "it": "Amuleto del Capo"
+   },
+   "svs": [
+    "ok",
+    "hold",
+    "ok",
+    "best",
+    "hold"
+   ]
+  },
+  {
+   "id": "cgear",
+   "icon": "🛡️",
+   "name": {
+    "en": "Chief - Gear",
+    "ko": "영주 장비",
+    "zh": "领主装备",
+    "ja": "領主装備",
+    "es": "Equipo de Jefe",
+    "pt": "Equipamento de Chefe",
+    "tr": "Şef Ekipmanı",
+    "ar": "عتاد الحاكم",
+    "id": "Perlengkapan Kepala",
+    "de": "Anführer-Ausrüstung",
+    "fr": "Équipement de Chef",
+    "it": "Equipaggiamento Capo"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "hold",
+    "best"
+   ]
+  },
+  {
+   "id": "shard",
+   "icon": "🧩",
+   "name": {
+    "en": "Hero - Shard",
+    "ko": "영웅 조각",
+    "zh": "英雄碎片",
+    "ja": "英雄の欠片",
+    "es": "Fragmento de Héroe",
+    "pt": "Fragmento de Herói",
+    "tr": "Kahraman Parçası",
+    "ar": "شظايا الأبطال",
+    "id": "Pecahan Pahlawan",
+    "de": "Helden-Splitter",
+    "fr": "Éclat de Héros",
+    "it": "Frammenti Eroe"
+   },
+   "svs": [
+    "hold",
+    "best",
+    "ok",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "widget",
+   "icon": "⚙️",
+   "name": {
+    "en": "Hero - Widget Gear",
+    "ko": "전용 장비 부속품",
+    "zh": "专属装备零件",
+    "ja": "専用装備パーツ",
+    "es": "Complemento exclusivo",
+    "pt": "Ferramenta exclusiva",
+    "tr": "Kahraman Özel Ekipmanı",
+    "ar": "جزء عتاد حصري",
+    "id": "Perlengkapan Khusus Pahlawan",
+    "de": "Exklusives Element",
+    "fr": "Composant d’Équipement Exclusif",
+    "it": "Equipaggiamento Esclusivo Eroe"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "ok",
+    "best"
+   ]
+  },
+  {
+   "id": "mithril",
+   "icon": "🪨",
+   "name": {
+    "en": "Hero - Mithril",
+    "ko": "미스릴",
+    "zh": "秘银",
+    "ja": "ミスリル",
+    "es": "Mithril",
+    "pt": "Mithril",
+    "tr": "Kahraman - Mitril",
+    "ar": "ميثريل",
+    "id": "Pahlawan - Mithril",
+    "de": "Mithril",
+    "fr": "Mithril",
+    "it": "Eroe - Mithril"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "ok",
+    "best"
+   ]
+  },
+  {
+   "id": "essence",
+   "icon": "💠",
+   "name": {
+    "en": "Hero - Essence Stones",
+    "ko": "마스터리 에너지석",
+    "zh": "专精能源石",
+    "ja": "精錬エナジー源石",
+    "es": "Piedra de esencia",
+    "pt": "Pedra de Essência",
+    "tr": "Kahraman - Öz Taşları",
+    "ar": "حجر الجوهر",
+    "id": "Pahlawan - Batu Esensi",
+    "de": "Essenzstein",
+    "fr": "Pierre d’Essence",
+    "it": "Eroe - Pietre Essenza"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "ok",
+    "best"
+   ]
+  },
+  {
+   "id": "akey",
+   "icon": "🗝️",
+   "name": {
+    "en": "Advanced Recruitment Keys",
+    "ko": "고급 모집 열쇠",
+    "zh": "高级招募钥匙",
+    "ja": "上級募集の鍵",
+    "es": "Llaves de Reclutamiento Avanzado",
+    "pt": "Chaves de Recrutamento Avançado",
+    "tr": "Gelişmiş Alım Anahtarları",
+    "ar": "مفاتيح التجنيد المتقدم",
+    "id": "Kunci Rekrutmen Lanjutan",
+    "de": "Erweiterte Rekrutierungsschlüssel",
+    "fr": "Clés de Recrutement Avancé",
+    "it": "Chiavi Reclutamento Avanzato"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "ekey",
+   "icon": "🔑",
+   "name": {
+    "en": "Epic Recruitment Keys",
+    "ko": "에픽 모집 열쇠",
+    "zh": "史诗招募钥匙",
+    "ja": "エピック募集の鍵",
+    "es": "Llaves de Reclutamiento Épico",
+    "pt": "Chaves de Recrutamento Épico",
+    "tr": "Epik Alım Anahtarları",
+    "ar": "مفاتيح التجنيد الملحمي",
+    "id": "Kunci Rekrutmen Epik",
+    "de": "Epische Rekrutierungsschlüssel",
+    "fr": "Clés de Recrutement Épique",
+    "it": "Chiavi Reclutamento Epico"
+   },
+   "svs": [
+    "hold",
+    "hold",
+    "hold",
+    "hold",
+    "hold"
+   ]
+  },
+  {
+   "id": "shovel",
+   "icon": "⛏️",
+   "name": {
+    "en": "Snow Shovels",
+    "ko": "눈삽",
+    "zh": "雪铲",
+    "ja": "スコップ",
+    "es": "Palas de nieve",
+    "pt": "Pás de Neve",
+    "tr": "Kar Kürekleri",
+    "ar": "مجارف الثلج",
+    "id": "Sekop Salju",
+    "de": "Schneeschaufeln",
+    "fr": "Pelles à neige",
+    "it": "Pale da Neve"
+   },
+   "event": "lost-loot"
+  },
+  {
+   "id": "orb",
+   "icon": "❄️",
+   "name": {
+    "en": "Ice Orbs",
+    "ko": "얼음 수정구",
+    "zh": "冰晶球",
+    "ja": "アイスボール",
+    "es": "Orbes de hielo",
+    "pt": "Orbes de Gelo",
+    "tr": "Buz Küreleri",
+    "ar": "الكرات الجليدية",
+    "id": "Bola Es",
+    "de": "Eiskugeln",
+    "fr": "Orbes de glace",
+    "it": "Sfere di Ghiaccio"
+   },
+   "event": "penguin-park"
+  },
+  {
+   "id": "coin",
+   "icon": "🐧",
+   "name": {
+    "en": "Penguin Coins",
+    "ko": "펭귄 코인",
+    "zh": "企鹅币",
+    "ja": "ペンギンコイン",
+    "es": "Monedas de pingüino",
+    "pt": "Moedas do Pinguim",
+    "tr": "Penguen Paraları",
+    "ar": "عملات البطريق",
+    "id": "Koin Penguin",
+    "de": "Pinguin-Münzen",
+    "fr": "Pièces du manchot",
+    "it": "Monete Pinguino"
+   },
+   "event": "penguin-shop"
+  },
+  {
+   "id": "enigma",
+   "icon": "🎁",
+   "name": {
+    "en": "Frosty Fortune / Enigma Currency",
+    "ko": "서리 행운 / 수수께끼 화폐",
+    "zh": "冰霜奇遇 / 谜境货币",
+    "ja": "フロスティフォーチュン通貨",
+    "es": "Moneda Fortuna Helada / Enigma",
+    "pt": "Moeda Fortuna Gelada / Enigma",
+    "tr": "Buzul Şansı / Enigma Parası",
+    "ar": "عملة الحظ الجليدي / اللغز",
+    "id": "Mata Uang Frosty Fortune / Enigma",
+    "de": "Frostiges Glück / Enigma-Währung",
+    "fr": "Monnaie Frosty Fortune / Énigme",
+    "it": "Valuta Fortuna Gelida / Enigma"
+   },
+   "event": "emporium-of-enigma"
+  }
+ ],
+ "dailyMissions": [
+  {
+   "id": "login",
+   "name": {
+    "en": "Log in (1/1)",
+    "ko": "로그인 (1/1)",
+    "zh": "登录游戏 (1/1)",
+    "ja": "ログイン (1/1)",
+    "es": "Iniciar sesión (1/1)",
+    "pt": "Entrar no jogo (1/1)",
+    "tr": "Giriş Yap (1/1)",
+    "ar": "تسجيل الدخول (1/1)",
+    "id": "Masuk (1/1)",
+    "de": "Anmelden (1/1)",
+    "fr": "Connexion (1/1)",
+    "it": "Accesso (1/1)"
+   }
+  },
+  {
+   "id": "speedup",
+   "name": {
+    "en": "1,000 Minutes Speedup",
+    "ko": "가속 1,000분 사용",
+    "zh": "使用1,000分钟加速",
+    "ja": "加速 1,000分",
+    "es": "1,000 Min. de Acelerador",
+    "pt": "1.000 Min. de Acelerador",
+    "tr": "1.000 Dk Hızlandırma",
+    "ar": "تسريع 1,000 دقيقة",
+    "id": "Percepatan 1.000 Menit",
+    "de": "1.000 Min. Beschleunigung",
+    "fr": "1 000 Min. Accélération",
+    "it": "1.000 Min. Acceleratore"
+   }
+  },
+  {
+   "id": "epic",
+   "name": {
+    "en": "2× Epic Keys",
+    "ko": "에픽 열쇠 2개",
+    "zh": "2把史诗钥匙",
+    "ja": "エピック鍵 2回",
+    "es": "2× Llaves Épicas",
+    "pt": "2× Chaves Épicas",
+    "tr": "2× Epik Anahtar",
+    "ar": "2× مفاتيح ملحمية",
+    "id": "2× Kunci Epik",
+    "de": "2× Epische Schlüssel",
+    "fr": "2× Clés Épiques",
+    "it": "2× Chiavi Epiche"
+   }
+  },
+  {
+   "id": "intel",
+   "name": {
+    "en": "5 Intel Missions",
+    "ko": "정보 임무 5회",
+    "zh": "5次情报任务",
+    "ja": "情報ミッション 5回",
+    "es": "5 Misiones de Inteligencia",
+    "pt": "5 Missões de Inteligência",
+    "tr": "5 İstihbarat Görevi",
+    "ar": "5 مهام استخبارات",
+    "id": "5 Misi Intel",
+    "de": "5 Geheimdienst-Missionen",
+    "fr": "5 Missions Renseignement",
+    "it": "5 Missioni Intelligence"
+   }
+  },
+  {
+   "id": "troops",
+   "name": {
+    "en": "30,000 Troop Power",
+    "ko": "병력 전투력 30,000",
+    "zh": "提升30,000部队战力",
+    "ja": "兵士総力 30,000",
+    "es": "30,000 Poder de Tropas",
+    "pt": "30.000 Poder de Tropas",
+    "tr": "30.000 Birlik Gücü",
+    "ar": "30,000 قوة قوات",
+    "id": "30.000 Kekuatan Pasukan",
+    "de": "30.000 Truppenkraft",
+    "fr": "30 000 Puissance Troupes",
+    "it": "30.000 Potere Truppe"
+   }
+  },
+  {
+   "id": "beasts",
+   "name": {
+    "en": "Defeat 10 Beasts",
+    "ko": "야수 10마리 처치",
+    "zh": "击败10只野兽",
+    "ja": "野獣 10体討伐",
+    "es": "Derrotar 10 Bestias",
+    "pt": "Derrotar 10 Feras",
+    "tr": "10 Canavar Yen",
+    "ar": "هزيمة 10 وحوش",
+    "id": "Kalahkan 10 Monster",
+    "de": "10 Bestien besiegen",
+    "fr": "Vaincre 10 Bêtes",
+    "it": "Sconfiggi 10 Bestie"
+   }
+  }
+ ]
+}

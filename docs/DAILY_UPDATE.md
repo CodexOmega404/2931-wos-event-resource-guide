@@ -1,0 +1,47 @@
+# Daily event update
+
+The page works out "today", the matrix, the calculator, the checklist and the chat messages from two files:
+
+| File | Holds | Changed by |
+| --- | --- | --- |
+| `data/calendar.json` | Event dates for State 2931 | `tools/update_calendar.py` only |
+| `data/events.json` | Names, summaries, point values, 12 languages | Whoever adds event details |
+
+A daily update changes only `data/`. It never changes `index.html` or `tools/`.
+
+## Steps
+
+1. Start from the latest `main`.
+2. Run `python3 tools/update_calendar.py`.
+   - `STOP`: the site could not be read safely. Publish nothing and report it. The live page keeps working, because its dates reach four weeks ahead.
+3. Handle what the report lists:
+   - **NEW EVENTS**: add an entry under `events`. Use the exact id from the report.
+   - **NEW GUIDE PAGES**: read the page and add its details (see below).
+   - **CHANGED GUIDE PAGES**: compare the page's facts with ours and correct what differs. Set `checked` to today.
+   - **UNREADABLE GUIDE PAGES**: keep the current details and mention it in the report.
+   - **REMOVED** dates that are still in the future: normal when an event moves. Mention it in the report.
+4. Run `python3 tools/validate_data.py`. Fix every error.
+5. Run `node tools/check_page.js`. It must report 0 problems.
+6. Commit to `main` and push.
+7. About two minutes later, confirm that `https://codexomega404.github.io/2931-wos-event-resource-guide/data/calendar.json` shows today's `checked` date.
+
+Stop without publishing if a step fails and cannot be fixed with certainty.
+
+## Adding event details
+
+Read only the pages the report names. WoS Guru's terms bar bulk scraping and republishing substantial portions, so:
+
+- Take facts: dates, point values, stages, targets.
+- Write two or three short summary lines in our own words. Never paste its sentences.
+- Keep the `url`, which becomes the source link on the page.
+
+Rules for the data:
+
+- Every text needs all 12 languages: `en ko zh ja es pt tr ar id de fr it`. The page lists them under the names in `UI_I18N`.
+- Take event and item names from WoS Guru's own translated pages where they exist (`/ko`, `/ja`, `/zh-TW`, `/es`, `/pt-BR`, `/de`, `/fr`, `/ar`), because those follow the game. Convert `zh-TW` to Simplified Chinese.
+- Never guess a number. If the page gives no point values, leave out `scoring`. The popup then says that only dates are available.
+- State 2931 opened on 25 May 2025. Skip values for older states until our state reaches that day. Level 12 troops score from state day 695 (20 April 2027).
+- `scoring[].action` must exist in `actions`. Add a new action when none fits, and set its `row` to the matching matrix row or `null`.
+- Events with daily stages list `stages` in order, and each score names its stage numbers. The number of stages must equal the number of days.
+- `during` gives an event the dates of its parent event.
+- `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
