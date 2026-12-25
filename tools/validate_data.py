@@ -67,6 +67,8 @@ def main():
             errors.append(f'action {name}: unknown row {action["row"]}')
     for name, row in rows.items():
         check_text(f'row {name}', row['name'])
+        if 'tip' in row:
+            check_text(f'row {name} tip', row['tip'])
         if ('svs' in row) == ('event' in row):
             errors.append(f'row {name}: needs either svs or event')
         if 'svs' in row and (len(row['svs']) != 5 or set(row['svs']) - {'best', 'ok', 'hold'}):
@@ -115,6 +117,8 @@ def main():
         for row in list(event.get('counts', {}).get('rows', [])) + list(event.get('daily', {})):
             if row not in rows:
                 errors.append(f'event {name}: unknown row {row}')
+        if any(n not in range(1, 6) for n in event.get('counts', {}).get('days', [])):
+            errors.append(f'event {name}: counts days must be 1 to 5')
         if set(event.get('daily', {}).values()) - missions:
             errors.append(f'event {name}: unknown daily mission')
 

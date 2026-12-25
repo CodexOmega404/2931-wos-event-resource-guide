@@ -1203,7 +1203,7 @@
       filterStd: "Standard Resources",
       filterEv: "Event-Only Resources",
       sortBest: "Sort: Best to Spend Today ↓",
-      sortStd: "Sort: Standard Order (1–20)",
+      sortStd: "Sort: Standard Order (1–21)",
       legBest: "Best",
       legBestTxt: "= Spend Fully",
       legOk: "OK",
@@ -1322,7 +1322,7 @@
       filterStd: "기본 자원",
       filterEv: "이벤트 전용 자원",
       sortBest: "정렬: 오늘 사용 추천순 ↓",
-      sortStd: "정렬: 기본 순서 (1–20)",
+      sortStd: "정렬: 기본 순서 (1–21)",
       legBest: "추천",
       legBestTxt: "= 전부 사용",
       legOk: "최소",
@@ -1441,7 +1441,7 @@
       filterStd: "常规资源",
       filterEv: "活动专属资源",
       sortBest: "排序：今日最推荐消耗 ↓",
-      sortStd: "排序：标准顺序 (1–20)",
+      sortStd: "排序：标准顺序 (1–21)",
       legBest: "最佳",
       legBestTxt: "= 全部消耗",
       legOk: "少量",
@@ -1560,7 +1560,7 @@
       filterStd: "通常資源",
       filterEv: "イベント限定資源",
       sortBest: "並び替え: 今日使うべき順 ↓",
-      sortStd: "並び替え: 標準順 (1–20)",
+      sortStd: "並び替え: 標準順 (1–21)",
       legBest: "最適",
       legBestTxt: "= 全て消費",
       legOk: "最小",
@@ -1679,7 +1679,7 @@
       filterStd: "Recursos Estándar",
       filterEv: "Solo de Evento",
       sortBest: "Orden: Mejor para Gastar Hoy ↓",
-      sortStd: "Orden: Estándar (1–20)",
+      sortStd: "Orden: Estándar (1–21)",
       legBest: "Óptimo",
       legBestTxt: "= Gastar Todo",
       legOk: "OK",
@@ -1798,7 +1798,7 @@
       filterStd: "Recursos Padrão",
       filterEv: "Apenas de Evento",
       sortBest: "Ordenar: Melhor para Gastar Hoje ↓",
-      sortStd: "Ordenar: Ordem Padrão (1–20)",
+      sortStd: "Ordenar: Ordem Padrão (1–21)",
       legBest: "Melhor",
       legBestTxt: "= Gastar Tudo",
       legOk: "OK",
@@ -1917,7 +1917,7 @@
       filterStd: "Standart Kaynaklar",
       filterEv: "Sadece Etkinlik",
       sortBest: "Sırala: Bugün En İyi Harcanan ↓",
-      sortStd: "Sırala: Standart Sıra (1–20)",
+      sortStd: "Sırala: Standart Sıra (1–21)",
       legBest: "En İyi",
       legBestTxt: "= Tamamını Harca",
       legOk: "OK",
@@ -2036,7 +2036,7 @@
       filterStd: "الموارد الأساسية",
       filterEv: "موارد الفعاليات فقط",
       sortBest: "ترتيب: الأفضل للإنفاق اليوم ↓",
-      sortStd: "ترتيب: الترتيب القياسي (1–20)",
+      sortStd: "ترتيب: الترتيب القياسي (1–21)",
       legBest: "الأفضل",
       legBestTxt: "= أنفق بالكامل",
       legOk: "مقبول",
@@ -2155,7 +2155,7 @@
       filterStd: "Sumber Daya Standar",
       filterEv: "Khusus Acara",
       sortBest: "Urutkan: Terbaik Hari Ini ↓",
-      sortStd: "Urutkan: Urutan Standar (1–20)",
+      sortStd: "Urutkan: Urutan Standar (1–21)",
       legBest: "Terbaik",
       legBestTxt: "= Gunakan Semua",
       legOk: "OK",
@@ -2274,7 +2274,7 @@
       filterStd: "Standard-Ressourcen",
       filterEv: "Nur Event-Ressourcen",
       sortBest: "Sortieren: Heute am besten ↓",
-      sortStd: "Sortieren: Standard (1–20)",
+      sortStd: "Sortieren: Standard (1–21)",
       legBest: "Optimal",
       legBestTxt: "= Voll ausgeben",
       legOk: "OK",
@@ -2393,7 +2393,7 @@
       filterStd: "Ressources Standard",
       filterEv: "Événement Uniquement",
       sortBest: "Trier : Meilleur Aujourd'hui ↓",
-      sortStd: "Trier : Ordre Standard (1–20)",
+      sortStd: "Trier : Ordre Standard (1–21)",
       legBest: "Idéal",
       legBestTxt: "= Tout dépenser",
       legOk: "OK",
@@ -2512,7 +2512,7 @@
       filterStd: "Risorse Standard",
       filterEv: "Solo Evento",
       sortBest: "Ordina: Migliori da Usare Oggi ↓",
-      sortStd: "Ordina: Ordine Standard (1–20)",
+      sortStd: "Ordina: Ordine Standard (1–21)",
       legBest: "Ottimale",
       legBestTxt: "= Spendi Tutto",
       legOk: "OK",
@@ -2954,7 +2954,7 @@
       const stage = stageOn(run, day);
       const items = (ev.scoring || []).filter(s => DATA.actions[s.action].row === row.id && (!s.stages || s.stages.includes(stage)));
       const notes = [];
-      if (ev.counts && ev.counts.rows.includes(row.id)) notes.push(t(ev.counts.note));
+      if (ev.counts && ev.counts.rows.includes(row.id) && (!ev.counts.days || ev.counts.days.includes(Math.round((day - run.start) / DAY) + 1))) notes.push(t(ev.counts.note));
       const mission = ev.daily && ev.daily[row.id];
       if (mission) notes.push(fill('dailyNote', { m: missionName(mission) }));
       if (items.length || notes.length) list.push({ run, stage, items, notes, daily: !!mission });
@@ -2985,6 +2985,8 @@
       return entries.some(e => e.run !== svs) ? 'ok' : 'hold';
     }
     if (!entries.length) return 'hold';
+    /* Gathering cannot be saved up, so it never waits for a better day */
+    if (row.renews) return scoring(day) ? 'best' : 'ok';
     if (nextSvsBest(row, day)) return scoring(day) >= 2 || entries.some(e => e.daily) ? 'ok' : 'wait';
     const first = today();
     const top = Math.max(...Array.from({ length: MATRIX_DAYS }, (_, i) => scoring(first + i * DAY)));
@@ -3006,15 +3008,16 @@
   }
 
   function saveCallout(row, day) {
-    const best = nextSvsBest(row, day);
+    const best = !row.renews && nextSvsBest(row, day);
     return best && best > day ? `<div class="modal-wait-box">${esc(fill('waitWhy', { d: dayWithTime(best) }))}</div>` : '';
   }
 
   function svsGuideHtml(row) {
     if (!row.svs) return '';
+    const tip = row.tip ? `<p style="margin:10px 0 0;">${esc(loc(row.tip))}</p>` : '';
     const days = kind => row.svs.map((s, i) => (s === kind ? tx('days')[i] : null)).filter(Boolean).join(', ');
     if (!days('best') && !days('ok')) return `<p style="margin:0;">${esc(t('svsNone'))}</p>`;
-    return `<p style="margin:0;"><strong>✓ ${esc(t('legBest'))}:</strong> ${esc(days('best'))}${days('ok') ? `<br><strong>${esc(t('legOk'))}:</strong> ${esc(days('ok'))}` : ''}</p>`;
+    return `<p style="margin:0;"><strong>✓ ${esc(t('legBest'))}:</strong> ${esc(days('best'))}${days('ok') ? `<br><strong>${esc(t('legOk'))}:</strong> ${esc(days('ok'))}` : ''}</p>` + tip;
   }
 
   /* Point values for one resource in State-versus-State, grouped by day */
@@ -3030,7 +3033,8 @@
   }
 
   /* Credit for point targets that WoS Guru does not list */
-  const targetsCredit = ev => (ev.targetsFrom ? `${esc(t('targetsFrom'))} ${ev.targetsFrom.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}` : '');
+  const linkTo = site => `<a href="${esc(site.url)}" target="_blank" rel="noopener">${esc(site.name)}</a>`;
+  const targetsCredit = ev => (ev.targetsFrom ? `${esc(t('targetsFrom'))} ${ev.targetsFrom.map(linkTo).join(', ')}` : '');
 
   /* ---------- Event details popup ---------- */
   function openEvent(id, focus) {
@@ -3061,10 +3065,11 @@
       parts.push(`<div class="modal-sec-title">${esc(t('milestones'))}</div><p style="margin:0;">${ev.targets.map((list, i) => `${ev.stages ? `<strong>${esc(stageWord(ev, i + 1))}:</strong> ` : ''}${list.map(fmtNum).join(' · ')}`).join('<br>')}</p>`);
       if (ev.targetsFrom) parts.push(`<p class="source-line">${targetsCredit(ev)}</p>`);
     }
-    if (ev.counts) parts.push(`<p style="margin:10px 0 0;">${DATA.rows.filter(r => ev.counts.rows.includes(r.id)).map(r => `${r.icon} ${esc(loc(r.name))}`).join(' · ')}<br>${esc(t(ev.counts.note))}</p>`);
+    if (ev.counts) parts.push(`<p style="margin:10px 0 0;">${DATA.rows.filter(r => ev.counts.rows.includes(r.id)).map(r => `${r.icon} ${esc(loc(r.name))}`).join(' · ')}${ev.counts.days ? ` (${ev.counts.days.map(n => esc(tx('days')[n - 1])).join(', ')})` : ''}<br>${esc(t(ev.counts.note))}</p>`);
     if (ev.by === 'alliance') parts.push(`<p class="source-line">${esc(t('allianceAdded'))}</p>`);
     else if (ev.pointsBy === 'alliance') parts.push(`<p class="source-line">${esc(t('alliancePoints'))}</p>`);
-    else if (!guide && !scoring.length) parts.push(`<p class="source-line">${esc(t('noDetails'))}</p>`);
+    else if (!guide && !scoring.length && !ev.counts) parts.push(`<p class="source-line">${esc(t('noDetails'))}</p>`);
+    if (ev.from) parts.push(`<p class="source-line">${esc(t('source')).replace('WoS Guru', ev.from.map(linkTo).join(', '))}</p>`);
     if (guide) parts.push(`<p class="source-line">${esc(t('source'))} · <a href="${esc(guide.url)}" target="_blank" rel="noopener">${esc(t('openGuide'))}</a></p>`);
     openModal(runs.length ? fmtRun(focus || runs[0]) : '', loc(ev.name), parts.join(''));
   }

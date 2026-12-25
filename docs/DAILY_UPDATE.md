@@ -47,3 +47,6 @@ Rules for the data:
 - `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
 - `targets` holds an event's point targets, one list per stage (or a single list). The calculator recommends amounts only against these, so add them only when the source publishes them.
 - `targetsFrom` credits targets that come from other sites. The State-versus-State Preparation targets do, because WoS Guru does not print them. A changed WoS Guru page is no reason to remove them.
+- Gathering has its own matrix row. When an event pays points for it, use the `gather` action (points per 1,000 Meat, 1,000 Wood, 200 Coal or 50 Iron). When it only has a gathering mission, add `gather` to the event's `counts.rows`, with `counts.days` if it counts on some days only.
+- `from` credits details that come from sites other than WoS Guru.
+- If WoS Guru answers "busy" (429), the script waits a minute and tries again. Read its pages one at a time.
