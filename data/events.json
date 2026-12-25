@@ -1194,7 +1194,22 @@
     "de": "König des Eisfelds",
     "fr": "Roi de la Banquise",
     "it": "Re del Campo di Ghiaccio"
-   }
+   },
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "gather"
+    ],
+    "days": [
+     7
+    ]
+   },
+   "from": [
+    {
+     "name": "WoS Guru",
+     "url": "https://wosguru.com/king-of-icefield"
+    }
+   ]
   },
   "suncastle": {
    "name": {
