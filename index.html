@@ -2749,13 +2749,30 @@
   }
 
   function closeLangModal() {
-    document.getElementById('lang-modal').classList.add('hidden');
+    const modal = document.getElementById('lang-modal');
+    if (modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    saveLanguage(); // closing without picking keeps the language shown
+  }
+
+  function saveLanguage() {
+    try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+  }
+
+  /* False when the browser blocks saved data, so a choice would be forgotten on every refresh */
+  function canRemember() {
+    try {
+      localStorage.setItem(`${LANG_STORAGE_KEY}_test`, '1');
+      const works = localStorage.getItem(`${LANG_STORAGE_KEY}_test`) === '1';
+      localStorage.removeItem(`${LANG_STORAGE_KEY}_test`);
+      return works;
+    } catch (e) { return false; }
   }
 
   /* Switch language and remember the choice */
   function setLanguage(code) {
     applyLanguage(code, true);
-    try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+    saveLanguage();
   }
 
   function applyLanguage(code, notify) {
@@ -3885,9 +3902,9 @@
     if (savedLang && UI_I18N[savedLang]) {
       applyLanguage(savedLang);
     } else {
-      /* Google Sites gives pasted embed code a new web address on each load, so a saved
-         choice can be missing. Use the visitor's browser language instead of asking again. */
+      /* First visit: start in the browser's language and ask. Never ask if the answer cannot be saved. */
       applyLanguage(detectBrowserLang());
+      if (canRemember()) openLangModal();
     }
     setupPinnedHeaders();
     loadData();
