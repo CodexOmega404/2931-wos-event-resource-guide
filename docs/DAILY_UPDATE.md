@@ -45,3 +45,4 @@ Rules for the data:
 - Events with daily stages list `stages` in order, and each score names its stage numbers. The number of stages must equal the number of days.
 - `during` gives an event the dates of its parent event.
 - `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
+- `targets` holds an event's point targets, one list per stage (or a single list). The calculator recommends amounts only against these, so add them only when the source publishes them.

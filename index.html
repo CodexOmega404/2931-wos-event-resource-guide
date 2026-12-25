@@ -742,6 +742,19 @@
     background: var(--surface); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600;
   }
 
+  .rec-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+  .rec-bar p { flex: 1 1 260px; margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+  .rec-panel { border: 1px solid #C4B5FD; background: var(--surface); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; font-size: 13px; }
+  .rec-panel h3 { margin: 0 0 10px; font-size: 16px; }
+  .rec-panel p { margin: 10px 0 6px; }
+  .rec-panel .filter-bar { margin: 6px 0 10px; }
+  .rec-label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .rec-list { list-style: none; margin: 0 0 10px; padding: 0; }
+  .rec-list li { padding: 9px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+  .rec-list small { display: block; font-size: 12px; color: var(--ink-muted); }
+  .rec-list .pill-badge { margin-inline-start: 6px; }
+  .rec-panel .rec-fine { font-size: 12px; color: var(--ink-muted); }
+
   .calc-summary {
     background: var(--accent-green-soft); border: 1px solid #86EFAC;
     border-radius: var(--radius-md); padding: 14px;
@@ -932,17 +945,17 @@
       </div>
       <div class="time-bar">
         <div class="time-switch" role="group" aria-label="Time zone">
-          <button type="button" class="chip-btn" data-time-mode="utc">UTC (game time)</button>
-          <button type="button" class="chip-btn" data-time-mode="local">My time</button>
+          <button type="button" class="chip-btn" data-time-mode="utc">UTC (Game Time)</button>
+          <button type="button" class="chip-btn" data-time-mode="local">My Time</button>
         </div>
         <span class="reset-pill" id="reset-pill"></span>
         <p class="time-note hidden" id="time-note"></p>
       </div>
       <nav class="desktop-tabs" aria-label="Main sections">
-        <button class="tab-btn active" data-tab="daily">1. Quick Matrix</button>
-        <button class="tab-btn" data-tab="resources">2. Points Calculator</button>
-        <button class="tab-btn" data-tab="calendar">3. Upcoming Calendar</button>
-        <button class="tab-btn" data-tab="chat">4. Alliance Chat</button>
+        <button class="tab-btn active" data-tab="daily"><span aria-hidden="true">✅</span><span>Quick Matrix</span></button>
+        <button class="tab-btn" data-tab="resources"><span aria-hidden="true">🧮</span><span>Points Calculator</span></button>
+        <button class="tab-btn" data-tab="calendar"><span aria-hidden="true">🗓️</span><span>Upcoming Calendar</span></button>
+        <button class="tab-btn" data-tab="chat"><span aria-hidden="true">💬</span><span>Alliance Chat</span></button>
       </nav>
     </header>
 
@@ -1028,6 +1041,12 @@
         </div>
 
         <div class="calc-grid" id="calc-inputs"></div>
+
+        <div class="rec-bar" id="rec-bar">
+          <button type="button" class="btn btn-green" id="rec-btn" aria-expanded="false" aria-controls="rec-panel"></button>
+          <p id="rec-hint"></p>
+        </div>
+        <div class="rec-panel hidden" id="rec-panel" aria-live="polite"></div>
 
         <div class="calc-summary">
           <div class="calc-nums">
@@ -1168,10 +1187,10 @@
     en: {
       eyebrow: "State 2931 • AVG Alliance",
       appTitle: "Interactive Event Resource Guide",
-      tab1: "1. Quick Matrix",
-      tab2: "2. Points Calculator",
-      tab3: "3. Upcoming Calendar",
-      tab4: "4. Alliance Chat",
+      tab1: "Quick Matrix",
+      tab2: "Points Calculator",
+      tab3: "Upcoming Calendar",
+      tab4: "Alliance Chat",
       mtab1: "Matrix",
       mtab2: "Calculator",
       mtab3: "Calendar",
@@ -1255,23 +1274,41 @@
       chatSave: "SAVE FOR LATER",
       chatEnds: "ENDS TODAY (23:59 UTC)",
       chatStarts: "STARTING SOON",
-      timeUtc: "UTC (game time)",
-      timeLocal: "My time ({z})",
+      timeUtc: "UTC (Game Time)",
+      timeLocal: "My Time ({z})",
       timeSwitch: "Time zone",
       resetIn: "Next daily reset in {t}",
       dayNote: "A game day starts at 00:00 UTC, which is {t} your time. Each date below shows when that game day starts for you.",
       expected: "expected",
       later: "Later big dates",
       openGuide: "Open the full guide",
-      chatEndsOn: "ENDS"
+      chatEndsOn: "ENDS",
+      recBtn: "Recommend Amounts",
+      recHint: "Enter what you have, then tap the button for a spending plan. Leave the boxes empty to see how much of each resource a target takes.",
+      recTitle: "Recommended Amounts",
+      recGoal: "Point target in {e}",
+      recHave: "Points you already have there",
+      recPick: "Any one of these takes you to {n} points:",
+      recPlan: "Spend this to reach {n} points:",
+      recShort: "What you entered is not enough for {n} points. Using all of it leaves you {m} points short.",
+      recDone: "You already have enough points for this target.",
+      recNoGoal: "{e} has no point target in our data, so we can’t recommend a set amount for it.",
+      recRank: "Points for each one, highest first:",
+      recMulti: "Scores in {n} events",
+      recBySpeed: "Speedups used for this also score in {e}.",
+      recByResult: "What you finish with this also scores in {e}.",
+      recNone: "Nothing in this list scores in more than one event on this day.",
+      recDays: "Days when one resource scores in several events",
+      recUse: "Use These Amounts",
+      recOrder: "Order: resources that score in the most events first, then those worth the most points each. It does not weigh how rare a resource is."
     },
     ko: {
       eyebrow: "State 2931 • AVG 연맹",
       appTitle: "인터랙티브 이벤트 자원 가이드",
-      tab1: "1. 빠른 매트릭스",
-      tab2: "2. 포인트 계산기",
-      tab3: "3. 예정 이벤트 일정",
-      tab4: "4. 연맹 공지",
+      tab1: "빠른 매트릭스",
+      tab2: "포인트 계산기",
+      tab3: "예정 이벤트 일정",
+      tab4: "연맹 공지",
       mtab1: "매트릭스",
       mtab2: "계산기",
       mtab3: "일정",
@@ -1363,15 +1400,33 @@
       expected: "예상",
       later: "이후 주요 일정",
       openGuide: "전체 가이드 열기",
-      chatEndsOn: "종료"
+      chatEndsOn: "종료",
+      recBtn: "추천 수량 보기",
+      recHint: "보유 수량을 입력하고 버튼을 누르면 사용 계획이 나옵니다. 비워 두면 목표 달성에 자원별로 얼마나 필요한지 보여 줍니다.",
+      recTitle: "추천 수량",
+      recGoal: "{e} 목표 점수",
+      recHave: "이미 획득한 점수",
+      recPick: "다음 중 하나만으로 {n}점에 도달합니다:",
+      recPlan: "{n}점에 도달하려면 이만큼 사용하세요:",
+      recShort: "입력한 수량으로는 {n}점에 부족합니다. 모두 사용해도 {m}점이 모자랍니다.",
+      recDone: "이미 이 목표를 달성할 점수가 있습니다.",
+      recNoGoal: "{e}: 목표 점수 자료가 없어 정해진 수량을 추천할 수 없습니다.",
+      recRank: "1개당 점수(높은 순):",
+      recMulti: "이벤트 {n}개에서 점수 획득",
+      recBySpeed: "여기에 쓰는 가속은 {e}에서도 점수가 됩니다.",
+      recByResult: "이것으로 완료한 작업은 {e}에서도 점수가 됩니다.",
+      recNone: "이날은 두 개 이상의 이벤트에서 점수가 되는 항목이 없습니다.",
+      recDays: "한 자원이 여러 이벤트에서 점수가 되는 날",
+      recUse: "이 수량 적용",
+      recOrder: "순서: 가장 많은 이벤트에서 점수가 되는 자원, 그다음 1개당 점수가 높은 자원. 자원의 희귀도는 고려하지 않습니다."
     },
     zh: {
       eyebrow: "2931区 • AVG 联盟",
       appTitle: "交互式活动资源指南",
-      tab1: "1. 快速矩阵",
-      tab2: "2. 积分计算器",
-      tab3: "3. 即将到来日历",
-      tab4: "4. 联盟公告",
+      tab1: "快速矩阵",
+      tab2: "积分计算器",
+      tab3: "即将到来日历",
+      tab4: "联盟公告",
       mtab1: "矩阵",
       mtab2: "计算器",
       mtab3: "日历",
@@ -1463,15 +1518,33 @@
       expected: "预计",
       later: "之后的重要日期",
       openGuide: "打开完整攻略",
-      chatEndsOn: "结束"
+      chatEndsOn: "结束",
+      recBtn: "推荐使用数量",
+      recHint: "输入你拥有的数量，再点按钮获取使用计划。留空则显示每种资源达到目标所需的数量。",
+      recTitle: "推荐数量",
+      recGoal: "{e} 的积分目标",
+      recHave: "你已获得的积分",
+      recPick: "以下任选一项即可达到 {n} 积分：",
+      recPlan: "使用以下数量即可达到 {n} 积分：",
+      recShort: "输入的数量不足以达到 {n} 积分。全部用完仍差 {m} 积分。",
+      recDone: "你的积分已达到此目标。",
+      recNoGoal: "我们的数据中没有 {e} 的积分目标，因此无法推荐固定数量。",
+      recRank: "每个的积分（从高到低）：",
+      recMulti: "在 {n} 个活动中得分",
+      recBySpeed: "为此使用的加速也会在 {e} 中得分。",
+      recByResult: "用它完成的项目也会在 {e} 中得分。",
+      recNone: "当天此列表中没有可在多个活动中得分的项目。",
+      recDays: "一种资源可在多个活动中得分的日子",
+      recUse: "套用这些数量",
+      recOrder: "排序：先是得分活动最多的资源，再是单个积分最高的资源。未考虑资源的稀有程度。"
     },
     ja: {
       eyebrow: "State 2931 • AVG 同盟",
       appTitle: "インタラクティブ イベント資源ガイド",
-      tab1: "1. クイック表",
-      tab2: "2. ポイント計算機",
-      tab3: "3. イベント予定表",
-      tab4: "4. 同盟チャット",
+      tab1: "クイック表",
+      tab2: "ポイント計算機",
+      tab3: "イベント予定表",
+      tab4: "同盟チャット",
       mtab1: "一覧表",
       mtab2: "計算機",
       mtab3: "予定表",
@@ -1563,15 +1636,33 @@
       expected: "予定",
       later: "今後の主な日程",
       openGuide: "詳しいガイドを開く",
-      chatEndsOn: "終了"
+      chatEndsOn: "終了",
+      recBtn: "おすすめの数を見る",
+      recHint: "持っている数を入力してボタンを押すと、使用プランが出ます。空欄のままなら、目標に必要な数を資源ごとに表示します。",
+      recTitle: "おすすめの数",
+      recGoal: "{e} のポイント目標",
+      recHave: "すでに獲得したポイント",
+      recPick: "次のどれか1つで {n} ポイントに届きます：",
+      recPlan: "{n} ポイントに届く使用数：",
+      recShort: "入力した数では {n} ポイントに届きません。全部使っても {m} ポイント足りません。",
+      recDone: "この目標のポイントはすでに達成しています。",
+      recNoGoal: "{e} のポイント目標のデータがないため、決まった数はおすすめできません。",
+      recRank: "1つあたりのポイント（高い順）：",
+      recMulti: "{n} つのイベントで得点",
+      recBySpeed: "これに使う加速は {e} でも得点になります。",
+      recByResult: "これで完了したものは {e} でも得点になります。",
+      recNone: "この日は、複数のイベントで得点になるものがありません。",
+      recDays: "1つの資源が複数のイベントで得点になる日",
+      recUse: "この数を入力する",
+      recOrder: "順番：得点になるイベントが多い資源、次に1つあたりのポイントが高い資源。資源の希少さは考慮していません。"
     },
     es: {
       eyebrow: "Estado 2931 • Alianza AVG",
       appTitle: "Guía Interactiva de Recursos y Eventos",
-      tab1: "1. Matriz Rápida",
-      tab2: "2. Calculadora",
-      tab3: "3. Calendario",
-      tab4: "4. Chat de Alianza",
+      tab1: "Matriz Rápida",
+      tab2: "Calculadora",
+      tab3: "Calendario",
+      tab4: "Chat de Alianza",
       mtab1: "Matriz",
       mtab2: "Cálculo",
       mtab3: "Calendario",
@@ -1663,15 +1754,33 @@
       expected: "previsto",
       later: "Próximas fechas importantes",
       openGuide: "Abrir la guía completa",
-      chatEndsOn: "TERMINA"
+      chatEndsOn: "TERMINA",
+      recBtn: "Recomendar cantidades",
+      recHint: "Indica lo que tienes y pulsa el botón para ver un plan de gasto. Deja las casillas vacías para ver cuánto de cada recurso exige una meta.",
+      recTitle: "Cantidades recomendadas",
+      recGoal: "Meta de puntos en {e}",
+      recHave: "Puntos que ya tienes ahí",
+      recPick: "Cualquiera de estas opciones te lleva a {n} puntos:",
+      recPlan: "Gasta esto para llegar a {n} puntos:",
+      recShort: "Lo que indicaste no alcanza para {n} puntos. Aunque lo uses todo, te faltarán {m}.",
+      recDone: "Ya tienes puntos suficientes para esta meta.",
+      recNoGoal: "No tenemos una meta de puntos para {e}, así que no podemos recomendar una cantidad fija.",
+      recRank: "Puntos por unidad, de mayor a menor:",
+      recMulti: "Suma en {n} eventos",
+      recBySpeed: "Los aceleradores que uses para esto también suman en {e}.",
+      recByResult: "Lo que completes con esto también suma en {e}.",
+      recNone: "Nada de esta lista suma en más de un evento este día.",
+      recDays: "Días en que un recurso suma en varios eventos",
+      recUse: "Usar estas cantidades",
+      recOrder: "Orden: primero lo que suma en más eventos y luego lo que da más puntos por unidad. No tiene en cuenta lo escaso que es cada recurso."
     },
     pt: {
       eyebrow: "Estado 2931 • Aliança AVG",
       appTitle: "Guia Interativo de Recursos e Eventos",
-      tab1: "1. Matriz Rápida",
-      tab2: "2. Calculadora",
-      tab3: "3. Calendário",
-      tab4: "4. Chat da Aliança",
+      tab1: "Matriz Rápida",
+      tab2: "Calculadora",
+      tab3: "Calendário",
+      tab4: "Chat da Aliança",
       mtab1: "Matriz",
       mtab2: "Cálculo",
       mtab3: "Agenda",
@@ -1763,15 +1872,33 @@
       expected: "previsto",
       later: "Próximas datas importantes",
       openGuide: "Abrir o guia completo",
-      chatEndsOn: "TERMINA"
+      chatEndsOn: "TERMINA",
+      recBtn: "Recomendar quantidades",
+      recHint: "Informe o que você tem e toque no botão para ver um plano de gasto. Deixe os campos vazios para ver quanto de cada recurso uma meta exige.",
+      recTitle: "Quantidades recomendadas",
+      recGoal: "Meta de pontos em {e}",
+      recHave: "Pontos que você já tem lá",
+      recPick: "Qualquer uma destas opções leva você a {n} pontos:",
+      recPlan: "Gaste isto para chegar a {n} pontos:",
+      recShort: "O que você informou não basta para {n} pontos. Mesmo usando tudo, faltarão {m}.",
+      recDone: "Você já tem pontos suficientes para esta meta.",
+      recNoGoal: "Não temos uma meta de pontos para {e}, então não podemos recomendar uma quantidade fixa.",
+      recRank: "Pontos por unidade, do maior para o menor:",
+      recMulti: "Pontua em {n} eventos",
+      recBySpeed: "Os aceleradores usados nisso também pontuam em {e}.",
+      recByResult: "O que você concluir com isso também pontua em {e}.",
+      recNone: "Nada nesta lista pontua em mais de um evento neste dia.",
+      recDays: "Dias em que um recurso pontua em vários eventos",
+      recUse: "Usar estas quantidades",
+      recOrder: "Ordem: primeiro o que pontua em mais eventos, depois o que vale mais pontos por unidade. Não considera a raridade de cada recurso."
     },
     tr: {
       eyebrow: "Eyalet 2931 • AVG İttifakı",
       appTitle: "Etkileşimli Etkinlik Kaynak Rehberi",
-      tab1: "1. Hızlı Matris",
-      tab2: "2. Puan Hesaplayıcı",
-      tab3: "3. Etkinlik Takvimi",
-      tab4: "4. İttifak Sohbeti",
+      tab1: "Hızlı Matris",
+      tab2: "Puan Hesaplayıcı",
+      tab3: "Etkinlik Takvimi",
+      tab4: "İttifak Sohbeti",
       mtab1: "Matris",
       mtab2: "Hesap",
       mtab3: "Takvim",
@@ -1863,15 +1990,33 @@
       expected: "bekleniyor",
       later: "Sonraki önemli tarihler",
       openGuide: "Tam rehberi aç",
-      chatEndsOn: "BİTİŞ"
+      chatEndsOn: "BİTİŞ",
+      recBtn: "Miktar Öner",
+      recHint: "Elindekileri gir, sonra harcama planı için düğmeye dokun. Bir hedef için her kaynaktan ne kadar gerektiğini görmek için kutuları boş bırak.",
+      recTitle: "Önerilen Miktarlar",
+      recGoal: "{e} puan hedefi",
+      recHave: "Orada zaten sahip olduğun puan",
+      recPick: "Bunlardan herhangi biri seni {n} puana ulaştırır:",
+      recPlan: "{n} puana ulaşmak için bunları harca:",
+      recShort: "Girdiğin miktar {n} puan için yetmiyor. Hepsini kullansan bile {m} puan eksik kalır.",
+      recDone: "Bu hedef için zaten yeterli puanın var.",
+      recNoGoal: "Verilerimizde {e} için puan hedefi yok, bu yüzden belirli bir miktar öneremiyoruz.",
+      recRank: "Her birinin puanı, yüksekten düşüğe:",
+      recMulti: "{n} etkinlikte puan verir",
+      recBySpeed: "Bunun için kullanılan hızlandırmalar {e} etkinliğinde de puan verir.",
+      recByResult: "Bununla tamamladıkların {e} etkinliğinde de puan verir.",
+      recNone: "Bu listede o gün birden fazla etkinlikte puan veren bir şey yok.",
+      recDays: "Bir kaynağın birden fazla etkinlikte puan verdiği günler",
+      recUse: "Bu Miktarları Kullan",
+      recOrder: "Sıra: önce en çok etkinlikte puan verenler, sonra tanesi en çok puan verenler. Kaynağın ne kadar nadir olduğu hesaba katılmaz."
     },
     ar: {
       eyebrow: "الولاية 2931 • تحالف AVG",
       appTitle: "دليل موارد الفعاليات التفاعلي",
-      tab1: "1. المصفوفة السريعة",
-      tab2: "2. حاسبة النقاط",
-      tab3: "3. تقويم الفعاليات",
-      tab4: "4. دردشة التحالف",
+      tab1: "المصفوفة السريعة",
+      tab2: "حاسبة النقاط",
+      tab3: "تقويم الفعاليات",
+      tab4: "دردشة التحالف",
       mtab1: "المصفوفة",
       mtab2: "الحاسبة",
       mtab3: "التقويم",
@@ -1963,15 +2108,33 @@
       expected: "متوقع",
       later: "مواعيد مهمة لاحقة",
       openGuide: "افتح الدليل الكامل",
-      chatEndsOn: "ينتهي"
+      chatEndsOn: "ينتهي",
+      recBtn: "اقتراح الكميات",
+      recHint: "أدخل ما لديك ثم اضغط الزر للحصول على خطة إنفاق. اترك الخانات فارغة لمعرفة الكمية المطلوبة من كل مورد لبلوغ الهدف.",
+      recTitle: "الكميات المقترحة",
+      recGoal: "هدف النقاط في {e}",
+      recHave: "النقاط التي لديك فيها بالفعل",
+      recPick: "أي خيار واحد من هذه يوصلك إلى {n} نقطة:",
+      recPlan: "أنفق هذا لبلوغ {n} نقطة:",
+      recShort: "ما أدخلته لا يكفي لبلوغ {n} نقطة. حتى لو استخدمته كله سينقصك {m} نقطة.",
+      recDone: "لديك بالفعل نقاط كافية لهذا الهدف.",
+      recNoGoal: "لا يوجد في بياناتنا هدف نقاط لفعالية {e}، لذلك لا يمكننا اقتراح كمية محددة.",
+      recRank: "النقاط لكل وحدة، من الأعلى إلى الأدنى:",
+      recMulti: "يمنح نقاطاً في {n} فعاليات",
+      recBySpeed: "التسريعات المستخدمة لهذا تمنح نقاطاً أيضاً في {e}.",
+      recByResult: "ما تنجزه بهذا يمنح نقاطاً أيضاً في {e}.",
+      recNone: "لا شيء في هذه القائمة يمنح نقاطاً في أكثر من فعالية في هذا اليوم.",
+      recDays: "أيام يمنح فيها المورد الواحد نقاطاً في عدة فعاليات",
+      recUse: "استخدم هذه الكميات",
+      recOrder: "الترتيب: الموارد التي تمنح نقاطاً في أكبر عدد من الفعاليات أولاً، ثم الأعلى نقاطاً لكل وحدة. لا يراعي مدى ندرة المورد."
     },
     id: {
       eyebrow: "State 2931 • Aliansi AVG",
       appTitle: "Panduan Sumber Daya Acara Interaktif",
-      tab1: "1. Matriks Cepat",
-      tab2: "2. Kalkulator Poin",
-      tab3: "3. Kalender Acara",
-      tab4: "4. Obrolan Aliansi",
+      tab1: "Matriks Cepat",
+      tab2: "Kalkulator Poin",
+      tab3: "Kalender Acara",
+      tab4: "Obrolan Aliansi",
       mtab1: "Matriks",
       mtab2: "Kalkulator",
       mtab3: "Kalender",
@@ -2063,15 +2226,33 @@
       expected: "perkiraan",
       later: "Tanggal penting berikutnya",
       openGuide: "Buka panduan lengkap",
-      chatEndsOn: "BERAKHIR"
+      chatEndsOn: "BERAKHIR",
+      recBtn: "Rekomendasikan Jumlah",
+      recHint: "Masukkan yang kamu punya, lalu ketuk tombol untuk rencana pemakaian. Kosongkan kotak untuk melihat jumlah tiap sumber daya yang dibutuhkan suatu target.",
+      recTitle: "Jumlah yang Direkomendasikan",
+      recGoal: "Target poin di {e}",
+      recHave: "Poin yang sudah kamu punya di sana",
+      recPick: "Salah satu dari ini membawamu ke {n} poin:",
+      recPlan: "Pakai ini untuk mencapai {n} poin:",
+      recShort: "Yang kamu masukkan tidak cukup untuk {n} poin. Walau semuanya dipakai, masih kurang {m} poin.",
+      recDone: "Poinmu sudah cukup untuk target ini.",
+      recNoGoal: "Data kami tidak punya target poin untuk {e}, jadi kami tidak bisa merekomendasikan jumlah pasti.",
+      recRank: "Poin per satuan, dari yang tertinggi:",
+      recMulti: "Dapat poin di {n} acara",
+      recBySpeed: "Percepatan yang dipakai untuk ini juga dapat poin di {e}.",
+      recByResult: "Yang kamu selesaikan dengan ini juga dapat poin di {e}.",
+      recNone: "Tidak ada di daftar ini yang dapat poin di lebih dari satu acara pada hari ini.",
+      recDays: "Hari saat satu sumber daya dapat poin di beberapa acara",
+      recUse: "Pakai Jumlah Ini",
+      recOrder: "Urutan: yang dapat poin di acara terbanyak dulu, lalu yang poin per satuannya tertinggi. Kelangkaan sumber daya tidak diperhitungkan."
     },
     de: {
       eyebrow: "Staat 2931 • AVG Allianz",
       appTitle: "Interaktiver Event-Ressourcen-Guide",
-      tab1: "1. Schnell-Matrix",
-      tab2: "2. Punkterechner",
-      tab3: "3. Event-Kalender",
-      tab4: "4. Allianz-Chat",
+      tab1: "Schnell-Matrix",
+      tab2: "Punkterechner",
+      tab3: "Event-Kalender",
+      tab4: "Allianz-Chat",
       mtab1: "Matrix",
       mtab2: "Rechner",
       mtab3: "Kalender",
@@ -2163,15 +2344,33 @@
       expected: "voraussichtlich",
       later: "Spätere wichtige Termine",
       openGuide: "Ganzen Guide öffnen",
-      chatEndsOn: "ENDET"
+      chatEndsOn: "ENDET",
+      recBtn: "Mengen empfehlen",
+      recHint: "Gib ein, was du hast, und tippe für einen Ausgabeplan auf den Button. Lass die Felder leer, um zu sehen, wie viel jeder Ressource ein Ziel braucht.",
+      recTitle: "Empfohlene Mengen",
+      recGoal: "Punkteziel in {e}",
+      recHave: "Punkte, die du dort schon hast",
+      recPick: "Jede dieser Optionen allein bringt dich auf {n} Punkte:",
+      recPlan: "Setze das ein, um {n} Punkte zu erreichen:",
+      recShort: "Deine Angaben reichen nicht für {n} Punkte. Auch wenn du alles einsetzt, fehlen dir {m} Punkte.",
+      recDone: "Du hast schon genug Punkte für dieses Ziel.",
+      recNoGoal: "Für {e} haben wir kein Punkteziel in den Daten und können daher keine feste Menge empfehlen.",
+      recRank: "Punkte pro Stück, höchste zuerst:",
+      recMulti: "Zählt in {n} Events",
+      recBySpeed: "Beschleuniger, die du dafür nutzt, zählen auch in {e}.",
+      recByResult: "Was du damit fertigstellst, zählt auch in {e}.",
+      recNone: "Nichts in dieser Liste zählt an diesem Tag in mehr als einem Event.",
+      recDays: "Tage, an denen eine Ressource in mehreren Events zählt",
+      recUse: "Diese Mengen übernehmen",
+      recOrder: "Reihenfolge: zuerst, was in den meisten Events zählt, dann, was pro Stück die meisten Punkte bringt. Wie selten eine Ressource ist, wird nicht berücksichtigt."
     },
     fr: {
       eyebrow: "État 2931 • Alliance AVG",
       appTitle: "Guide Interactif des Ressources d’Événements",
-      tab1: "1. Matrice Rapide",
-      tab2: "2. Calculateur",
-      tab3: "3. Calendrier",
-      tab4: "4. Chat Alliance",
+      tab1: "Matrice Rapide",
+      tab2: "Calculateur",
+      tab3: "Calendrier",
+      tab4: "Chat Alliance",
       mtab1: "Matrice",
       mtab2: "Calcul",
       mtab3: "Agenda",
@@ -2263,15 +2462,33 @@
       expected: "prévu",
       later: "Grandes dates à venir",
       openGuide: "Ouvrir le guide complet",
-      chatEndsOn: "SE TERMINE"
+      chatEndsOn: "SE TERMINE",
+      recBtn: "Recommander des quantités",
+      recHint: "Indiquez ce que vous avez, puis touchez le bouton pour obtenir un plan. Laissez les cases vides pour voir combien de chaque ressource un objectif demande.",
+      recTitle: "Quantités recommandées",
+      recGoal: "Objectif de points dans {e}",
+      recHave: "Points que vous y avez déjà",
+      recPick: "Une seule de ces options suffit pour atteindre {n} points :",
+      recPlan: "Dépensez ceci pour atteindre {n} points :",
+      recShort: "Ce que vous avez indiqué ne suffit pas pour {n} points. Même en utilisant tout, il vous manquera {m} points.",
+      recDone: "Vous avez déjà assez de points pour cet objectif.",
+      recNoGoal: "Nos données n’ont pas d’objectif de points pour {e} ; nous ne pouvons donc pas recommander de quantité précise.",
+      recRank: "Points par unité, du plus élevé au plus bas :",
+      recMulti: "Compte dans {n} événements",
+      recBySpeed: "Les accélérateurs utilisés pour cela comptent aussi dans {e}.",
+      recByResult: "Ce que vous terminez avec cela compte aussi dans {e}.",
+      recNone: "Rien dans cette liste ne compte dans plus d’un événement ce jour-là.",
+      recDays: "Jours où une ressource compte dans plusieurs événements",
+      recUse: "Utiliser ces quantités",
+      recOrder: "Ordre : d’abord ce qui compte dans le plus d’événements, puis ce qui rapporte le plus par unité. La rareté de la ressource n’est pas prise en compte."
     },
     it: {
       eyebrow: "Stato 2931 • Alleanza AVG",
       appTitle: "Guida Interattiva Risorse ed Eventi",
-      tab1: "1. Matrice Rapida",
-      tab2: "2. Calcolatore Punti",
-      tab3: "3. Calendario Eventi",
-      tab4: "4. Chat Alleanza",
+      tab1: "Matrice Rapida",
+      tab2: "Calcolatore Punti",
+      tab3: "Calendario Eventi",
+      tab4: "Chat Alleanza",
       mtab1: "Matrice",
       mtab2: "Calcolo",
       mtab3: "Agenda",
@@ -2363,7 +2580,25 @@
       expected: "previsto",
       later: "Prossime date importanti",
       openGuide: "Apri la guida completa",
-      chatEndsOn: "TERMINA"
+      chatEndsOn: "TERMINA",
+      recBtn: "Consiglia quantità",
+      recHint: "Inserisci ciò che hai, poi tocca il pulsante per un piano di spesa. Lascia vuote le caselle per vedere quanto di ogni risorsa serve per un obiettivo.",
+      recTitle: "Quantità consigliate",
+      recGoal: "Obiettivo di punti in {e}",
+      recHave: "Punti che hai già lì",
+      recPick: "Una sola di queste opzioni ti porta a {n} punti:",
+      recPlan: "Spendi questo per arrivare a {n} punti:",
+      recShort: "Ciò che hai inserito non basta per {n} punti. Anche usando tutto, ti mancheranno {m} punti.",
+      recDone: "Hai già abbastanza punti per questo obiettivo.",
+      recNoGoal: "Nei nostri dati non c’è un obiettivo di punti per {e}, quindi non possiamo consigliare una quantità precisa.",
+      recRank: "Punti per unità, dal più alto al più basso:",
+      recMulti: "Vale per {n} eventi",
+      recBySpeed: "Le accelerazioni usate per questo valgono anche in {e}.",
+      recByResult: "Ciò che completi con questo vale anche in {e}.",
+      recNone: "Nulla in questo elenco vale per più di un evento in questo giorno.",
+      recDays: "Giorni in cui una risorsa vale per più eventi",
+      recUse: "Usa queste quantità",
+      recOrder: "Ordine: prima ciò che vale per più eventi, poi ciò che dà più punti per unità. Non considera quanto è rara una risorsa."
     }
   };
 
@@ -2529,7 +2764,7 @@
     setTxt('.masthead .eyebrow', t('eyebrow'));
     setTxt('.masthead .title', t('appTitle'));
 
-    const dTabs = document.querySelectorAll('.desktop-tabs .tab-btn');
+    const dTabs = document.querySelectorAll('.desktop-tabs .tab-btn span:last-child');
     if (dTabs.length >= 4) {
       dTabs[0].textContent = t('tab1'); dTabs[1].textContent = t('tab2');
       dTabs[2].textContent = t('tab3'); dTabs[3].textContent = t('tab4');
@@ -2812,6 +3047,10 @@
     calWeek: 0,
     calcKey: '',
     calcValues: {},
+    recOpen: false,
+    recKey: '',
+    recGoal: null, // null = highest target within reach
+    recHave: 0,
     checklist: {}
   };
 
@@ -3172,6 +3411,8 @@
     const container = document.getElementById('calc-inputs');
     const summary = document.querySelector('.calc-summary');
     summary.classList.toggle('hidden', !options.length);
+    document.getElementById('rec-bar').classList.toggle('hidden', !options.length);
+    if (!options.length) document.getElementById('rec-panel').classList.add('hidden');
     select.parentElement.classList.toggle('hidden', !options.length);
     if (!options.length) {
       container.textContent = t('noCalc');
@@ -3189,10 +3430,126 @@
       box.querySelector('input').addEventListener('input', e => {
         state.calcValues[s.action] = Math.max(0, parseFloat(e.target.value) || 0);
         updateCalculator(chosen);
+        renderAdvice(chosen);
       });
       container.appendChild(box);
     });
     updateCalculator(chosen);
+    renderAdvice(chosen);
+  }
+
+  /* ---------- Recommended amounts ----------
+     Amounts are only recommended against a point target in data/events.json. */
+  const RESULTS_OF = { spd_train: ['t9', 't10', 't11', 'pow_troop'], spd_build: ['pow_build'], spd_research: ['pow_tech'] };
+  const targetsOn = (run, day) => run.ev.targets && run.ev.targets[run.ev.stages ? stageOn(run, day) - 1 : 0];
+
+  /* Every event that pays for this action on this day: directly, or through the speedups or results tied to it */
+  function payersOf(action, day) {
+    const speedup = Object.keys(RESULTS_OF).find(k => RESULTS_OF[k].includes(action));
+    return RUNS.filter(run => run.ev.scoring && activeOn(run, day)).map(run => {
+      const items = run.ev.scoring.filter(s => !s.stages || s.stages.includes(stageOn(run, day)));
+      const direct = items.find(s => s.action === action);
+      if (direct) return { run, points: direct.points };
+      if (speedup && items.some(s => s.action === speedup)) return { run, via: 'recBySpeed' };
+      if (RESULTS_OF[action] && items.some(s => RESULTS_OF[action].includes(s.action))) return { run, via: 'recByResult' };
+      return null;
+    }).filter(Boolean);
+  }
+
+  /* Uses up the list in order until the points are covered, then trims what is not needed */
+  function spendPlan(items, need) {
+    let left = need;
+    const plan = items.map(it => {
+      const use = Math.min(Math.floor(state.calcValues[it.action] || 0), Math.max(0, Math.ceil(left / it.worth)));
+      left -= use * it.worth;
+      return { ...it, use };
+    });
+    for (let i = plan.length - 1; i >= 0 && left < 0; i -= 1) {
+      const drop = Math.min(plan[i].use, Math.floor(-left / plan[i].worth));
+      plan[i].use -= drop;
+      left += drop * plan[i].worth;
+    }
+    return { plan: plan.filter(it => it.use > 0), short: Math.max(0, left) };
+  }
+
+  function renderAdvice(chosen) {
+    const panel = document.getElementById('rec-panel');
+    const button = document.getElementById('rec-btn');
+    button.textContent = t('recBtn');
+    button.setAttribute('aria-expanded', state.recOpen);
+    document.getElementById('rec-hint').textContent = t('recHint');
+    panel.classList.toggle('hidden', !state.recOpen);
+    if (!state.recOpen) return;
+    if (state.recKey !== chosen.key) Object.assign(state, { recKey: chosen.key, recGoal: null, recHave: 0 });
+
+    const { day } = chosen;
+    const chosenName = loc(chosen.run.ev.name);
+    let items = chosen.items.map(s => ({ action: s.action, payers: payersOf(s.action, day) }));
+    /* An event without targets can still be planned around another event that shares its resources that day */
+    let goalRun = targetsOn(chosen.run, day) ? chosen.run : null;
+    const noGoal = goalRun ? '' : `<p>${esc(fill('recNoGoal', { e: chosenName }))}</p>`;
+    if (!goalRun) goalRun = RUNS.find(run => activeOn(run, day) && targetsOn(run, day) && items.some(it => it.payers.some(p => p.run === run && p.points)));
+    const goalFor = goalRun || chosen.run;
+    items = items.map(it => ({ ...it, worth: (it.payers.find(p => p.run === goalFor) || {}).points })).filter(it => it.worth);
+    items.sort((a, b) => b.payers.length - a.payers.length || b.worth - a.worth);
+
+    const nameOf = it => esc(loc(DATA.actions[it.action].name));
+    const row = (it, amount) => `<li>${amount ? `<strong>${fmtNum(amount)} ×</strong> ` : ''}${nameOf(it)}${it.payers.length > 1 ? ` <span class="pill-badge purple">${esc(fill('recMulti', { n: it.payers.length }))}</span>` : ''}
+      <small>${it.payers.map(p => (p.via ? esc(fill(p.via, { e: loc(p.run.ev.name) })) : `${esc(loc(p.run.ev.name))}: +${fmtNum(p.points * (amount || 1))}`)).join('<br>')}</small></li>`;
+    let body;
+    let plan = [];
+    if (goalRun) {
+      const targets = targetsOn(goalRun, day);
+      const stock = items.reduce((sum, it) => sum + Math.floor(state.calcValues[it.action] || 0) * it.worth, 0);
+      const reachable = targets.filter(n => n <= stock + state.recHave && n > state.recHave).pop();
+      const goal = state.recGoal || (stock && (reachable || targets.find(n => n > state.recHave))) || targets[targets.length - 1];
+      const need = goal - state.recHave;
+      const vars = { n: fmtNum(goal) };
+      body = `<span class="rec-label">${esc(fill('recGoal', { e: loc(goalRun.ev.name) }))}</span>
+        <div class="filter-bar">${targets.map(n => `<button type="button" class="chip-btn${n === goal ? ' active' : ''}" aria-pressed="${n === goal}" data-rec-goal="${n}">${fmtNum(n)}</button>`).join('')}</div>
+        <label class="rec-label" for="rec-have">${esc(t('recHave'))}</label>
+        <div class="field-box"><input type="number" inputmode="numeric" id="rec-have" min="0" step="1" value="${state.recHave || ''}" placeholder="0" /></div>`;
+      if (need <= 0) body += `<p>${esc(t('recDone'))}</p>`;
+      else if (!stock) body += `<p><strong>${esc(fill('recPick', vars))}</strong></p><ul class="rec-list">${items.map(it => row(it, Math.ceil(need / it.worth))).join('')}</ul>`;
+      else {
+        const result = spendPlan(items, need);
+        plan = result.plan;
+        body += `<p><strong>${esc(result.short ? fill('recShort', { ...vars, m: fmtNum(result.short) }) : fill('recPlan', vars))}</strong></p><ul class="rec-list">${plan.map(it => row(it, it.use)).join('')}</ul>`;
+        if (!result.short) body += `<button type="button" class="btn btn-green" id="rec-use">${esc(t('recUse'))}</button>`;
+      }
+      if (goalRun.ev.pointsBy === 'alliance') body += `<p class="rec-fine">${esc(t('alliancePoints'))}</p>`;
+    } else {
+      body = `<p><strong>${esc(t('recRank'))}</strong></p><ul class="rec-list">${items.map(it => row(it)).join('')}</ul>`;
+    }
+    if (!items.some(it => it.payers.length > 1)) body += `<p>${esc(t('recNone'))}</p>`;
+
+    /* The first option of each day on which something scores in several events */
+    const days = calcOptions().filter((o, i, all) => o.day !== day && all.findIndex(x => x.day === o.day) === i)
+      .map(o => ({ o, names: [...new Set(calcOptions().filter(x => x.day === o.day).flatMap(x => x.items.map(s => s.action)))].filter(a => payersOf(a, o.day).length > 1) }))
+      .filter(d => d.names.length);
+    if (days.length) {
+      body += `<p><strong>${esc(t('recDays'))}</strong></p><div class="filter-bar">${days.map(d => `<button type="button" class="chip-btn" data-rec-day="${esc(d.o.key)}">${esc(dayWithTime(d.o.day))}</button>`).join('')}</div>`;
+    }
+    panel.innerHTML = `<h3>${esc(t('recTitle'))}</h3>${noGoal}${body}<p class="rec-fine">${esc(t('recOrder'))}</p>`;
+
+    panel.querySelectorAll('[data-rec-goal]').forEach(b => b.addEventListener('click', () => {
+      state.recGoal = +b.dataset.recGoal;
+      renderAdvice(chosen);
+    }));
+    panel.querySelectorAll('[data-rec-day]').forEach(b => b.addEventListener('click', () => {
+      state.calcKey = b.dataset.recDay;
+      renderCalcInputs();
+    }));
+    const have = document.getElementById('rec-have');
+    if (have) have.addEventListener('change', () => {
+      state.recHave = Math.max(0, Math.floor(parseFloat(have.value) || 0));
+      renderAdvice(chosen);
+    });
+    const use = document.getElementById('rec-use');
+    if (use) use.addEventListener('click', () => {
+      items.forEach(it => { state.calcValues[it.action] = (plan.find(p => p.action === it.action) || { use: 0 }).use; });
+      renderCalcInputs();
+    });
   }
 
   function updateCalculator(chosen) {
@@ -3469,6 +3826,11 @@
 
     document.getElementById('calc-mode').addEventListener('change', e => {
       state.calcKey = e.target.value;
+      renderCalcInputs();
+    });
+
+    document.getElementById('rec-btn').addEventListener('click', () => {
+      state.recOpen = !state.recOpen;
       renderCalcInputs();
     });
 
