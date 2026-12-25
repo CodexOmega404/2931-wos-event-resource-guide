@@ -3065,7 +3065,7 @@
       parts.push(`<div class="modal-sec-title">${esc(t('milestones'))}</div><p style="margin:0;">${ev.targets.map((list, i) => `${ev.stages ? `<strong>${esc(stageWord(ev, i + 1))}:</strong> ` : ''}${list.map(fmtNum).join(' · ')}`).join('<br>')}</p>`);
       if (ev.targetsFrom) parts.push(`<p class="source-line">${targetsCredit(ev)}</p>`);
     }
-    if (ev.counts) parts.push(`<p style="margin:10px 0 0;">${DATA.rows.filter(r => ev.counts.rows.includes(r.id)).map(r => `${r.icon} ${esc(loc(r.name))}`).join(' · ')}${ev.counts.days ? ` (${ev.counts.days.map(n => esc(tx('days')[n - 1])).join(', ')})` : ''}<br>${esc(t(ev.counts.note))}</p>`);
+    if (ev.counts) parts.push(`<p style="margin:10px 0 0;">${DATA.rows.filter(r => ev.counts.rows.includes(r.id)).map(r => `${r.icon} ${esc(loc(r.name))}`).join(' · ')}${ev.counts.days ? ` (${ev.counts.days.map(n => esc(tx('days')[0].replace('1', n))).join(', ')})` : ''}<br>${esc(t(ev.counts.note))}</p>`);
     if (ev.by === 'alliance') parts.push(`<p class="source-line">${esc(t('allianceAdded'))}</p>`);
     else if (ev.pointsBy === 'alliance') parts.push(`<p class="source-line">${esc(t('alliancePoints'))}</p>`);
     else if (!guide && !scoring.length && !ev.counts) parts.push(`<p class="source-line">${esc(t('noDetails'))}</p>`);

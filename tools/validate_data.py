@@ -117,8 +117,8 @@ def main():
         for row in list(event.get('counts', {}).get('rows', [])) + list(event.get('daily', {})):
             if row not in rows:
                 errors.append(f'event {name}: unknown row {row}')
-        if any(n not in range(1, 6) for n in event.get('counts', {}).get('days', [])):
-            errors.append(f'event {name}: counts days must be 1 to 5')
+        if any(n not in range(1, 8) for n in event.get('counts', {}).get('days', [])):
+            errors.append(f'event {name}: counts days must be 1 to 7')
         if set(event.get('daily', {}).values()) - missions:
             errors.append(f'event {name}: unknown daily mission')
 
