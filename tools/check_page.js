@@ -104,6 +104,35 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
   await context.close();
 }
 
+/* The language window opens on a first visit only, and never when the browser blocks saved data */
+async function checkFirstVisit(browser, base) {
+  const visit = async (label, { locale, blocked, act, lang }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale });
+    await context.route(url => !url.href.startsWith(base), route => route.abort());
+    if (blocked) await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+    const page = await context.newPage();
+    page.on('pageerror', error => problems.push(`${label}: ${error.message}`));
+    const isOpen = () => page.evaluate(() => !document.getElementById('lang-modal').classList.contains('hidden'));
+    const load = () => page.goto(base).then(() => page.waitForSelector('#matrix-tbody tr', { state: 'attached', timeout: 10000 }));
+    await load();
+    if (await isOpen() === !!blocked) problems.push(`${label}: language window ${blocked ? 'opened' : 'did not open'} on the first visit`);
+    if (act) {
+      await act(page);
+      if (await isOpen()) problems.push(`${label}: language window did not close`);
+      await load();
+      if (await isOpen()) problems.push(`${label}: language window came back`);
+    }
+    const shown = await page.evaluate(() => document.documentElement.lang);
+    if (shown !== lang) problems.push(`${label}: page is in ${shown}, expected ${lang}`);
+    await context.close();
+  };
+  await Promise.all([
+    visit('first visit, pick', { locale: 'de-DE', act: page => page.click('.lang-option-card:has-text("한국어")', { timeout: 5000 }), lang: 'ko' }),
+    visit('first visit, continue', { locale: 'ja-JP', act: page => page.click('#lang-footer-close-btn', { timeout: 5000 }), lang: 'ja' }),
+    visit('first visit, saved data blocked', { locale: 'es-ES', blocked: true, lang: 'es' })
+  ]);
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -120,6 +149,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
   for (let i = 0; i < scenarios.length; i += 2) {
     await Promise.all(scenarios.slice(i, i + 2).map(s => checkScenario(browser, base, s)));
   }
+  await checkFirstVisit(browser, base);
   await browser.close();
   server.close();
   problems.slice(0, 40).forEach(p => console.log('PROBLEM:', p));
