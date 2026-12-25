@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Open the page in a real browser and check every tab and popup.
-   Usage: node tools/check_page.js [--fast]     (needs Playwright; --fast checks today only)
+   Usage: node tools/check_page.js [--fast | --part=1/2]
+   Needs Playwright. --fast checks today only; --part=1/2 and --part=2/2 split the full check in two.
    Exit code 0 = passed, 1 = problems found. */
 const http = require('http');
 const fs = require('fs');
@@ -143,9 +144,13 @@ async function checkFirstVisit(browser, base) {
     { offset: 1, zone: 'America/Los_Angeles', mode: 'local', width: 1200 },
     { offset: 4, zone: 'Asia/Kolkata', mode: 'local', width: 390 },
     { offset: 9, zone: 'Asia/Manila', mode: 'utc', width: 390 },
+    { offset: 12, zone: 'Asia/Manila', mode: 'local', width: 390 },
+    { offset: 21, zone: 'UTC', mode: 'utc', width: 1200 },
     { offset: 45, zone: 'Asia/Manila', mode: 'local', width: 390 }
   ];
-  const scenarios = process.argv.includes('--fast') ? all.slice(0, 2) : all;
+  const part = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7).split('/').map(Number);
+  if (part.length !== 2) part.length = 0;
+  const scenarios = process.argv.includes('--fast') ? all.slice(0, 2) : all.filter((_, i) => !part.length || i % part[1] === part[0] - 1);
   for (let i = 0; i < scenarios.length; i += 2) {
     await Promise.all(scenarios.slice(i, i + 2).map(s => checkScenario(browser, base, s)));
   }

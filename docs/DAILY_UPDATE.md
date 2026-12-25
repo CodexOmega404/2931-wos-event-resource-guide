@@ -21,7 +21,7 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
    - **UNREADABLE GUIDE PAGES**: keep the current details and mention it in the report.
    - **REMOVED** dates that are still in the future: normal when an event moves. Mention it in the report.
 4. Run `python3 tools/validate_data.py`. Fix every error.
-5. Run `node tools/check_page.js`. It must report 0 problems.
+5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It must report 0 problems.
 6. Commit to `main` and push.
 7. About two minutes later, confirm that `https://codexomega404.github.io/2931-wos-event-resource-guide/data/calendar.json` shows today's `checked` date.
 
@@ -47,6 +47,7 @@ Rules for the data:
 - `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
 - `targets` holds an event's point targets, one list per stage (or a single list). The calculator recommends amounts only against these, so add them only when the source publishes them.
 - `targetsFrom` credits targets that come from other sites. The State-versus-State Preparation targets do, because WoS Guru does not print them. A changed WoS Guru page is no reason to remove them.
-- Gathering has its own matrix row. When an event pays points for it, use the `gather` action (points per 1,000 Meat, 1,000 Wood, 200 Coal or 50 Iron). When it only has a gathering mission, add `gather` to the event's `counts.rows`, with `counts.days` if it counts on some days only. King of Icefield and Alliance Showdown list only gathering so far; when their guide pages come up, add their full point values and replace `counts` with `scoring`.
+- Gathering has its own matrix row. When an event pays points for it, use the `gather` action (points per 1,000 Meat, 1,000 Wood, 200 Coal or 50 Iron). When it only has a gathering mission, add `gather` to the event's `counts.rows`, with `counts.days` if it counts on some days only.
 - `from` credits details that come from sites other than WoS Guru.
 - If WoS Guru answers "busy" (429), the script waits a minute and tries again. Read its pages one at a time.
+- Armament Competition has two versions that score different items. WoS Guru's Alliance Showdown page says version 1 (hero shards, Expert Sigils, Books of Knowledge, Fire Crystals, speedups, Chief Gear) starts on Showdown Day 1, and version 2 on Day 5. Our values are for version 2. When a new Armament Competition date appears, check which version it is before publishing its points.

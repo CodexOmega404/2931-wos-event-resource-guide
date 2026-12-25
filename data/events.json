@@ -1159,25 +1159,445 @@
     "fr": "Duel d’Alliances",
     "it": "Resa dei conti tra Alleanze"
    },
-   "counts": {
-    "note": "countsNote",
-    "rows": [
-     "gather"
-    ],
-    "days": [
-     1,
-     3
-    ]
-   },
-   "from": [
+   "guide": "showdown",
+   "stageWord": "day",
+   "stages": [
     {
-     "name": "Out of Games",
-     "url": "https://outof.games/realms/whiteoutsurvival/guides/398-alliance-showdown-in-whiteout-survival/"
+     "en": "Rise of the City",
+     "ko": "도시 발전",
+     "zh": "城镇崛起",
+     "ja": "都市の決起",
+     "es": "El ascenso de la ciudad",
+     "pt": "Ascensão da Cidade",
+     "tr": "Şehrin Yükselişi",
+     "ar": "صعود المدينة",
+     "id": "Kebangkitan Kota",
+     "de": "Aufstieg der Stadt",
+     "fr": "Essor de la Ville",
+     "it": "Ascesa della Città"
     },
     {
-     "name": "One Chilled Gamer",
-     "url": "https://onechilledgamer.com/whiteout-survival-alliance-showdown-guide"
+     "en": "Hero Development",
+     "ko": "영웅 성장",
+     "zh": "英雄成长",
+     "ja": "英雄育成",
+     "es": "Desarrollo de Héroes",
+     "pt": "Desenvolvimento de Heróis",
+     "tr": "Kahraman Gelişimi",
+     "ar": "تطوير الأبطال",
+     "id": "Pengembangan Pahlawan",
+     "de": "Heldenentwicklung",
+     "fr": "Développement des héros",
+     "it": "Sviluppo Eroi"
+    },
+    {
+     "en": "Pet Training",
+     "ko": "펫 훈련",
+     "zh": "宠物训练",
+     "ja": "ペット訓練",
+     "es": "Entrenamiento de mascota",
+     "pt": "Treinando de Pet",
+     "tr": "Evcil Hayvan Eğitimi",
+     "ar": "تدريب الحيوان الأليف",
+     "id": "Pelatihan Peliharaan",
+     "de": "Begleittier-Ausbildung",
+     "fr": "Entraînement Animalier",
+     "it": "Addestramento Animali"
+    },
+    {
+     "en": "Gear Enhancement",
+     "ko": "장비 강화",
+     "zh": "装备强化",
+     "ja": "装備強化",
+     "es": "Mejora de equipo",
+     "pt": "Melhora de Equip",
+     "tr": "Ekipman Geliştirme",
+     "ar": "تحسين العتاد",
+     "id": "Peningkatan Perlengkapan",
+     "de": "Ausrüstungsverbesserung",
+     "fr": "Amélioration d’Équipement",
+     "it": "Potenziamento Equipaggiamento"
+    },
+    {
+     "en": "Trade Dominion",
+     "ko": "장삿길 쟁탈",
+     "zh": "商路争霸",
+     "ja": "行商制覇",
+     "es": "Dominio del comercio",
+     "pt": "Domínio Comercial",
+     "tr": "Ticaret Hâkimiyeti",
+     "ar": "السيادة التجارية",
+     "id": "Dominasi Perdagangan",
+     "de": "Handelsherrschaft",
+     "fr": "Territoire d’Échange",
+     "it": "Dominio Commerciale"
+    },
+    {
+     "en": "Full-Scale Competition",
+     "ko": "전면 경쟁",
+     "zh": "全面竞争",
+     "ja": "全面競争",
+     "es": "Competencia a gran escala",
+     "pt": "Competição em Escala Total",
+     "tr": "Tam Kapsamlı Rekabet",
+     "ar": "منافسة واسعة النطاق",
+     "id": "Kompetisi Skala Penuh",
+     "de": "Ultimativer Wettbewerb",
+     "fr": "Compétition à Grande Échelle",
+     "it": "Competizione su Vasta Scala"
+    },
+    {
+     "en": "Full-Scale Competition (continues until 12:00 UTC)",
+     "ko": "전면 경쟁 (12:00 UTC까지 계속)",
+     "zh": "全面竞争 (持续到 12:00 UTC)",
+     "ja": "全面競争 (12:00 UTC まで継続)",
+     "es": "Competencia a gran escala (continúa hasta las 12:00 UTC)",
+     "pt": "Competição em Escala Total (continua até 12:00 UTC)",
+     "tr": "Tam Kapsamlı Rekabet (12:00 UTC'ye kadar sürer)",
+     "ar": "منافسة واسعة النطاق (تستمر حتى 12:00 UTC)",
+     "id": "Kompetisi Skala Penuh (berlanjut sampai 12:00 UTC)",
+     "de": "Ultimativer Wettbewerb (läuft bis 12:00 UTC)",
+     "fr": "Compétition à Grande Échelle (continue jusqu’à 12:00 UTC)",
+     "it": "Competizione su Vasta Scala (continua fino alle 12:00 UTC)"
     }
+   ],
+   "scoring": [
+    {
+     "action": "fc",
+     "points": 1250,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "rfc",
+     "points": 18750,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "fcs",
+     "points": 625,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "spd_build",
+     "points": 18,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "spd_research",
+     "points": 18,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "spd_train",
+     "points": 18,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "spd_learn",
+     "points": 18,
+     "stages": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "sigil",
+     "points": 3600,
+     "stages": [
+      1,
+      2
+     ]
+    },
+    {
+     "action": "book",
+     "points": 36,
+     "stages": [
+      1,
+      2
+     ]
+    },
+    {
+     "action": "shard_m",
+     "points": 1875,
+     "stages": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "shard_e",
+     "points": 750,
+     "stages": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "shard_r",
+     "points": 210,
+     "stages": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "charm_s",
+     "points": 41600,
+     "stages": [
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "charm_m",
+     "points": 1300,
+     "stages": [
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "wild_a",
+     "points": 9370,
+     "stages": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "wild_c",
+     "points": 680,
+     "stages": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "pet_adv",
+     "points": 30,
+     "stages": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "mithril",
+     "points": 67500,
+     "stages": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "widget",
+     "points": 3750,
+     "stages": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "essence",
+     "points": 1875,
+     "stages": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "t9",
+     "points": 18,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "t10",
+     "points": 24,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "t11",
+     "points": 30,
+     "stages": [
+      4
+     ]
+    },
+    {
+     "action": "amber",
+     "points": 6750,
+     "stages": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "plan",
+     "points": 675,
+     "stages": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "polish",
+     "points": 135,
+     "stages": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "alloy50",
+     "points": 67,
+     "stages": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "gather",
+     "points": 1,
+     "stages": [
+      1,
+      3
+     ]
+    },
+    {
+     "action": "truck",
+     "points": 10000,
+     "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "action": "gem",
+     "points": 1,
+     "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "targets": [
+    [
+     100,
+     25000,
+     50000,
+     87500,
+     125000
+    ],
+    [
+     100,
+     25000,
+     50000,
+     87500,
+     125000
+    ],
+    [
+     100,
+     25000,
+     50000,
+     87500,
+     125000
+    ],
+    [
+     100,
+     25000,
+     50000,
+     87500,
+     125000
+    ],
+    [
+     100,
+     37500,
+     75000,
+     125000,
+     187500
+    ],
+    [
+     100,
+     37500,
+     75000,
+     125000,
+     187500
+    ],
+    [
+     100,
+     37500,
+     75000,
+     125000,
+     187500
+    ]
    ]
   },
   "koi": {
@@ -1195,19 +1615,362 @@
     "fr": "Roi de la Banquise",
     "it": "Re del Campo di Ghiaccio"
    },
-   "counts": {
-    "note": "countsNote",
-    "rows": [
-     "gather"
-    ],
-    "days": [
-     7
-    ]
-   },
-   "from": [
+   "guide": "koi",
+   "stageWord": "day",
+   "stages": [
     {
-     "name": "WoS Guru",
-     "url": "https://wosguru.com/king-of-icefield"
+     "en": "City Construction",
+     "ko": "도시 건설",
+     "zh": "城镇建设",
+     "ja": "都市建造",
+     "es": "Construcción de Ciudad",
+     "pt": "Construção da Cidade",
+     "tr": "Şehir İnşaatı",
+     "ar": "بناء المدينة",
+     "id": "Pembangunan Kota",
+     "de": "Stadtbau",
+     "fr": "Construction de Ville",
+     "it": "Costruzione della Città"
+    },
+    {
+     "en": "Hero Development",
+     "ko": "영웅 성장",
+     "zh": "英雄成长",
+     "ja": "英雄育成",
+     "es": "Desarrollo de Héroes",
+     "pt": "Desenvolvimento de Heróis",
+     "tr": "Kahraman Gelişimi",
+     "ar": "تطوير الأبطال",
+     "id": "Pengembangan Pahlawan",
+     "de": "Heldenentwicklung",
+     "fr": "Développement des héros",
+     "it": "Sviluppo Eroi"
+    },
+    {
+     "en": "Basic Skills Up",
+     "ko": "기초 능력 향상",
+     "zh": "基础能力提升",
+     "ja": "基礎能力アップ",
+     "es": "Mejora de Habilidades Básicas",
+     "pt": "Melhoria de Habilidades Básicas",
+     "tr": "Temel Becerileri Geliştirme",
+     "ar": "رفع المهارات الأساسية",
+     "id": "Peningkatan Keahlian Dasar",
+     "de": "Grundfähigkeiten verbessern",
+     "fr": "Amélioration des Compétences Basiques",
+     "it": "Miglioramento Abilità di Base"
+    },
+    {
+     "en": "Combat Training",
+     "ko": "전투 훈련",
+     "zh": "战斗训练",
+     "ja": "戦闘訓練",
+     "es": "Entrenamiento de Combate",
+     "pt": "Treinamento de Combate",
+     "tr": "Savaş Eğitimi",
+     "ar": "تدريب القتال",
+     "id": "Latihan Tempur",
+     "de": "Kampftraining",
+     "fr": "Entraînement au Combat",
+     "it": "Addestramento al Combattimento"
+    },
+    {
+     "en": "Basic Skills Up",
+     "ko": "기초 능력 향상",
+     "zh": "基础能力提升",
+     "ja": "基礎能力アップ",
+     "es": "Mejora de Habilidades Básicas",
+     "pt": "Melhoria de Habilidades Básicas",
+     "tr": "Temel Becerileri Geliştirme",
+     "ar": "رفع المهارات الأساسية",
+     "id": "Peningkatan Keahlian Dasar",
+     "de": "Grundfähigkeiten verbessern",
+     "fr": "Amélioration des Compétences Basiques",
+     "it": "Miglioramento Abilità di Base"
+    },
+    {
+     "en": "Combat Training",
+     "ko": "전투 훈련",
+     "zh": "战斗训练",
+     "ja": "戦闘訓練",
+     "es": "Entrenamiento de Combate",
+     "pt": "Treinamento de Combate",
+     "tr": "Savaş Eğitimi",
+     "ar": "تدريب القتال",
+     "id": "Latihan Tempur",
+     "de": "Kampftraining",
+     "fr": "Entraînement au Combat",
+     "it": "Addestramento al Combattimento"
+    },
+    {
+     "en": "Hero Development",
+     "ko": "영웅 성장",
+     "zh": "英雄成长",
+     "ja": "英雄育成",
+     "es": "Desarrollo de Héroes",
+     "pt": "Desenvolvimento de Heróis",
+     "tr": "Kahraman Gelişimi",
+     "ar": "تطوير الأبطال",
+     "id": "Pengembangan Pahlawan",
+     "de": "Heldenentwicklung",
+     "fr": "Développement des héros",
+     "it": "Sviluppo Eroi"
+    }
+   ],
+   "scoring": [
+    {
+     "action": "fc",
+     "points": 2000,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "rfc",
+     "points": 30000,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "fcs",
+     "points": 1000,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "spd_build",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "spd_research",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "spd_train",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "spd_learn",
+     "points": 30,
+     "stages": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "action": "charm_s",
+     "points": 90000,
+     "stages": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "charm_m",
+     "points": 2800,
+     "stages": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "wheel",
+     "points": 8000,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "shard_m",
+     "points": 3040,
+     "stages": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "action": "shard_e",
+     "points": 1220,
+     "stages": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "action": "shard_r",
+     "points": 350,
+     "stages": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "action": "sigil",
+     "points": 6000,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "book",
+     "points": 60,
+     "stages": [
+      2,
+      3
+     ]
+    },
+    {
+     "action": "mithril",
+     "points": 144000,
+     "stages": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "action": "widget",
+     "points": 8000,
+     "stages": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "action": "essence",
+     "points": 4000,
+     "stages": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "action": "wild_a",
+     "points": 15000,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "wild_c",
+     "points": 1150,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "pet_adv",
+     "points": 50,
+     "stages": [
+      3,
+      7
+     ]
+    },
+    {
+     "action": "t9",
+     "points": 30,
+     "stages": [
+      4,
+      6
+     ]
+    },
+    {
+     "action": "t10",
+     "points": 39,
+     "stages": [
+      4,
+      6
+     ]
+    },
+    {
+     "action": "t11",
+     "points": 49,
+     "stages": [
+      4,
+      6
+     ]
+    },
+    {
+     "action": "amber",
+     "points": 14400,
+     "stages": [
+      6,
+      7
+     ]
+    },
+    {
+     "action": "plan",
+     "points": 1440,
+     "stages": [
+      6,
+      7
+     ]
+    },
+    {
+     "action": "polish",
+     "points": 288,
+     "stages": [
+      6,
+      7
+     ]
+    },
+    {
+     "action": "alloy50",
+     "points": 144,
+     "stages": [
+      6,
+      7
+     ]
+    },
+    {
+     "action": "gather",
+     "points": 1.5,
+     "stages": [
+      7
+     ]
     }
    ]
   },
@@ -2088,6 +2851,102 @@
      "it": "Alla Capitale e alle Guglie le truppe restano solo ferite. Attaccare le città può ucciderle."
     }
    ]
+  },
+  "showdown": {
+   "url": "https://wosguru.com/alliance-showdown",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Each day has a winner. Day 1 is worth 1 victory point, Days 2 to 5 are worth 2 each and Day 6 is worth 4. Seven of the 13 win.",
+     "ko": "매일 승자가 정해집니다. 1일차는 승점 1점, 2~5일차는 각 2점, 6일차는 4점입니다. 총 13점 중 7점이면 승리합니다.",
+     "zh": "每天决出胜负：第1天值1个胜点，第2至5天各2个，第6天4个。总共13个，拿到7个即获胜。",
+     "ja": "毎日勝敗が決まります。1日目は勝利点1、2〜5日目は各2、6日目は4です。合計13のうち7を取れば勝ちです。",
+     "es": "Cada día tiene un ganador. El Día 1 vale 1 punto de victoria, los Días 2 a 5 valen 2 cada uno y el Día 6 vale 4. Con 7 de los 13 se gana.",
+     "pt": "Cada dia tem um vencedor. O Dia 1 vale 1 ponto de vitória, os Dias 2 a 5 valem 2 cada e o Dia 6 vale 4. Com 7 dos 13 você vence.",
+     "tr": "Her günün bir kazananı vardır. 1. Gün 1, 2–5. Günler 2'şer, 6. Gün 4 zafer puanı değerindedir. Toplam 13 puanın 7'si kazandırır.",
+     "ar": "لكل يوم فائز. اليوم 1 يساوي نقطة نصر واحدة، والأيام 2 إلى 5 نقطتين لكل منها، واليوم 6 أربع نقاط. يكفي 7 من أصل 13 للفوز.",
+     "id": "Setiap hari ada pemenangnya. Hari 1 bernilai 1 poin kemenangan, Hari 2 sampai 5 masing-masing 2, dan Hari 6 bernilai 4. Tujuh dari 13 sudah menang.",
+     "de": "Jeder Tag hat einen Sieger. Tag 1 zählt 1 Siegpunkt, die Tage 2 bis 5 je 2 und Tag 6 zählt 4. Mit 7 von 13 gewinnt ihr.",
+     "fr": "Chaque jour a son vainqueur. Le Jour 1 vaut 1 point de victoire, les Jours 2 à 5 en valent 2 chacun et le Jour 6 en vaut 4. Il en faut 7 sur 13 pour gagner.",
+     "it": "Ogni giorno ha un vincitore. Il Giorno 1 vale 1 punto vittoria, i Giorni da 2 a 5 ne valgono 2 ciascuno e il Giorno 6 ne vale 4. Ne bastano 7 su 13 per vincere."
+    },
+    {
+     "en": "Days 2, 4 and 6 together are enough to win, so keep your biggest items for them unless your R4 or R5 says otherwise.",
+     "ko": "2, 4, 6일차만 이겨도 승리할 수 있습니다. R4나 R5의 다른 지시가 없다면 큰 자원은 이 날에 쓰세요.",
+     "zh": "只要拿下第2、4、6天就足以获胜。除非R4或R5另有安排，请把最重要的资源留到这几天。",
+     "ja": "2・4・6日目を取れば勝てます。R4やR5から別の指示がなければ、大きな資源はこの日に残しましょう。",
+     "es": "Con los Días 2, 4 y 6 basta para ganar. Guarda tus mejores recursos para esos días, salvo que tu R4 o R5 indique otra cosa.",
+     "pt": "Os Dias 2, 4 e 6 bastam para vencer. Guarde seus maiores recursos para eles, a menos que seu R4 ou R5 diga outra coisa.",
+     "tr": "2, 4 ve 6. Günler kazanmaya yeter. R4 veya R5 aksini söylemedikçe en değerli kaynaklarını o günlere sakla.",
+     "ar": "تكفي الأيام 2 و4 و6 للفوز، فاحتفظ بأكبر مواردك لها ما لم يطلب R4 أو R5 غير ذلك.",
+     "id": "Hari 2, 4, dan 6 sudah cukup untuk menang. Simpan sumber daya terbesarmu untuk hari itu, kecuali R4 atau R5 berkata lain.",
+     "de": "Die Tage 2, 4 und 6 reichen zum Sieg. Hebe deine größten Ressourcen dafür auf, sofern dein R4 oder R5 nichts anderes sagt.",
+     "fr": "Les Jours 2, 4 et 6 suffisent pour gagner. Gardez vos plus grosses ressources pour ces jours, sauf consigne contraire de votre R4 ou R5.",
+     "it": "I Giorni 2, 4 e 6 bastano per vincere. Tieni le risorse migliori per quei giorni, salvo indicazioni diverse del tuo R4 o R5."
+    },
+    {
+     "en": "Day 6 lasts a day and a half and ends on Sunday at 12:00 UTC.",
+     "ko": "6일차는 하루 반 동안 이어져 일요일 12:00 UTC에 끝납니다.",
+     "zh": "第6天持续一天半，于星期日 12:00 UTC 结束。",
+     "ja": "6日目は1日半続き、日曜日 12:00 UTC に終わります。",
+     "es": "El Día 6 dura un día y medio y termina el domingo a las 12:00 UTC.",
+     "pt": "O Dia 6 dura um dia e meio e termina no domingo às 12:00 UTC.",
+     "tr": "6. Gün bir buçuk gün sürer ve pazar 12:00 UTC'de biter.",
+     "ar": "يستمر اليوم 6 يوماً ونصفاً وينتهي الأحد 12:00 UTC.",
+     "id": "Hari 6 berlangsung satu setengah hari dan berakhir Minggu pukul 12:00 UTC.",
+     "de": "Tag 6 dauert anderthalb Tage und endet am Sonntag um 12:00 UTC.",
+     "fr": "Le Jour 6 dure un jour et demi et se termine dimanche à 12:00 UTC.",
+     "it": "Il Giorno 6 dura un giorno e mezzo e finisce domenica alle 12:00 UTC."
+    }
+   ]
+  },
+  "koi": {
+   "url": "https://wosguru.com/king-of-icefield",
+   "checked": "2026-12-25",
+   "summary": [
+    {
+     "en": "Seven days, and each one scores different items. An item used on a day that does not list it earns nothing.",
+     "ko": "7일 동안 날마다 점수가 되는 자원이 다릅니다. 해당하지 않는 날에 쓰면 점수가 없습니다.",
+     "zh": "活动共七天，每天计分的资源不同。在不计分的日子使用不会得分。",
+     "ja": "7日間、日ごとに得点になる資源が変わります。対象外の日に使っても得点になりません。",
+     "es": "Son siete días y cada uno puntúa recursos distintos. Si usas algo en un día que no lo incluye, no suma nada.",
+     "pt": "São sete dias e cada um pontua recursos diferentes. Um item usado em um dia que não o inclui não vale nada.",
+     "tr": "Yedi gün sürer ve her gün farklı kaynaklar puan verir. Listede olmadığı gün kullanılan kaynak puan kazandırmaz.",
+     "ar": "سبعة أيام، ولكل يوم موارد مختلفة تمنح النقاط. المورد المستخدم في يوم لا يشمله لا يمنح شيئاً.",
+     "id": "Tujuh hari, dan tiap hari menilai sumber daya yang berbeda. Yang dipakai di hari yang tidak mencantumkannya tidak memberi poin.",
+     "de": "Sieben Tage, und jeder wertet andere Ressourcen. Was du an einem Tag einsetzt, der es nicht wertet, bringt nichts.",
+     "fr": "Sept jours, et chacun compte des ressources différentes. Une ressource utilisée un jour où elle n’est pas prévue ne rapporte rien.",
+     "it": "Sette giorni, e ognuno premia risorse diverse. Ciò che usi in un giorno che non lo prevede non dà punti."
+    },
+    {
+     "en": "Reach the daily milestones, then stop unless you want a ranking: most of these items also score in the next State-versus-State.",
+     "ko": "매일 목표 보상을 채운 뒤에는 순위를 노리지 않는다면 멈추세요. 대부분의 자원은 다음 최강 왕국에서도 점수가 됩니다.",
+     "zh": "先达成每日里程碑；如果不冲排名就停手，因为多数资源在下一次最强王国中同样计分。",
+     "ja": "毎日のマイルストーンを達成したら、ランキングを狙わない限りそこで止めましょう。多くの資源は次の最強王国でも得点になります。",
+     "es": "Alcanza los hitos diarios y luego para, salvo que busques un puesto en la clasificación: casi todo esto también puntúa en el próximo Estado contra Estado.",
+     "pt": "Alcance os marcos diários e depois pare, a menos que queira o ranking: quase tudo isso também pontua no próximo Estado contra Estado.",
+     "tr": "Günlük aşamalara ulaş, sıralama hedeflemiyorsan orada dur: bunların çoğu bir sonraki Eyalet savaşında da puan verir.",
+     "ar": "حقق المراحل اليومية ثم توقف ما لم تكن تنافس على الترتيب، فمعظم هذه الموارد تمنح نقاطاً أيضاً في حرب الولايات القادمة.",
+     "id": "Capai milestone harian, lalu berhenti kecuali kamu mengejar peringkat: sebagian besar juga dapat poin di State-versus-State berikutnya.",
+     "de": "Erreiche die täglichen Meilensteine und hör dann auf, außer du willst in die Rangliste: Das meiste davon zählt auch im nächsten State-versus-State.",
+     "fr": "Atteignez les paliers du jour, puis arrêtez-vous, sauf si vous visez le classement : presque tout cela compte aussi dans le prochain State-versus-State.",
+     "it": "Raggiungi i traguardi giornalieri e poi fermati, a meno che tu non punti alla classifica: quasi tutto vale anche nel prossimo State-versus-State."
+    },
+    {
+     "en": "Three extra daily milestones, at 400,000, 500,000 and 600,000 points, give Expert items.",
+     "ko": "매일 400,000점, 500,000점, 600,000점의 추가 목표 3개에서 전문가 아이템을 받습니다.",
+     "zh": "每天另有三个里程碑（400,000、500,000 和 600,000 积分），奖励专家道具。",
+     "ja": "毎日 400,000・500,000・600,000 ポイントの追加マイルストーンが3つあり、専門家アイテムがもらえます。",
+     "es": "Tres hitos diarios adicionales, con 400.000, 500.000 y 600.000 puntos, dan objetos de expertos.",
+     "pt": "Três marcos diários extras, com 400.000, 500.000 e 600.000 pontos, dão itens de especialista.",
+     "tr": "400.000, 500.000 ve 600.000 puandaki üç ek günlük aşama Uzman eşyaları verir.",
+     "ar": "ثلاث مراحل يومية إضافية عند 400,000 و500,000 و600,000 نقطة تمنح مواد الخبراء.",
+     "id": "Tiga milestone harian tambahan, pada 400.000, 500.000, dan 600.000 poin, memberi item Ahli.",
+     "de": "Drei zusätzliche tägliche Meilensteine bei 400.000, 500.000 und 600.000 Punkten geben Experten-Gegenstände.",
+     "fr": "Trois paliers quotidiens supplémentaires, à 400 000, 500 000 et 600 000 points, donnent des objets d’expert.",
+     "it": "Tre traguardi giornalieri aggiuntivi, a 400.000, 500.000 e 600.000 punti, danno oggetti Esperto."
+    }
+   ]
   }
  },
  "actions": {
@@ -2752,6 +3611,23 @@
     "de": "Sammeln: 1.000 Fleisch, 1.000 Holz, 200 Kohle oder 50 Eisen",
     "fr": "Collecte : 1 000 Viande, 1 000 Bois, 200 Charbon ou 50 Fer",
     "it": "Raccolta: 1.000 Carne, 1.000 Legno, 200 Carbone o 50 Ferro"
+   }
+  },
+  "truck": {
+   "row": null,
+   "name": {
+    "en": "Truck escorted or raided",
+    "ko": "행상 호송 또는 약탈 1회",
+    "zh": "护送或掠夺商旅 1次",
+    "ja": "キャラバンの護送または略奪 1回",
+    "es": "Camión escoltado o asaltado",
+    "pt": "Caminhão escoltado ou atacado",
+    "tr": "Eskort edilen veya yağmalanan kamyon",
+    "ar": "شاحنة تمت مرافقتها أو الإغارة عليها",
+    "id": "Truk dikawal atau dirampok",
+    "de": "Truck eskortiert oder überfallen",
+    "fr": "Camion escorté ou pillé",
+    "it": "Camion scortato o razziato"
    }
   }
  },
