@@ -71,9 +71,12 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
         }
         if (tab === 'resources') {
           const select = document.getElementById('calc-mode');
+          if (select.options.length && document.getElementById('rec-panel').classList.contains('hidden')) document.getElementById('rec-btn').click();
           [...select.options].map(o => o.value).forEach(value => {
             select.value = value;
             select.dispatchEvent(new Event('change'));
+            look(`${lang} recommendation ${value}`);
+            if (document.getElementById('rec-panel').innerText.trim().length < 30) bad.push(`${lang} recommendation ${value}: empty`);
             document.querySelectorAll('#calc-inputs input').forEach(input => { input.value = 3; input.dispatchEvent(new Event('input')); });
             look(`${lang} calculator ${value}`);
           });
