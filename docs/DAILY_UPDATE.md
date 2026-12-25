@@ -46,3 +46,4 @@ Rules for the data:
 - `during` gives an event the dates of its parent event.
 - `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
 - `targets` holds an event's point targets, one list per stage (or a single list). The calculator recommends amounts only against these, so add them only when the source publishes them.
+- `targetsFrom` credits targets that come from other sites. The State-versus-State Preparation targets do, because WoS Guru does not print them. A changed WoS Guru page is no reason to remove them.
