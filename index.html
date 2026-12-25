@@ -1258,6 +1258,7 @@
       updated: "Calendar last checked: {d}",
       alsoEarns: "Also earns",
       milestones: "Point targets",
+      targetsFrom: "Point targets from:",
       points: "points",
       waitWhy: "Save this for State-versus-State: it scores best on {d}.",
       svsNone: "Does not score in State-versus-State Preparation.",
@@ -1376,6 +1377,7 @@
       updated: "달력 최근 확인: {d}",
       alsoEarns: "동시에 얻는 점수",
       milestones: "목표 점수",
+      targetsFrom: "목표 점수 출처:",
       points: "포인트",
       waitWhy: "최강 왕국을 위해 아끼세요. {d}에 가장 좋습니다.",
       svsNone: "최강 왕국 준비 단계에서는 점수가 없습니다.",
@@ -1494,6 +1496,7 @@
       updated: "日历最近核对：{d}",
       alsoEarns: "同时获得",
       milestones: "积分目标",
+      targetsFrom: "积分目标来源：",
       points: "积分",
       waitWhy: "请留给最强王国：{d} 使用最划算。",
       svsNone: "在最强王国准备阶段不计分。",
@@ -1612,6 +1615,7 @@
       updated: "カレンダー最終確認：{d}",
       alsoEarns: "同時に獲得",
       milestones: "ポイント目標",
+      targetsFrom: "ポイント目標の出典：",
       points: "ポイント",
       waitWhy: "最強王国のために温存しましょう。{d}が最適です。",
       svsNone: "最強王国準備フェーズでは加点されません。",
@@ -1730,6 +1734,7 @@
       updated: "Última revisión del calendario: {d}",
       alsoEarns: "También suma",
       milestones: "Metas de puntos",
+      targetsFrom: "Metas de puntos según:",
       points: "puntos",
       waitWhy: "Guárdalo para Estado contra Estado: el mejor día es {d}.",
       svsNone: "No puntúa en la Preparación de Estado contra Estado.",
@@ -1848,6 +1853,7 @@
       updated: "Última verificação do calendário: {d}",
       alsoEarns: "Também soma",
       milestones: "Metas de pontos",
+      targetsFrom: "Metas de pontos segundo:",
       points: "pontos",
       waitWhy: "Guarde para Estado contra Estado: o melhor dia é {d}.",
       svsNone: "Não pontua na Preparação de Estado contra Estado.",
@@ -1966,6 +1972,7 @@
       updated: "Takvimin son kontrolü: {d}",
       alsoEarns: "Ayrıca kazandırır",
       milestones: "Puan hedefleri",
+      targetsFrom: "Puan hedeflerinin kaynağı:",
       points: "puan",
       waitWhy: "Eyaletler Savaşı için saklayın: en iyi gün {d}.",
       svsNone: "Eyaletler Savaşı Hazırlığında puan vermez.",
@@ -2084,6 +2091,7 @@
       updated: "آخر تحقق من التقويم: {d}",
       alsoEarns: "يمنح أيضاً",
       milestones: "أهداف النقاط",
+      targetsFrom: "مصدر أهداف النقاط:",
       points: "نقطة",
       waitWhy: "احتفظ به لحرب الولايات: أفضل يوم هو {d}.",
       svsNone: "لا يُحتسب في تحضير حرب الولايات.",
@@ -2202,6 +2210,7 @@
       updated: "Kalender terakhir diperiksa: {d}",
       alsoEarns: "Juga mendapat",
       milestones: "Target poin",
+      targetsFrom: "Sumber target poin:",
       points: "poin",
       waitWhy: "Simpan untuk State-versus-State: hari terbaik {d}.",
       svsNone: "Tidak memberi poin di Persiapan State-versus-State.",
@@ -2320,6 +2329,7 @@
       updated: "Kalender zuletzt geprüft: {d}",
       alsoEarns: "Bringt außerdem",
       milestones: "Punkteziele",
+      targetsFrom: "Quelle der Punkteziele:",
       points: "Punkte",
       waitWhy: "Spare das für State-versus-State: bester Tag ist {d}.",
       svsNone: "Zählt nicht in der State-versus-State-Vorbereitung.",
@@ -2438,6 +2448,7 @@
       updated: "Calendrier vérifié le {d}",
       alsoEarns: "Rapporte aussi",
       milestones: "Objectifs de points",
+      targetsFrom: "Source des objectifs de points :",
       points: "points",
       waitWhy: "Gardez-le pour State-versus-State : le meilleur jour est {d}.",
       svsNone: "Ne rapporte pas de points en Préparation State-versus-State.",
@@ -2556,6 +2567,7 @@
       updated: "Calendario verificato il {d}",
       alsoEarns: "Dà anche",
       milestones: "Obiettivi di punti",
+      targetsFrom: "Fonte degli obiettivi di punti:",
       points: "punti",
       waitWhy: "Conservalo per Stato contro Stato: il giorno migliore è {d}.",
       svsNone: "Non dà punti nella Preparazione Stato contro Stato.",
@@ -3000,6 +3012,9 @@
     return blocks ? `<div class="modal-event-list" style="margin-top:10px;">${blocks}</div>` : '';
   }
 
+  /* Credit for point targets that WoS Guru does not list */
+  const targetsCredit = ev => (ev.targetsFrom ? `${esc(t('targetsFrom'))} ${ev.targetsFrom.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}` : '');
+
   /* ---------- Event details popup ---------- */
   function openEvent(id, focus) {
     const ev = DATA.events[id] || (focus && focus.ev);
@@ -3027,6 +3042,7 @@
     }
     if (ev.targets) {
       parts.push(`<div class="modal-sec-title">${esc(t('milestones'))}</div><p style="margin:0;">${ev.targets.map((list, i) => `${ev.stages ? `<strong>${esc(stageWord(ev, i + 1))}:</strong> ` : ''}${list.map(fmtNum).join(' · ')}`).join('<br>')}</p>`);
+      if (ev.targetsFrom) parts.push(`<p class="source-line">${targetsCredit(ev)}</p>`);
     }
     if (ev.counts) parts.push(`<p style="margin:10px 0 0;">${DATA.rows.filter(r => ev.counts.rows.includes(r.id)).map(r => `${r.icon} ${esc(loc(r.name))}`).join(' · ')}<br>${esc(t(ev.counts.note))}</p>`);
     if (ev.by === 'alliance') parts.push(`<p class="source-line">${esc(t('allianceAdded'))}</p>`);
@@ -3517,6 +3533,7 @@
         body += `<p><strong>${esc(result.short ? fill('recShort', { ...vars, m: fmtNum(result.short) }) : fill('recPlan', vars))}</strong></p><ul class="rec-list">${plan.map(it => row(it, it.use)).join('')}</ul>`;
         if (!result.short) body += `<button type="button" class="btn btn-green" id="rec-use">${esc(t('recUse'))}</button>`;
       }
+      if (goalRun.ev.targetsFrom) body += `<p class="rec-fine">${targetsCredit(goalRun.ev)}</p>`;
       if (goalRun.ev.pointsBy === 'alliance') body += `<p class="rec-fine">${esc(t('alliancePoints'))}</p>`;
     } else {
       body = `<p><strong>${esc(t('recRank'))}</strong></p><ul class="rec-list">${items.map(it => row(it)).join('')}</ul>`;

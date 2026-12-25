@@ -982,6 +982,43 @@
       5
      ]
     }
+   ],
+   "targets": [
+    [
+     30000,
+     100000,
+     200000
+    ],
+    [
+     40000,
+     120000,
+     270000
+    ],
+    [
+     80000,
+     150000,
+     300000
+    ],
+    [
+     80000,
+     150000,
+     300000
+    ],
+    [
+     40000,
+     130000,
+     250000
+    ]
+   ],
+   "targetsFrom": [
+    {
+     "name": "Out of Games",
+     "url": "https://outof.games/realms/whiteoutsurvival/guides/433-state-of-power-state-vs-state-svs-in-whiteout-survival/"
+    },
+    {
+     "name": "WoSTools",
+     "url": "https://wostools.net/svs-prep-phase-guide"
+    }
    ]
   },
   "svsbattle": {
