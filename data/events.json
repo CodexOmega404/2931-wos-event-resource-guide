@@ -32,7 +32,8 @@
      "cgear",
      "charm",
      "beast",
-     "pet"
+     "pet",
+     "gather"
     ]
    }
   },
@@ -83,7 +84,13 @@
     "fr": "Festivités Hivernales",
     "it": "Festività Invernali"
    },
-   "guide": "winter-festivities"
+   "guide": "winter-festivities",
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "gather"
+    ]
+   }
   },
   "penguin-shop": {
    "name": {
@@ -1151,7 +1158,27 @@
     "de": "Allianz-Showdown",
     "fr": "Duel d’Alliances",
     "it": "Resa dei conti tra Alleanze"
-   }
+   },
+   "counts": {
+    "note": "countsNote",
+    "rows": [
+     "gather"
+    ],
+    "days": [
+     1,
+     3
+    ]
+   },
+   "from": [
+    {
+     "name": "Out of Games",
+     "url": "https://outof.games/realms/whiteoutsurvival/guides/398-alliance-showdown-in-whiteout-survival/"
+    },
+    {
+     "name": "One Chilled Gamer",
+     "url": "https://onechilledgamer.com/whiteout-survival-alliance-showdown-guide"
+    }
+   ]
   },
   "koi": {
    "name": {
@@ -2696,7 +2723,7 @@
    }
   },
   "gather": {
-   "row": null,
+   "row": "gather",
    "name": {
     "en": "Gathering: 1,000 Meat, 1,000 Wood, 200 Coal or 50 Iron",
     "ko": "채집: 고기 1,000 · 목재 1,000 · 석탄 200 · 철 50 중 하나",
@@ -2988,6 +3015,46 @@
     "hold",
     "hold"
    ]
+  },
+  {
+   "id": "gather",
+   "icon": "🌾",
+   "name": {
+    "en": "Farm - Gathering",
+    "ko": "자원 채집",
+    "zh": "采集资源",
+    "ja": "資源採集",
+    "es": "Recolección de Recursos",
+    "pt": "Coleta de Recursos",
+    "tr": "Kaynak Toplama",
+    "ar": "جمع الموارد",
+    "id": "Pengumpulan Sumber Daya",
+    "de": "Ressourcen sammeln",
+    "fr": "Collecte de Ressources",
+    "it": "Raccolta Risorse"
+   },
+   "svs": [
+    "hold",
+    "best",
+    "hold",
+    "hold",
+    "hold"
+   ],
+   "renews": true,
+   "tip": {
+    "en": "In State-versus-State, gathering counts when the march gets home. Send marches so they return on Day 2.",
+    "ko": "최강 왕국에서는 부대가 돌아올 때 채집 점수가 반영됩니다. 2일차에 돌아오도록 부대를 보내세요.",
+    "zh": "在最强王国中，部队返回时才计算采集积分。请安排部队在第2天返回。",
+    "ja": "最強王国では、部隊が帰還した時点で採集ポイントが入ります。2日目に戻るように部隊を出しましょう。",
+    "es": "En Estado contra Estado, la recolección cuenta cuando la marcha vuelve a casa. Envía las marchas para que regresen el Día 2.",
+    "pt": "No Estado contra Estado, a coleta conta quando a marcha volta para casa. Envie as marchas para que retornem no Dia 2.",
+    "tr": "Eyalet savaşında toplama puanı, birlik eve döndüğünde sayılır. Birlikleri 2. Gün dönecek şekilde gönder.",
+    "ar": "في حرب الولايات تُحتسب نقاط الجمع عند عودة المسيرة. أرسل المسيرات بحيث تعود في اليوم 2.",
+    "id": "Di State-versus-State, pengumpulan dihitung saat pasukan pulang. Kirim pasukan agar kembali pada Hari 2.",
+    "de": "Beim State-versus-State zählt das Sammeln, wenn der Marsch zurückkehrt. Schicke Märsche so los, dass sie an Tag 2 zurück sind.",
+    "fr": "En State-versus-State, la collecte compte au retour de la marche. Envoyez vos marches pour qu’elles reviennent le Jour 2.",
+    "it": "In State-versus-State la raccolta conta quando la marcia torna a casa. Invia le marce in modo che rientrino il Giorno 2."
+   }
   },
   {
    "id": "pet",

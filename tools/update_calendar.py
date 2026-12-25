@@ -48,7 +48,8 @@ def fetch(path):
         except OSError as error:
             if attempt == 2:
                 raise PageError(f'could not open {path}: {error}')
-            time.sleep(5 * (attempt + 1))
+            busy = getattr(error, 'code', None) == 429  # the site asks for a one-minute wait
+            time.sleep(65 if busy else 5 * (attempt + 1))
 
 
 def text(fragment):
