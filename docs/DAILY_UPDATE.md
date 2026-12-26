@@ -45,6 +45,7 @@ Rules for the data:
 - `scoring[].action` must exist in `actions`. Add a new action when none fits, and set its `row` to the matching matrix row or `null`.
 - Events with daily stages list `stages` in order, and each score names its stage numbers. The number of stages must equal the number of days.
 - `during` gives an event the dates of its parent event.
+- `daily` links a resource row to a daily mission. Never link training speedups to the Troop Power mission: normal training covers it (alliance, 26 December 2026). The page itself names the safest speedup for the 1,000-minute mission: the one State-versus-State wants most that day, or healing when it isn't running.
 - `by: "alliance"` marks events that WoS Guru does not list. They have fixed `runs` and disappear when those end. If WoS Guru starts listing one, remove the alliance copy.
 - `targets` holds an event's point targets, one list per stage (or a single list). The calculator recommends amounts only against these, so add them only when the source publishes them.
 - `targetsFrom` credits targets that come from other sites. The State-versus-State Preparation targets do, because WoS Guru does not print them. A changed WoS Guru page is no reason to remove them.

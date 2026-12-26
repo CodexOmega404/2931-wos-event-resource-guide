@@ -88,6 +88,8 @@ def main():
             errors.append(f'row {name}: unknown event {row["event"]}')
     for mission in data['dailyMissions']:
         check_text(f'mission {mission["id"]}', mission['name'])
+        if 'tip' in mission:
+            check_text(f'mission {mission["id"]} tip', mission['tip'])
     for name, guide in guides.items():
         if not guide['url'].startswith('https://wosguru.com/'):
             errors.append(f'guide {name}: unexpected address')
