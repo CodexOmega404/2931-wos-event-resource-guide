@@ -58,6 +58,8 @@
   /* Full-page embed on a phone: the browser toolbar can cover the bottom of the frame.
      --covered is the strip to keep clear; it is set in reserveCoveredStrip(). */
   html.phone-embed .scroll-viewport { padding-bottom: calc(var(--covered) + 60px); }
+  /* --site-top is how much of our top the site around us hides; it is set in keepTopVisible() */
+  html.phone-embed .scroll-viewport { padding-top: var(--site-top, 0px); }
   html.phone-embed .modal-backdrop { align-items: flex-start; padding-bottom: var(--covered); }
   html.phone-embed .modal-card { max-height: min(560px, 100%); }
   html.phone-embed .toast { bottom: calc(var(--covered) + 24px); }
@@ -169,7 +171,7 @@
   /* Mobile Tabs (below the header; stick to the top when the page itself scrolls) */
   .mobile-tabs {
     position: sticky;
-    top: 0;
+    top: var(--site-top, 0px);
     z-index: 40;
     background: rgba(251, 248, 241, 0.96);
     backdrop-filter: blur(10px);
@@ -288,7 +290,7 @@
      real header cannot do because its table scrolls sideways. Filled by pinHeader(). */
   .pinned-head {
     position: sticky;
-    top: calc(var(--menu-h, 0px) - 1px);
+    top: calc(var(--site-top, 0px) + var(--menu-h, 0px) - 1px);
     z-index: 5;
     overflow: hidden;
     border: 1px solid var(--border-strong);
@@ -788,7 +790,7 @@
   .progress-fill { height: 100%; background: var(--accent-green); border-radius: 999px; transition: width 0.25s ease; }
 
   /* Refined Fire Crystal calculator */
-  #rfc-card { scroll-margin-top: 70px; }
+  #rfc-card { scroll-margin-top: calc(var(--site-top, 0px) + 70px); }
   #rfc-card input { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .rfc-tier { margin: 12px 0; font-size: 13px; }
   .rfc-tier small { display: block; font-size: 12px; color: var(--ink-muted); }
@@ -833,7 +835,7 @@
   .pl-open:hover { filter: brightness(1.08); }
   .pl-arrow { display: inline-block; font-style: normal; }
   [dir="rtl"] .pl-arrow, [dir="rtl"] .pl-open i { transform: scaleX(-1); }
-  #planner { scroll-margin-top: 70px; }
+  #planner { scroll-margin-top: calc(var(--site-top, 0px) + 70px); }
   #planner h3 { margin: 16px 0 6px; font-size: 15px; }
   .pl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .pl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
@@ -4027,6 +4029,9 @@
     } catch (e) {}
   }
 
+  /* The Google Site's own bar. It stays on screen, so it covers this much more once the site has scrolled. */
+  const SITE_BAR = 56;
+
   /* In a tall embed only part of the frame is on screen; place a fixed layer in that part */
   function placeOnScreen(apply) {
     if (window.parent === window || !('IntersectionObserver' in window)) return;
@@ -4038,7 +4043,8 @@
       probe.remove();
       const all = entries[0].boundingClientRect;
       const seen = entries[0].intersectionRect;
-      if (seen.height >= 200) apply(seen.top - all.top, all.bottom - seen.bottom);
+      const above = seen.top - all.top;
+      if (seen.height >= 200) apply(above > 1 ? above + SITE_BAR : 0, all.bottom - seen.bottom);
     });
     io.observe(probe);
   }
@@ -4057,6 +4063,46 @@
     const strip = coveredStrip();
     document.documentElement.classList.toggle('phone-embed', strip > 0);
     document.documentElement.style.setProperty('--covered', `${strip}px`);
+  }
+
+  /* On a phone the Google Site is taller than the screen by the height of the browser's toolbar, so it can end up
+     scrolled down with our top behind its bar. A refresh restores that position, and iPhone browsers don't let an
+     embed scroll the site around it. So start our page below the bar for as long as the site stays there. */
+  let siteTop = 0;
+
+  function keepTopVisible() {
+    if (window.parent === window || !('IntersectionObserver' in window)) return;
+    let touching = false;
+    let timer;
+    /* While the keyboard is open the phone moves the site to show the field, so wait until it closes */
+    const typing = () => !!document.activeElement && document.activeElement.matches('input:not([type="checkbox"]):not([type="radio"]), textarea');
+    const apply = above => {
+      const next = coveredStrip() ? Math.round(above) : 0;
+      if (touching || typing() || Math.abs(next - siteTop) < 2) return;
+      const { scrollY } = window;
+      const change = next - siteTop;
+      siteTop = next;
+      document.documentElement.style.setProperty('--site-top', `${next}px`);
+      /* Keep the reader's place. Browsers with scroll anchoring do that themselves. */
+      if (scrollY > 0 && !CSS.supports('overflow-anchor', 'auto')) window.scrollTo({ top: scrollY + change, behavior: 'instant' });
+      ['detail-modal', 'lang-modal'].forEach(id => {
+        if (!document.getElementById(id).classList.contains('hidden')) placeModal(id);
+      });
+    };
+    const check = wait => { clearTimeout(timer); timer = setTimeout(() => placeOnScreen(apply), wait); };
+
+    document.addEventListener('focusout', () => check(300));
+    document.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(type => document.addEventListener(type, e => {
+      touching = e.touches.length > 0;
+      if (!touching) check(300);
+    }, { passive: true }));
+    window.addEventListener('resize', () => check(100));
+
+    const frame = document.createElement('div');
+    frame.style.cssText = 'position:fixed;inset:0;visibility:hidden;pointer-events:none;';
+    document.body.appendChild(frame);
+    new IntersectionObserver(() => check(50), { threshold: Array.from({ length: 101 }, (_, i) => i / 100) }).observe(frame);
   }
 
   function placeModal(id) {
@@ -7004,8 +7050,8 @@
   function mascotSpots() {
     const box = document.querySelector('.container');
     const menu = [...document.querySelectorAll('.mobile-tabs')].find(n => n.offsetHeight);
-    const pinned = menu && menu.getBoundingClientRect().top <= 1;
-    const top = pinned ? menu.getBoundingClientRect().bottom : 0;
+    const pinned = menu && menu.getBoundingClientRect().top <= siteTop + 1;
+    const top = pinned ? menu.getBoundingClientRect().bottom : siteTop;
     const bottom = window.innerHeight - coveredStrip() - 8;
     const taken = [];
     const take = r => { if (r.width && r.height && r.bottom > top && r.top < bottom) taken.push(r); };
@@ -7618,7 +7664,7 @@
       if (version === askedVersion()) return;
       const notice = document.getElementById('update-notice');
       const menu = [...document.querySelectorAll('nav')].find(n => n.offsetHeight);
-      notice.style.top = `${(menu ? menu.offsetHeight : 0) + 12}px`;
+      notice.style.top = `calc(var(--site-top, 0px) + ${(menu ? menu.offsetHeight : 0) + 12}px)`;
       notice.onclick = () => {
         /* A new address, because browsers keep the old copy for 10 minutes */
         const tab = document.querySelector('[data-tab].active');
@@ -7654,6 +7700,7 @@
     loadState();
     reserveCoveredStrip();
     window.addEventListener('resize', reserveCoveredStrip);
+    keepTopVisible();
 
     document.querySelectorAll('[data-tab]').forEach(b => {
       b.addEventListener('click', () => switchTab(b.dataset.tab));
