@@ -3843,7 +3843,7 @@
   "widget": {
    "row": "widget",
    "name": {
-    "en": "Exclusive Gear Widget",
+    "en": "Hero Widget",
     "ko": "전용 장비 부속품",
     "zh": "专属装备零件",
     "ja": "専用装備パーツ",
@@ -4761,7 +4761,7 @@
    "id": "widget",
    "icon": "⚙️",
    "name": {
-    "en": "Hero - Widget Gear",
+    "en": "Hero Widget",
     "ko": "전용 장비 부속품",
     "zh": "专属装备零件",
     "ja": "専用装備パーツ",
@@ -4782,7 +4782,7 @@
     "best"
    ],
    "short": {
-    "en": "Widget",
+    "en": "Hero Widget",
     "ko": "전용 장비",
     "zh": "专属装备",
     "ja": "専用装備",
