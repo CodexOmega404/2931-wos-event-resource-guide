@@ -788,6 +788,8 @@
   .progress-fill { height: 100%; background: var(--accent-green); border-radius: 999px; transition: width 0.25s ease; }
 
   /* Refined Fire Crystal calculator */
+  #rfc-card { scroll-margin-top: 70px; }
+  #rfc-inputs input { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .rfc-tier { margin: 0 0 12px; font-size: 13px; }
   .rfc-tier small { display: block; font-size: 12px; color: var(--ink-muted); }
   .rfc-msg { margin: 0 0 14px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg); font-size: 13px; }
@@ -817,6 +819,93 @@
     #rfc-inputs { grid-template-columns: repeat(4, 1fr); }
     #rfc-inputs .field-box { display: flex; flex-direction: column; justify-content: space-between; }
   }
+
+  /* SvS Points Planner */
+  .pl-open {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 14px; padding: 12px 14px; text-align: start; cursor: pointer;
+    border: 2px solid #D97706; border-radius: var(--radius-md); background: linear-gradient(120deg, #7C2D12, #B45309); color: #FFFFFF;
+    font-family: inherit; box-shadow: var(--shadow-sm);
+  }
+  .pl-open img { width: 52px; height: 52px; flex: none; object-fit: contain; }
+  .pl-open strong { display: block; font-size: 16px; }
+  .pl-open span span { display: block; font-size: 12.5px; }
+  .pl-open i { margin-inline-start: auto; font-style: normal; font-size: 24px; }
+  .pl-open:hover { filter: brightness(1.08); }
+  .pl-arrow { display: inline-block; font-style: normal; }
+  [dir="rtl"] .pl-arrow, [dir="rtl"] .pl-open i { transform: scaleX(-1); }
+  #planner { scroll-margin-top: 70px; }
+  #planner h3 { margin: 16px 0 6px; font-size: 15px; }
+  .pl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .pl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .pl-steps button {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); color: var(--ink-muted); font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; cursor: pointer; overflow-wrap: anywhere;
+  }
+  .pl-steps span { width: 22px; height: 22px; border-radius: 50%; background: var(--border); color: var(--ink); line-height: 22px; text-align: center; }
+  .pl-steps .active { border-color: #B45309; color: var(--ink); background: var(--accent-amber-soft); }
+  .pl-steps .active span { background: #B45309; color: #FFFFFF; }
+  .pl-steps .done span { background: var(--accent-green); color: #FFFFFF; }
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .pl-pair { display: flex; gap: 6px; }
+  .pl-pair input { flex: 1 1 0; min-width: 0; }
+  .field-box .pl-pair select { flex: none; width: auto; }
+  #planner input, #planner select { font-size: 16px; } /* smaller text makes iPhones zoom in */
+  .field-box small { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-muted); }
+  .pl-bonus { margin-top: 12px; }
+  .pl-bonus summary { padding: 11px 2px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .pl-wide { grid-column: 1 / -1; }
+  .field-box.pl-check { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .field-box.pl-check input { width: 20px; height: 20px; flex: none; }
+  .pl-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  .pl-foot .btn { min-width: 110px; }
+  .pl-todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .pl-choice {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px; border: 2px solid var(--border); border-radius: var(--radius-md);
+    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; cursor: pointer;
+  }
+  .pl-choice.active { border-color: #B45309; background: var(--accent-amber-soft); }
+  .pl-choice:disabled { cursor: default; }
+  .pl-choice:disabled img, .pl-choice:disabled strong { opacity: 0.55; }
+  .pl-choice .pl-pic { width: 72px; height: 72px; }
+  .pl-pic { width: 46px; height: 46px; flex: none; object-fit: contain; }
+  .pl-builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .pl-build { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 8px; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg); text-align: center; }
+  .pl-build.set { border-color: #16A34A; }
+  .pl-build.pl-main { grid-column: 1 / -1; border-color: #B45309; background: var(--accent-amber-soft); }
+  .pl-build .pl-pic { width: 64px; height: 64px; }
+  .pl-build label { font-size: 12.5px; font-weight: 700; overflow-wrap: anywhere; }
+  .pl-build select { width: 100%; max-width: 260px; margin-top: auto; padding: 8px 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; }
+  .pl-can { font-size: 12px; font-weight: 700; color: var(--accent-green); }
+  .pl-big { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
+  .pl-total p { margin: 8px 0; font-size: 12.5px; }
+  .pl-parts { list-style: none; margin: 8px 0; padding: 0; font-size: 13px; }
+  .pl-parts li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 0; }
+  .pl-parts b { margin-inline-start: auto; }
+  .pl-goals { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; font-size: 12.5px; }
+  .pl-goals > span:first-child { min-width: 48px; font-weight: 700; }
+  .pl-goals .pill-badge { padding: 2px 7px; font-size: 11.5px; }
+  #planner .rec-fine { font-size: 12px; color: var(--ink-muted); }
+  .pl-list { list-style: none; margin: 0; padding: 0; }
+  .pl-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .pl-list div { flex: 1 1 0; min-width: 0; }
+  .pl-list small { display: block; font-size: 12px; color: var(--accent-amber); font-weight: 600; }
+  .pl-level { display: inline-block; font-weight: 700; color: var(--accent-green); }
+  .pl-pts { white-space: nowrap; }
+  .pl-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; font-size: 12.5px; }
+  .pl-chips > span { white-space: nowrap; }
+  .pl-chips .res-icon { margin-inline-end: 3px; }
+  .pl-note { margin: 12px 0; padding: 11px 12px; border: 1px solid #FCD34D; border-radius: var(--radius-sm); background: var(--accent-amber-soft); font-size: 13px; }
+  .pl-note.tip { border-color: #BAE6FD; background: var(--accent-blue-soft); }
+  .pl-note small { display: block; margin-top: 5px; font-size: 12px; }
+  .pl-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 13px; }
+  .pl-table th, .pl-table td { padding: 7px 4px; border-bottom: 1px solid var(--border); text-align: end; }
+  .pl-table tbody th { text-align: start; font-weight: 600; }
+  .pl-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .pl-pick { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+  .pl-pick.active { border-color: #B45309; background: var(--accent-amber-soft); }
+  .pl-pick span { flex: 1 1 0; min-width: 0; }
+  .pl-pick small { display: block; font-size: 12px; color: var(--ink-muted); }
+  .pl-pick .pl-pic { width: 38px; height: 38px; }
 
   .timeline-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
   .timeline-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.5px; }
@@ -1196,9 +1285,12 @@
 
     <!-- TAB 2: POINTS CALCULATOR -->
     <section id="tab-resources" class="hidden">
-      <div class="card">
+      <div class="card" id="calc-card">
         <h2 class="card-title">Live Event Points Calculator</h2>
         <p class="card-desc" id="calc-desc">Pick an event and day, then enter how much you plan to use.</p>
+
+        <button type="button" class="pl-open" id="pl-open"><img src="images/buildings/furnace.png" alt=""><span><strong id="pl-open-name"></strong><span id="pl-open-lead"></span></span><i aria-hidden="true">›</i></button>
+        <button type="button" class="pl-open" id="rfc-open"><img src="images/refined-fire-crystal.png" alt=""><span><strong id="rfc-open-name"></strong><span id="rfc-open-lead"></span></span><i aria-hidden="true">›</i></button>
 
         <div class="field-box" style="margin-bottom:12px;">
           <label for="calc-mode">Select Event / Day to Calculate</label>
@@ -1253,6 +1345,7 @@
         <p class="rfc-fine" id="rfc-fine"></p>
         <p class="rfc-fine" id="rfc-source"></p>
       </div>
+      <div class="card hidden" id="planner"></div>
     </section>
 
     <!-- TAB 3: UPCOMING CALENDAR -->
@@ -3130,6 +3223,238 @@
     it: { locale: 'it-IT', days: ['Giorno 1', 'Giorno 2', 'Giorno 3', 'Giorno 4', 'Giorno 5'], evOn: 'Eventi del {d}', noEv: 'Nessun evento a punti per questa risorsa il {d}.', copyFail: 'Seleziona e copia il testo manualmente.', evTip: 'Tocca per vedere gli eventi di oggi e in arrivo con i punti esatti', aria: ['Seleziona lingua', 'Sezioni principali', 'Modalità tabella', 'Sezioni mobili', 'Chiudi dettagli', 'Chiudi selettore lingua'] }
   };
 
+  /* SvS Points Planner wording. Building names are in data/buildings.json. */
+  const PLANNER_I18N = {
+    en: {
+      btn: 'SvS Points Planner', lead: 'See what you can upgrade with what you have, and the SvS points it really earns.', back: 'Back to the calculator',
+      steps: ['What you have', 'What to do', 'Building levels', 'Your plan'], next: 'Next', prev: 'Back', show: 'Show my plan',
+      note1: 'Enter everything you have, including resource items in your backpack. Leave a box empty if you have none. Research and training speedups don’t work on buildings.',
+      general: 'General Speedup', units: ['Days', 'Hours', 'Minutes'], res: ['Meat', 'Wood', 'Coal', 'Iron'],
+      bonus: 'Construction bonuses (optional)', speed: 'Construction Speed (%)', speedHint: 'In the game: Chief Profile, Bonus Overview, City. Add your pet skill, Vice President and Mercantilism if you will use them.',
+      double: 'Double Time (20% less time)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['Upgrade Building', 'Do Research', 'Train Troops'], soon: 'Coming soon',
+      note3: 'Choose your Furnace level first, then the other buildings. FC 9-2 means two steps done after FC 9. Buildings without a level stay out of the plan.',
+      pick: 'Choose level', match: 'Set all to the highest my Furnace allows', max: 'Max',
+      modes: ['Smart suggestion', 'One building', 'Several buildings'],
+      rules: ['Furnace first, with the buildings it needs, because it limits the level of every other building. Then troop camps, Embassy and Command Center, War Academy, Infirmary, and the rest.', 'Each building alone, with everything you have. Tap one to see its plan.', 'Tap the buildings you want. The lowest one goes up first, one full level at a time.'],
+      can: 'SvS points you can earn', days: 'The same points on: {d}', power: 'Building Power', order: 'Upgrades, in this order', need: 'Needed for {b}',
+      use: 'You use', left: 'Left over', nothing: 'What you entered can’t finish an upgrade yet.',
+      short: 'Next is {b} {l}. You are short of:', withNeeds: 'This includes the buildings it needs first.', setFirst: '{c} needs {b}. Set its level in step 3.',
+      start: 'You can also start {b} {l} and let it run. SvS counts Fire Crystals and speedups when you use them, so this adds about {n} points. They are not in the total above.',
+      topAll: 'Everything in this plan is at its highest level.', noLevels: 'Set your building levels in step 3 first.', noPick: 'Tap at least one building.',
+      fine: 'The plan finishes every upgrade at once with speedups. Resource costs are the rounded numbers the game shows, so small differences are possible.'
+    },
+    ko: {
+      btn: 'SvS 포인트 플래너', lead: '보유한 자원으로 무엇을 업그레이드할 수 있고 실제로 SvS 포인트를 얼마나 얻는지 확인하세요.', back: '계산기로 돌아가기',
+      steps: ['보유 자원', '할 일', '건물 레벨', '내 계획'], next: '다음', prev: '뒤로', show: '내 계획 보기',
+      note1: '배낭의 자원 아이템을 포함해 보유량을 모두 입력하세요. 없으면 비워 두세요. 연구 가속과 훈련 가속은 건물에 사용할 수 없습니다.',
+      general: '일반 가속', units: ['일', '시간', '분'], res: ['생고기', '목재', '석탄', '철광'],
+      bonus: '건설 보너스 (선택)', speed: '건설 속도 (%)', speedHint: '게임 내: 영주 프로필, 보너스 보기, 도시. 펫 스킬, 부집행관, 중상주의를 사용할 예정이면 더해 주세요.',
+      double: '건설 가속 명령 (시간 20% 감소)', agnes: '아그네스: 엔지니어링 관리', zinman: '진먼: 건축 예술', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['건물 업그레이드', '연구하기', '병력 훈련'], soon: '출시 예정',
+      note3: '먼저 용광로 레벨을 고른 다음 다른 건물을 고르세요. FC 9-2는 FC 9 이후 두 단계를 마쳤다는 뜻입니다. 레벨을 고르지 않은 건물은 계획에서 빠집니다.',
+      pick: '레벨 선택', match: '모두 용광로가 허용하는 최고 레벨로 설정', max: '최대',
+      modes: ['스마트 추천', '건물 하나', '건물 여러 개'],
+      rules: ['용광로가 다른 모든 건물의 레벨을 제한하므로 용광로와 필요한 건물이 먼저입니다. 그다음은 병영, 대사관과 지휘부, 전쟁 아카데미, 의무실, 나머지 순서입니다.', '보유한 자원을 건물 하나에만 쓸 때의 결과입니다. 눌러서 계획을 확인하세요.', '원하는 건물을 누르세요. 가장 낮은 건물부터 한 레벨씩 올립니다.'],
+      can: '얻을 수 있는 SvS 포인트', days: '포인트가 같은 날: {d}', power: '건물 전투력', order: '업그레이드 순서', need: '{b}에 필요',
+      use: '사용량', left: '남는 양', nothing: '입력한 자원으로는 아직 업그레이드를 완료할 수 없습니다.',
+      short: '다음은 {b} {l}입니다. 부족한 자원:', withNeeds: '먼저 필요한 건물의 비용도 포함됩니다.', setFirst: '{c}에는 {b}이(가) 필요합니다. 3단계에서 레벨을 설정하세요.',
+      start: '{b} {l}을(를) 시작만 해 둘 수도 있습니다. SvS는 불의 수정과 가속을 사용할 때 점수를 주므로 약 {n}포인트가 추가됩니다. 위 합계에는 포함되지 않았습니다.',
+      topAll: '이 계획의 모든 건물이 최고 레벨입니다.', noLevels: '먼저 3단계에서 건물 레벨을 설정하세요.', noPick: '건물을 하나 이상 누르세요.',
+      fine: '모든 업그레이드를 가속으로 즉시 완료하는 계획입니다. 자원 비용은 게임에 표시되는 반올림 수치라서 조금 다를 수 있습니다.'
+    },
+    zh: {
+      btn: 'SvS 积分规划器', lead: '看看您现有的资源能升级什么，以及实际能获得多少 SvS 积分。', back: '返回计算器',
+      steps: ['现有资源', '要做什么', '建筑等级', '您的计划'], next: '下一步', prev: '返回', show: '查看我的计划',
+      note1: '请输入您拥有的全部数量，包括背包里的资源道具。没有的可以留空。研究加速和训练加速不能用于建筑。',
+      general: '通用加速', units: ['天', '小时', '分钟'], res: ['生肉', '木材', '煤块', '铁矿'],
+      bonus: '建造加成（可选）', speed: '建造速度 (%)', speedHint: '游戏内：领主档案、加成总览、城市。如果会使用宠物技能、副执政官或重商主义，请一并加上。',
+      double: '加速建造指令（时间减少 20%）', agnes: '艾格妮丝：工程管理', zinman: '津曼：建筑艺术', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['升级建筑', '进行研究', '训练士兵'], soon: '即将推出',
+      note3: '先选择熔炉等级，再选择其他建筑。FC 9-2 表示 FC 9 之后已完成两个阶段。未选择等级的建筑不会列入计划。',
+      pick: '选择等级', match: '全部设为熔炉允许的最高等级', max: '最高',
+      modes: ['智能建议', '单个建筑', '多个建筑'],
+      rules: ['熔炉及其所需建筑优先，因为熔炉限制所有其他建筑的等级。然后是兵营、大使馆和指挥部、战争学院、军医所，最后是其他建筑。', '把全部资源用在一个建筑上的结果。点按即可查看计划。', '点按想升级的建筑。等级最低的先升，每次升一整级。'],
+      can: '您可获得的 SvS 积分', days: '以下日期积分相同：{d}', power: '建筑实力', order: '升级顺序', need: '{b}需要',
+      use: '使用', left: '剩余', nothing: '您输入的资源还不足以完成一次升级。',
+      short: '下一个是{b} {l}。还缺：', withNeeds: '已包含它需要先升级的建筑。', setFirst: '{c}需要{b}。请在第 3 步设置它的等级。',
+      start: '您还可以开始升级{b} {l}，让它慢慢完成。SvS 在您使用火晶和加速时计分，因此约可再得 {n} 积分。上面的总数未包含这部分。',
+      topAll: '此计划中的建筑都已达到最高等级。', noLevels: '请先在第 3 步设置建筑等级。', noPick: '请至少点按一个建筑。',
+      fine: '此计划用加速立即完成每次升级。资源费用是游戏显示的取整数字，可能会有少量误差。'
+    },
+    ja: {
+      btn: 'SvS ポイントプランナー', lead: '手持ちの資源で何を強化でき、実際に SvS ポイントを何点獲得できるかがわかります。', back: '計算機に戻る',
+      steps: ['手持ち', 'やること', '建物レベル', 'プラン'], next: '次へ', prev: '戻る', show: 'プランを見る',
+      note1: 'バックパックの資源アイテムも含めて、持っている数をすべて入力してください。ない場合は空欄で構いません。研究加速と訓練加速は建物に使えません。',
+      general: '汎用加速', units: ['日', '時間', '分'], res: ['生肉', '木材', '石炭', '鉄鉱'],
+      bonus: '建設ボーナス（任意）', speed: '建設速度 (%)', speedHint: 'ゲーム内：チーフプロフィール、強化一覧、都市。ペットスキル、副執政官、重商主義を使う場合は足してください。',
+      double: '建造加速の指令（時間を 20% 短縮）', agnes: 'アグネス：工程管理', zinman: 'ジンマン：建築の芸術', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['建物を強化', '研究する', '兵士を訓練'], soon: '近日公開',
+      note3: 'まず大溶鉱炉のレベルを選び、次に他の建物を選んでください。FC 9-2 は FC 9 の後に 2 段階進んだ状態です。レベルを選んでいない建物はプランに入りません。',
+      pick: 'レベルを選択', match: 'すべて大溶鉱炉が許す最高レベルにする', max: '最大',
+      modes: ['おすすめ', '建物を 1 つ', '複数の建物'],
+      rules: ['大溶鉱炉と、それに必要な建物が最優先です。大溶鉱炉が他のすべての建物のレベル上限を決めるためです。次に兵舎、大使館と司令部、戦争学園、軍医所、その他の順です。', '手持ちをすべて 1 つの建物に使った場合の結果です。タップするとプランを表示します。', '強化したい建物をタップしてください。一番低い建物から 1 レベルずつ上げます。'],
+      can: '獲得できる SvS ポイント', days: '同じポイントになる日：{d}', power: '建築総力', order: '強化の順番', need: '{b}に必要',
+      use: '使う量', left: '残り', nothing: '入力した資源では、まだ強化を完了できません。',
+      short: '次は{b} {l}です。不足分：', withNeeds: '先に必要な建物の分も含みます。', setFirst: '{c}には{b}が必要です。ステップ 3 でレベルを設定してください。',
+      start: '{b} {l}を開始だけしておくこともできます。SvS は火晶と加速を使った時点で加算されるため、約 {n} ポイント増えます。上の合計には含まれていません。',
+      topAll: 'このプランの建物はすべて最高レベルです。', noLevels: '先にステップ 3 で建物レベルを設定してください。', noPick: '建物を 1 つ以上タップしてください。',
+      fine: 'すべての強化を加速ですぐに完了させるプランです。資源のコストはゲームに表示される端数処理後の数値なので、わずかに異なる場合があります。'
+    },
+    es: {
+      btn: 'Planificador de puntos SvS', lead: 'Mira qué puedes mejorar con lo que tienes y cuántos puntos SvS te da de verdad.', back: 'Volver a la calculadora',
+      steps: ['Lo que tienes', 'Qué hacer', 'Niveles', 'Tu plan'], next: 'Siguiente', prev: 'Atrás', show: 'Ver mi plan',
+      note1: 'Escribe todo lo que tienes, incluidos los recursos de tu mochila. Deja vacío lo que no tengas. Los aceleradores de investigación y entrenamiento no sirven para edificios.',
+      general: 'Acelerador general', units: ['Días', 'Horas', 'Minutos'], res: ['Carne', 'Madera', 'Carbón', 'Hierro'],
+      bonus: 'Bonos de construcción (opcional)', speed: 'Velocidad de construcción (%)', speedHint: 'En el juego: Perfil del Gobernador, Resumen de bonificaciones, Ciudad. Suma la habilidad de mascota, Vicepresidente y Mercantilismo si los vas a usar.',
+      double: 'Tiempo Doble (20% menos tiempo)', agnes: 'Agnes: Gestión de Proyectos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      todo: ['Mejorar edificio', 'Investigar', 'Entrenar tropas'], soon: 'Próximamente',
+      note3: 'Elige primero el nivel de tu Calefactor y luego los demás edificios. FC 9-2 significa dos pasos hechos después de FC 9. Los edificios sin nivel quedan fuera del plan.',
+      pick: 'Elegir nivel', match: 'Poner todos al máximo que permite mi Calefactor', max: 'Máx.',
+      modes: ['Sugerencia inteligente', 'Un edificio', 'Varios edificios'],
+      rules: ['Primero el Calefactor, con los edificios que necesita, porque limita el nivel de todos los demás. Después los cuarteles, Embajada y Centro de mando, Academia de guerra, Enfermería y el resto.', 'Cada edificio por separado, con todo lo que tienes. Toca uno para ver su plan.', 'Toca los edificios que quieras. Sube primero el más bajo, un nivel completo cada vez.'],
+      can: 'Puntos SvS que puedes ganar', days: 'Los mismos puntos en: {d}', power: 'Poder de edificios', order: 'Mejoras, en este orden', need: 'Necesario para {b}',
+      use: 'Usas', left: 'Te queda', nothing: 'Con lo que escribiste aún no puedes terminar una mejora.',
+      short: 'Lo siguiente es {b} {l}. Te falta:', withNeeds: 'Incluye los edificios que necesita antes.', setFirst: '{c} necesita {b}. Pon su nivel en el paso 3.',
+      start: 'También puedes iniciar {b} {l} y dejar que avance. SvS cuenta los Cristales de Fuego y aceleradores al usarlos, así que suma unos {n} puntos. No están en el total de arriba.',
+      topAll: 'Todo lo de este plan está en su nivel máximo.', noLevels: 'Primero pon los niveles de tus edificios en el paso 3.', noPick: 'Toca al menos un edificio.',
+      fine: 'El plan termina cada mejora al instante con aceleradores. Los costos son los números redondeados que muestra el juego, así que puede haber pequeñas diferencias.'
+    },
+    pt: {
+      btn: 'Planejador de pontos SvS', lead: 'Veja o que dá para melhorar com o que você tem e quantos pontos SvS isso rende de verdade.', back: 'Voltar à calculadora',
+      steps: ['O que você tem', 'O que fazer', 'Níveis', 'Seu plano'], next: 'Avançar', prev: 'Voltar', show: 'Ver meu plano',
+      note1: 'Informe tudo o que você tem, incluindo os itens de recurso da mochila. Deixe vazio o que não tiver. Aceleradores de pesquisa e de treinamento não funcionam em construções.',
+      general: 'Acelerador geral', units: ['Dias', 'Horas', 'Minutos'], res: ['Carne', 'Madeira', 'Carvão', 'Ferro'],
+      bonus: 'Bônus de construção (opcional)', speed: 'Velocidade de construção (%)', speedHint: 'No jogo: Perfil do Chefe, Visão geral de bônus, Cidade. Some a habilidade do bicho de estimação, Vice-Presidente e Mercantilismo se for usá-los.',
+      double: 'Horário Dobrado (20% menos tempo)', agnes: 'Agnes: Gerenciamento de Projetos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      todo: ['Melhorar construção', 'Pesquisar', 'Treinar tropas'], soon: 'Em breve',
+      note3: 'Escolha primeiro o nível da Fornalha e depois as outras construções. FC 9-2 significa duas etapas feitas depois do FC 9. Construções sem nível ficam fora do plano.',
+      pick: 'Escolher nível', match: 'Colocar todas no máximo que minha Fornalha permite', max: 'Máx.',
+      modes: ['Sugestão inteligente', 'Uma construção', 'Várias construções'],
+      rules: ['Primeiro a Fornalha, com as construções de que ela precisa, porque ela limita o nível de todas as outras. Depois os acampamentos, Embaixada e Centro de Comando, Academia de Guerra, Enfermaria e o resto.', 'Cada construção sozinha, com tudo o que você tem. Toque em uma para ver o plano.', 'Toque nas construções que quiser. A mais baixa sobe primeiro, um nível completo por vez.'],
+      can: 'Pontos SvS que você pode ganhar', days: 'Os mesmos pontos em: {d}', power: 'Poder de construção', order: 'Melhorias, nesta ordem', need: 'Necessário para {b}',
+      use: 'Você usa', left: 'Sobra', nothing: 'O que você informou ainda não conclui uma melhoria.',
+      short: 'A próxima é {b} {l}. Falta:', withNeeds: 'Inclui as construções de que ela precisa antes.', setFirst: '{c} precisa de {b}. Defina o nível na etapa 3.',
+      start: 'Você também pode iniciar {b} {l} e deixar correr. O SvS conta Cristais de Fogo e aceleradores quando são usados, então isso soma cerca de {n} pontos. Eles não estão no total acima.',
+      topAll: 'Tudo neste plano já está no nível máximo.', noLevels: 'Defina primeiro os níveis das construções na etapa 3.', noPick: 'Toque em pelo menos uma construção.',
+      fine: 'O plano conclui cada melhoria na hora com aceleradores. Os custos são os números arredondados que o jogo mostra, então pode haver pequenas diferenças.'
+    },
+    tr: {
+      btn: 'SvS Puan Planlayıcı', lead: 'Elindekilerle neyi yükseltebileceğini ve bunun gerçekte kaç SvS puanı getireceğini gör.', back: 'Hesaplayıcıya dön',
+      steps: ['Elindekiler', 'Ne yapılacak', 'Bina seviyeleri', 'Planın'], next: 'İleri', prev: 'Geri', show: 'Planımı göster',
+      note1: 'Çantandaki kaynak eşyaları dahil elindeki her şeyi gir. Olmayanları boş bırak. Araştırma ve eğitim hızlandırmaları binalarda kullanılamaz.',
+      general: 'Genel Hızlandırma', units: ['Gün', 'Saat', 'Dakika'], res: ['Et', 'Odun', 'Kömür', 'Demir'],
+      bonus: 'İnşaat bonusları (isteğe bağlı)', speed: 'İnşaat hızı (%)', speedHint: 'Oyunda: Şef Profili, Bonus Özeti, Şehir. Kullanacaksan evcil hayvan yeteneğini, Başkan Yardımcısı ve Merkantilizm bonusunu ekle.',
+      double: 'Double Time (%20 daha az süre)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Sv. {n}',
+      todo: ['Bina Yükselt', 'Araştırma Yap', 'Asker Eğit'], soon: 'Yakında',
+      note3: 'Önce Fırın seviyeni, sonra diğer binaları seç. FC 9-2, FC 9’dan sonra iki adımın bittiği anlamına gelir. Seviyesi seçilmeyen binalar plana girmez.',
+      pick: 'Seviye seç', match: 'Hepsini Fırınımın izin verdiği en yüksek seviyeye ayarla', max: 'Maks.',
+      modes: ['Akıllı öneri', 'Tek bina', 'Birkaç bina'],
+      rules: ['Önce Fırın ve ihtiyaç duyduğu binalar, çünkü diğer tüm binaların seviyesini o sınırlar. Sonra asker kampları, Elçilik ve Komuta Merkezi, Savaş Akademisi, Revir ve diğerleri.', 'Elindeki her şeyle her bina tek başına. Planını görmek için birine dokun.', 'İstediğin binalara dokun. Önce en düşük olan, her seferinde bir tam seviye yükselir.'],
+      can: 'Kazanabileceğin SvS puanı', days: 'Aynı puanın geçerli olduğu günler: {d}', power: 'Bina Gücü', order: 'Bu sırayla yükselt', need: '{b} için gerekli',
+      use: 'Kullanılan', left: 'Kalan', nothing: 'Girdiklerin henüz bir yükseltmeyi bitirmeye yetmiyor.',
+      short: 'Sıradaki: {b} {l}. Eksiklerin:', withNeeds: 'Önce gereken binalar da dahildir.', setFirst: '{c} için {b} gerekli. Seviyesini 3. adımda ayarla.',
+      start: '{b} {l} yükseltmesini başlatıp kendi haline de bırakabilirsin. SvS, Ateş Kristallerini ve hızlandırmaları kullandığında saydığı için bu yaklaşık {n} puan ekler. Yukarıdaki toplama dahil değildir.',
+      topAll: 'Bu plandaki her şey en yüksek seviyede.', noLevels: 'Önce 3. adımda bina seviyelerini ayarla.', noPick: 'En az bir binaya dokun.',
+      fine: 'Plan her yükseltmeyi hızlandırmalarla hemen bitirir. Maliyetler oyunun gösterdiği yuvarlanmış sayılardır, küçük farklar olabilir.'
+    },
+    ar: {
+      btn: 'مخطط نقاط SvS', lead: 'اعرف ما يمكنك ترقيته بما لديك، وكم نقطة SvS ستكسب فعلاً.', back: 'العودة إلى الحاسبة',
+      steps: ['ما لديك', 'ماذا ستفعل', 'مستويات المباني', 'خطتك'], next: 'التالي', prev: 'رجوع', show: 'اعرض خطتي',
+      note1: 'أدخل كل ما لديك، بما في ذلك عناصر الموارد في حقيبتك. اترك الخانة فارغة إن لم يكن لديك شيء. تسريعات البحث والتدريب لا تعمل على المباني.',
+      general: 'تسريع عام', units: ['أيام', 'ساعات', 'دقائق'], res: ['لحوم', 'خشب', 'فحم', 'حديد'],
+      bonus: 'مكافآت البناء (اختياري)', speed: 'سرعة البناء (%)', speedHint: 'في اللعبة: ملف الحاكم، نظرة عامة على المكافآت، المدينة. أضف مهارة الحيوان ونائب الرئيس والمذهب التجاري إن كنت ستستخدمها.',
+      double: 'أمر وقت إضافي (وقت أقل بنسبة 20%)', agnes: 'أغنيس: إدارة المشاريع', zinman: 'زينمان: المدافع', valeria: 'Valeria: Well Prepared', lv: 'مستوى {n}',
+      todo: ['ترقية مبنى', 'إجراء بحث', 'تدريب القوات'], soon: 'قريباً',
+      note3: 'اختر مستوى حجرة الاحتراق أولاً، ثم المباني الأخرى. FC 9-2 يعني إتمام خطوتين بعد FC 9. المباني بلا مستوى تبقى خارج الخطة.',
+      pick: 'اختر المستوى', match: 'اضبط الكل على أعلى مستوى تسمح به حجرة الاحتراق', max: 'الأقصى',
+      modes: ['اقتراح ذكي', 'مبنى واحد', 'عدة مبانٍ'],
+      rules: ['حجرة الاحتراق أولاً مع المباني التي تحتاجها، لأنها تحدّ مستوى كل المباني الأخرى. ثم معسكرات القوات، والسفارة ومركز القيادة، وأكاديمية الحرب، والمستوصف، ثم الباقي.', 'كل مبنى وحده بكل ما لديك. اضغط على مبنى لعرض خطته.', 'اضغط على المباني التي تريدها. يرتفع الأدنى أولاً، مستوى كاملاً في كل مرة.'],
+      can: 'نقاط SvS التي يمكنك كسبها', days: 'النقاط نفسها في: {d}', power: 'قوة المباني', order: 'الترقيات بهذا الترتيب', need: 'مطلوب من أجل {b}',
+      use: 'ستستخدم', left: 'المتبقي', nothing: 'ما أدخلته لا يكفي لإنهاء ترقية بعد.',
+      short: 'التالي هو {b} {l}. ينقصك:', withNeeds: 'يشمل ذلك المباني المطلوبة قبله.', setFirst: '{c} يحتاج إلى {b}. حدد مستواه في الخطوة 3.',
+      start: 'يمكنك أيضاً بدء {b} {l} وتركه يكتمل وحده. يحتسب SvS الكريستال الناري والتسريعات عند استخدامها، فيضيف ذلك نحو {n} نقطة. وهي غير مشمولة في المجموع أعلاه.',
+      topAll: 'كل ما في هذه الخطة في أعلى مستوى.', noLevels: 'حدد مستويات مبانيك في الخطوة 3 أولاً.', noPick: 'اضغط على مبنى واحد على الأقل.',
+      fine: 'تُنهي الخطة كل ترقية فوراً بالتسريعات. التكاليف هي الأرقام المقربة التي تعرضها اللعبة، لذا قد تظهر فروق بسيطة.'
+    },
+    id: {
+      btn: 'Perencana Poin SvS', lead: 'Lihat apa yang bisa ditingkatkan dengan milikmu dan berapa poin SvS yang benar-benar didapat.', back: 'Kembali ke kalkulator',
+      steps: ['Yang kamu punya', 'Yang dilakukan', 'Level bangunan', 'Rencanamu'], next: 'Lanjut', prev: 'Kembali', show: 'Lihat rencanaku',
+      note1: 'Masukkan semua yang kamu punya, termasuk item sumber daya di tas. Kosongkan jika tidak ada. Percepatan riset dan pelatihan tidak bisa dipakai untuk bangunan.',
+      general: 'Percepatan Umum', units: ['Hari', 'Jam', 'Menit'], res: ['Daging', 'Kayu', 'Batu Bara', 'Besi'],
+      bonus: 'Bonus konstruksi (opsional)', speed: 'Kecepatan konstruksi (%)', speedHint: 'Di game: Profil Chief, Ikhtisar Bonus, Kota. Tambahkan skill pet, Wakil Presiden, dan Merkantilisme jika akan dipakai.',
+      double: 'Double Time (waktu 20% lebih singkat)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['Tingkatkan Bangunan', 'Lakukan Riset', 'Latih Pasukan'], soon: 'Segera hadir',
+      note3: 'Pilih level Tungku dulu, lalu bangunan lain. FC 9-2 berarti dua langkah selesai setelah FC 9. Bangunan tanpa level tidak masuk rencana.',
+      pick: 'Pilih level', match: 'Atur semua ke level tertinggi yang diizinkan Tungku', max: 'Maks',
+      modes: ['Saran cerdas', 'Satu bangunan', 'Beberapa bangunan'],
+      rules: ['Tungku dulu, beserta bangunan yang dibutuhkannya, karena Tungku membatasi level semua bangunan lain. Lalu kamp pasukan, Kedutaan dan Pusat Komando, Akademi Perang, Rumah Sakit, dan sisanya.', 'Setiap bangunan sendiri, dengan semua yang kamu punya. Ketuk satu untuk melihat rencananya.', 'Ketuk bangunan yang kamu mau. Yang terendah naik lebih dulu, satu level penuh setiap kali.'],
+      can: 'Poin SvS yang bisa kamu dapat', days: 'Poin yang sama pada: {d}', power: 'Kekuatan Bangunan', order: 'Peningkatan, sesuai urutan ini', need: 'Dibutuhkan untuk {b}',
+      use: 'Dipakai', left: 'Sisa', nothing: 'Yang kamu masukkan belum cukup untuk menyelesaikan peningkatan.',
+      short: 'Berikutnya {b} {l}. Kamu masih kurang:', withNeeds: 'Ini termasuk bangunan yang dibutuhkan lebih dulu.', setFirst: '{c} membutuhkan {b}. Atur levelnya di langkah 3.',
+      start: 'Kamu juga bisa memulai {b} {l} dan membiarkannya berjalan. SvS menghitung Kristal Api dan percepatan saat dipakai, jadi ini menambah sekitar {n} poin. Belum termasuk dalam total di atas.',
+      topAll: 'Semua dalam rencana ini sudah di level tertinggi.', noLevels: 'Atur level bangunanmu di langkah 3 dulu.', noPick: 'Ketuk setidaknya satu bangunan.',
+      fine: 'Rencana ini langsung menyelesaikan setiap peningkatan dengan percepatan. Biaya adalah angka bulat yang ditampilkan game, jadi bisa ada selisih kecil.'
+    },
+    de: {
+      btn: 'SvS-Punkteplaner', lead: 'Sieh, was du mit deinem Vorrat ausbauen kannst und wie viele SvS-Punkte das wirklich bringt.', back: 'Zurück zum Rechner',
+      steps: ['Dein Vorrat', 'Was tun', 'Stufen', 'Dein Plan'], next: 'Weiter', prev: 'Zurück', show: 'Meinen Plan zeigen',
+      note1: 'Gib alles ein, was du hast, auch die Ressourcen-Items im Rucksack. Lass leer, was du nicht hast. Forschungs- und Trainingsbeschleunigungen wirken nicht auf Gebäude.',
+      general: 'Allgemeine Beschleunigung', units: ['Tage', 'Stunden', 'Minuten'], res: ['Fleisch', 'Holz', 'Kohle', 'Eisen'],
+      bonus: 'Bauboni (optional)', speed: 'Baugeschwindigkeit (%)', speedHint: 'Im Spiel: Gouverneursprofil, Bonusübersicht, Stadt. Rechne Begleittier-Fähigkeit, Vizepräsident und Merkantilismus dazu, wenn du sie nutzt.',
+      double: 'Doppeltes Tempo (20 % weniger Zeit)', agnes: 'Agnes: Projektmanagement', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      todo: ['Gebäude ausbauen', 'Forschen', 'Truppen ausbilden'], soon: 'Kommt bald',
+      note3: 'Wähle zuerst die Stufe deines Ofens, dann die anderen Gebäude. FC 9-2 heißt: zwei Schritte nach FC 9 sind fertig. Gebäude ohne Stufe bleiben außen vor.',
+      pick: 'Stufe wählen', match: 'Alle auf das Maximum setzen, das mein Ofen erlaubt', max: 'Max.',
+      modes: ['Kluger Vorschlag', 'Ein Gebäude', 'Mehrere Gebäude'],
+      rules: ['Zuerst der Ofen mit den Gebäuden, die er braucht, weil er die Stufe aller anderen begrenzt. Dann Truppenlager, Botschaft und Kommandozentrale, Kriegsakademie, Krankenstation und der Rest.', 'Jedes Gebäude für sich, mit allem, was du hast. Tippe eines an, um den Plan zu sehen.', 'Tippe die gewünschten Gebäude an. Das niedrigste steigt zuerst, jeweils eine ganze Stufe.'],
+      can: 'SvS-Punkte, die du holen kannst', days: 'Gleich viele Punkte an: {d}', power: 'Gebäudekraft', order: 'Ausbauten in dieser Reihenfolge', need: 'Nötig für {b}',
+      use: 'Du nutzt', left: 'Übrig', nothing: 'Deine Eingaben reichen noch für keinen fertigen Ausbau.',
+      short: 'Als Nächstes: {b} {l}. Dir fehlt:', withNeeds: 'Die vorher nötigen Gebäude sind eingerechnet.', setFirst: '{c} braucht {b}. Stelle die Stufe in Schritt 3 ein.',
+      start: 'Du kannst {b} {l} auch nur starten und laufen lassen. SvS zählt Feuerkristalle und Beschleunigungen beim Einsatz, das bringt etwa {n} Punkte mehr. Sie sind oben nicht enthalten.',
+      topAll: 'Alles in diesem Plan ist auf der höchsten Stufe.', noLevels: 'Stelle zuerst in Schritt 3 deine Gebäudestufen ein.', noPick: 'Tippe mindestens ein Gebäude an.',
+      fine: 'Der Plan schließt jeden Ausbau sofort mit Beschleunigungen ab. Die Kosten sind die gerundeten Zahlen aus dem Spiel, kleine Abweichungen sind möglich.'
+    },
+    fr: {
+      btn: 'Planificateur de points SvS', lead: 'Voyez ce que vous pouvez améliorer avec vos réserves et combien de points SvS cela rapporte vraiment.', back: 'Retour au calculateur',
+      steps: ['Vos réserves', 'Que faire', 'Niveaux', 'Votre plan'], next: 'Suivant', prev: 'Retour', show: 'Voir mon plan',
+      note1: 'Indiquez tout ce que vous avez, y compris les objets de ressources du sac. Laissez vide ce que vous n’avez pas. Les accélérations de recherche et d’entraînement ne marchent pas sur les bâtiments.',
+      general: 'Accélération générale', units: ['Jours', 'Heures', 'Minutes'], res: ['Viande', 'Bois', 'Charbon', 'Fer'],
+      bonus: 'Bonus de construction (facultatif)', speed: 'Vitesse de construction (%)', speedHint: 'En jeu : Profil du Chef, Aperçu des bonus, Ville. Ajoutez la compétence d’animal, Vice-président et Mercantilisme si vous comptez les utiliser.',
+      double: 'Bouchées Doubles (20 % de temps en moins)', agnes: 'Agnès : Gestion de Projet', zinman: 'Zinman : Bâtisseur', valeria: 'Valeria: Well Prepared', lv: 'Niv. {n}',
+      todo: ['Améliorer un bâtiment', 'Rechercher', 'Entraîner des troupes'], soon: 'Bientôt',
+      note3: 'Choisissez d’abord le niveau de votre Chaudière, puis les autres bâtiments. FC 9-2 signifie deux étapes faites après FC 9. Les bâtiments sans niveau restent hors du plan.',
+      pick: 'Choisir le niveau', match: 'Tout mettre au maximum permis par ma Chaudière', max: 'Max.',
+      modes: ['Suggestion intelligente', 'Un bâtiment', 'Plusieurs bâtiments'],
+      rules: ['La Chaudière d’abord, avec les bâtiments qu’elle exige, car elle limite le niveau de tous les autres. Puis les camps de troupes, l’Ambassade et la Base de Commandement, l’Académie de Guerre, l’Infirmerie et le reste.', 'Chaque bâtiment seul, avec tout ce que vous avez. Touchez-en un pour voir son plan.', 'Touchez les bâtiments voulus. Le plus bas monte en premier, un niveau complet à la fois.'],
+      can: 'Points SvS que vous pouvez gagner', days: 'Mêmes points les : {d}', power: 'Puissance des bâtiments', order: 'Améliorations, dans cet ordre', need: 'Nécessaire pour {b}',
+      use: 'Vous utilisez', left: 'Il reste', nothing: 'Ce que vous avez saisi ne suffit pas encore pour terminer une amélioration.',
+      short: 'Ensuite : {b} {l}. Il vous manque :', withNeeds: 'Cela comprend les bâtiments requis avant.', setFirst: '{c} exige {b}. Réglez son niveau à l’étape 3.',
+      start: 'Vous pouvez aussi lancer {b} {l} et le laisser avancer. Le SvS compte les Cristaux Ardents et les accélérations dès leur utilisation, soit environ {n} points de plus. Ils ne sont pas dans le total ci-dessus.',
+      topAll: 'Tout ce plan est au niveau maximal.', noLevels: 'Réglez d’abord vos niveaux à l’étape 3.', noPick: 'Touchez au moins un bâtiment.',
+      fine: 'Le plan termine chaque amélioration tout de suite avec des accélérations. Les coûts sont les chiffres arrondis affichés en jeu, de petits écarts sont possibles.'
+    },
+    it: {
+      btn: 'Pianificatore punti SvS', lead: 'Scopri cosa puoi potenziare con ciò che hai e quanti punti SvS ottieni davvero.', back: 'Torna al calcolatore',
+      steps: ['Cosa hai', 'Cosa fare', 'Livelli', 'Il tuo piano'], next: 'Avanti', prev: 'Indietro', show: 'Mostra il mio piano',
+      note1: 'Inserisci tutto ciò che hai, compresi gli oggetti risorsa nello zaino. Lascia vuoto ciò che non hai. Gli acceleratori di ricerca e addestramento non valgono per gli edifici.',
+      general: 'Acceleratore generale', units: ['Giorni', 'Ore', 'Minuti'], res: ['Carne', 'Legno', 'Carbone', 'Ferro'],
+      bonus: 'Bonus di costruzione (facoltativi)', speed: 'Velocità di costruzione (%)', speedHint: 'Nel gioco: Profilo del Capo, Riepilogo bonus, Città. Aggiungi l’abilità dell’animale, Vicepresidente e Mercantilismo se li userai.',
+      double: 'Double Time (20% di tempo in meno)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Liv. {n}',
+      todo: ['Potenzia edificio', 'Fai ricerca', 'Addestra truppe'], soon: 'In arrivo',
+      note3: 'Scegli prima il livello della Fornace, poi gli altri edifici. FC 9-2 significa due passaggi completati dopo FC 9. Gli edifici senza livello restano fuori dal piano.',
+      pick: 'Scegli livello', match: 'Imposta tutti al massimo consentito dalla mia Fornace', max: 'Max',
+      modes: ['Suggerimento smart', 'Un edificio', 'Più edifici'],
+      rules: ['Prima la Fornace, con gli edifici che richiede, perché limita il livello di tutti gli altri. Poi i campi truppe, Ambasciata e Centro di Comando, Accademia di Guerra, Infermeria e il resto.', 'Ogni edificio da solo, con tutto ciò che hai. Toccane uno per vedere il piano.', 'Tocca gli edifici che vuoi. Il più basso sale per primo, un livello intero alla volta.'],
+      can: 'Punti SvS che puoi ottenere', days: 'Stessi punti nei giorni: {d}', power: 'Potenza edifici', order: 'Potenziamenti, in quest’ordine', need: 'Serve per {b}',
+      use: 'Usi', left: 'Ti resta', nothing: 'Ciò che hai inserito non basta ancora per finire un potenziamento.',
+      short: 'Il prossimo è {b} {l}. Ti manca:', withNeeds: 'Comprende gli edifici richiesti prima.', setFirst: '{c} richiede {b}. Imposta il livello nel passaggio 3.',
+      start: 'Puoi anche avviare {b} {l} e lasciarlo andare. SvS conta Cristalli di Fuoco e acceleratori quando li usi, quindi aggiunge circa {n} punti. Non sono nel totale qui sopra.',
+      topAll: 'Tutto in questo piano è al livello massimo.', noLevels: 'Imposta prima i livelli degli edifici nel passaggio 3.', noPick: 'Tocca almeno un edificio.',
+      fine: 'Il piano completa subito ogni potenziamento con gli acceleratori. I costi sono i numeri arrotondati mostrati dal gioco, quindi sono possibili piccole differenze.'
+    }
+  };
+
   let currentLang = 'en';
 
   function detectBrowserLang() {
@@ -4067,6 +4392,422 @@
     });
   }
 
+  /* ---------- SvS Points Planner ----------
+     Works out which building upgrades the player's own resources can finish, and their SvS points.
+     Costs: data/buildings.json. Points: svsprep in data/events.json. How it decides: docs/SVS_PLANNER.md. */
+  const PLANNER_KEY = 'wos_svs_planner_v1';
+  const PL_RES = ['meat', 'wood', 'coal', 'iron', 'fc', 'rfc'];
+  const PL_CAMPS = ['infantry-camp', 'lancer-camp', 'marksman-camp'];
+  /* Smart suggestion: each group is used up before the next one starts */
+  const PL_GROUPS = [['furnace'], PL_CAMPS, ['embassy', 'command-center'], ['war-academy'], ['infirmary'], ['research-center'],
+    ['storehouse', 'barricade', 'hunters-hut', 'sawmill', 'coal-mine', 'iron-mine']];
+  const PL_ORDER = PL_GROUPS.flat();
+  const PL_AGNES = [0, 2, 3, 4, 6, 8]; // hours off every build, by skill level
+  const PL_UNIT_MIN = { d: 1440, h: 60, m: 1 };
+  const PL_UNIT_RES = { K: 1e3, M: 1e6, B: 1e9 };
+  let BUILD = null; // buildings by id, once loaded
+  const pl = {
+    open: false, step: 0, mode: 0, one: '', many: null, failed: false,
+    have: {}, unit: { build: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
+    bonus: { speed: '', double: false, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
+  };
+  const pt = (key, vars) => {
+    const text = (PLANNER_I18N[currentLang] || PLANNER_I18N.en)[key];
+    return vars ? text.replace(/\{(\w)\}/g, (m, k) => vars[k]) : text;
+  };
+
+  function loadPlanner() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLANNER_KEY)) || {};
+      ['have', 'unit', 'bonus', 'levels'].forEach(k => Object.assign(pl[k], saved[k]));
+    } catch (e) {}
+  }
+
+  function savePlanner() {
+    const { have, unit, bonus, levels } = pl;
+    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ have, unit, bonus, levels })); } catch (e) {}
+  }
+
+  /* "800M", "1.2b" and "1,234,567" all work. A lone separator before three digits groups thousands,
+     except where it is the language's decimal mark. Whole numbers have no decimals at all. */
+  function plNumber(text, unit, whole) {
+    let s = String(text || '').replace(/[\s\u00a0'’]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
+    const suffix = (s.match(/[kmb]$/i) || [''])[0].toUpperCase();
+    if (suffix) s = s.slice(0, -1);
+    const marks = s.match(/[.,]/g) || [];
+    if (marks.length) {
+      const at = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+      const mixed = new Set(marks).size > 1;
+      const decimal = (1.5).toLocaleString(tx('locale'))[1];
+      const grouped = !mixed && (marks.length > 1 || (/^\d{1,3}[.,]\d{3}$/.test(s) && ((whole && !suffix) || s[at] !== decimal)));
+      s = grouped ? s.replace(/[.,]/g, '') : `${s.slice(0, at).replace(/[.,]/g, '')}.${s.slice(at + 1)}`;
+    }
+    return (/^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0) * (suffix ? PL_UNIT_RES[suffix] : unit || 1);
+  }
+
+  /* 30-2 comes after 30, and FC1 after 30-4. Every level becomes one number. */
+  const plRank = label => {
+    const [, fc, main, sub] = label.match(/^(FC)?(\d+)(?:-(\d))?$/);
+    return (fc ? 30 + 5 * main : +main) + (+sub || 0);
+  };
+  /* The full level a building has reached: FC9-2 counts as FC9 */
+  const plFull = rank => (rank <= 30 ? rank : 30 + Math.floor((rank - 30) / 5));
+  const plLabel = label => label.replace('FC', 'FC ');
+  const plName = id => loc(BUILD[id].name);
+
+  /* The levels this player can really have: no higher than the Furnace allows, and no lower than it needed */
+  function plBounds(id) {
+    const { levels } = BUILD[id];
+    if (id === 'furnace') return [0, levels.length - 1];
+    const allowed = ([b, lv]) => !(b in pl.levels) || plRank(pl.levels[b]) >= plRank(lv);
+    let max = -1;
+    while (max + 1 < levels.length && levels[max + 1][4].every(allowed)) max += 1;
+    let min = 0;
+    BUILD.furnace.levels.slice(0, BUILD.furnace.at[pl.levels.furnace] + 1).forEach(row => row[4].forEach(([b, lv]) => {
+      if (b === id) min = Math.max(min, BUILD[id].at[lv]);
+    }));
+    return [min, max];
+  }
+
+  function plClamp() {
+    if (!pl.levels.furnace) return;
+    PL_ORDER.forEach(id => {
+      if (!(id in pl.levels)) return;
+      const [min, max] = plBounds(id);
+      const at = BUILD[id].at[pl.levels[id]];
+      if (at === undefined || max < min) delete pl.levels[id];
+      else pl.levels[id] = BUILD[id].levels[Math.min(max, Math.max(min, at))][0];
+    });
+  }
+
+  function plStock() {
+    const stock = {};
+    PL_RES.forEach(r => { stock[r] = Math.floor(plNumber(pl.have[r], PL_UNIT_RES[pl.unit[r]], !(r in pl.unit)) + 1e-6); });
+    stock.build = Math.floor(plNumber(pl.have.build, PL_UNIT_MIN[pl.unit.build]) + 1e-6);
+    stock.min = stock.build + Math.floor(plNumber(pl.have.general, PL_UNIT_MIN[pl.unit.general]) + 1e-6);
+    return stock;
+  }
+
+  /* What one upgrade costs after the player's bonuses */
+  function plCost(id, i) {
+    const [, res, seconds] = BUILD[id].levels[i];
+    const cost = {};
+    PL_RES.forEach((r, n) => { cost[r] = n < 4 ? Math.ceil(res[n] * (100 - 3 * pl.bonus.zinman) / 100) : res[n]; });
+    const hours = seconds / 3600 * 100 / (100 + plNumber(pl.bonus.speed)) * (pl.bonus.double ? 0.8 : 1);
+    cost.min = Math.ceil(Math.max(0, hours - PL_AGNES[pl.bonus.agnes]) * 60 - 1e-6);
+    return cost;
+  }
+
+  /* The next upgrade of a building, with every upgrade it needs first. Null at the highest level. */
+  function plNext(id, at) {
+    if (at[id] + 1 >= BUILD[id].levels.length) return null;
+    const sim = { ...at };
+    const steps = [];
+    let unknown = null;
+    const raise = (b, to, by) => {
+      while (!unknown && sim[b] < to) {
+        const i = sim[b] + 1;
+        BUILD[b].levels[i][4].forEach(([need, lv]) => {
+          if (sim[need] === undefined) unknown = unknown || { need, by: b };
+          else raise(need, BUILD[need].at[lv], b);
+        });
+        if (unknown) return;
+        steps.push({ id: b, i, for: by, cost: plCost(b, i) });
+        sim[b] = i;
+      }
+    };
+    raise(id, at[id] + 1, null);
+    const cost = {};
+    steps.forEach(s => Object.keys(s.cost).forEach(k => { cost[k] = (cost[k] || 0) + s.cost[k]; }));
+    return { id, i: at[id] + 1, steps, cost, unknown };
+  }
+
+  const plCovers = (left, cost) => Object.keys(cost).every(k => left[k] >= cost[k]);
+
+  /* groups: lists of buildings, used up one list at a time. The lowest building of a list goes first. */
+  function plPlan(groups) {
+    const left = plStock();
+    const at = {};
+    Object.keys(pl.levels).forEach(id => { at[id] = BUILD[id].at[pl.levels[id]]; });
+    const steps = [];
+    const take = s => {
+      Object.keys(s.cost).forEach(k => { left[k] -= s.cost[k]; });
+      at[s.id] = s.i;
+      steps.push(s);
+    };
+    const rank = id => plRank(BUILD[id].levels[at[id]][0]);
+    let stop = null;
+    groups.map(g => g.filter(id => at[id] !== undefined)).forEach(group => {
+      for (;;) {
+        const nexts = group.slice().sort((a, b) => plFull(rank(a)) - plFull(rank(b)) || rank(b) - rank(a)).map(id => plNext(id, at)).filter(Boolean);
+        const go = nexts.find(n => !n.unknown && plCovers(left, n.cost));
+        if (go) { go.steps.forEach(take); continue; }
+        /* The Furnace can wait for its last requirement, but what already fits is worth doing */
+        if (nexts.length && nexts[0].id === 'furnace' && groups.length > 1 && !nexts[0].unknown) {
+          const fits = nexts[0].steps[0];
+          if (fits.id !== 'furnace' && plCovers(left, fits.cost)) { take(fits); continue; }
+        }
+        if (nexts.length && !stop) stop = nexts[0];
+        break;
+      }
+    });
+    /* Counted against what is left after the whole plan, so it agrees with the Left over column */
+    if (stop) {
+      stop = { ...plNext(stop.id, at), short: {} };
+      Object.keys(stop.cost).forEach(k => { if (stop.cost[k] > left[k]) stop.short[k] = stop.cost[k] - left[k]; });
+    }
+    /* An upgrade that only lacks speedups can still be started: its crystals score right away */
+    let start = null;
+    groups.flat().filter(id => at[id] !== undefined).some(id => {
+      const next = plNext(id, at);
+      if (!next || next.unknown || next.steps.length > 1 || !plCovers({ ...left, min: Infinity }, next.cost) || next.cost.min <= left.min) return false;
+      start = { ...next, use: { ...next.cost, min: left.min } };
+      return plPoints(start.use) > 0;
+    });
+    if (start && !plPoints(start.use)) start = null;
+    const used = { min: 0, power: 0 };
+    PL_RES.forEach(r => { used[r] = 0; });
+    steps.forEach(s => {
+      Object.keys(s.cost).forEach(k => { used[k] += s.cost[k]; });
+      used.power += BUILD[s.id].levels[s.i][3];
+    });
+    return { steps, used, left, stop, start, points: plPoints(used) };
+  }
+
+  const PL_SCORES = { fc: 'fc', rfc: 'rfc', min: 'spd_build' };
+  const plWorth = k => DATA.events.svsprep.scoring.find(s => s.action === PL_SCORES[k]);
+  const plPoints = used => Math.floor(Object.keys(PL_SCORES).reduce((sum, k) => sum + used[k] * plWorth(k).points, 0) * (100 + 2 * pl.bonus.valeria) / 100);
+  const plDays = () => DATA.events.svsprep.stages.map((_, i) => i + 1).filter(d => Object.keys(PL_SCORES).every(k => plWorth(k).stages.includes(d)));
+
+  /* 1.23B, 800M. Shortages round up and everything else rounds down, so no number promises too much. */
+  function plShort(n, up) {
+    const [div, unit] = n >= 1e9 ? [1e9, 'B'] : n >= 1e6 ? [1e6, 'M'] : n >= 1e4 ? [1e3, 'K'] : [1, ''];
+    const v = n / div;
+    const f = unit ? 10 ** Math.max(0, 2 - Math.floor(Math.log10(v))) : 1;
+    return ((up ? Math.ceil(v * f - 1e-9) : Math.floor(v * f + 1e-9)) / f).toLocaleString(tx('locale')) + unit;
+  }
+  const plTime = min => [[Math.floor(min / 1440), 'd'], [Math.floor(min / 60) % 24, 'h'], [min % 60, 'm']].filter(x => x[0]).map(x => fmtNum(x[0]) + x[1]).join(' ') || '0m';
+  const plAmount = (k, n, up) => (k === 'min' || k === 'build' || k === 'general' ? plTime(n) : k === 'fc' || k === 'rfc' ? fmtNum(n) : plShort(n, up));
+  const plRow = id => DATA.rows.find(r => r.id === id);
+  const plLabelOf = k => (k === 'min' || k === 'build' ? loc(plRow('build').name) : k === 'general' ? pt('general') : k === 'fc' || k === 'rfc' ? loc(plRow(k).name) : pt('res')[PL_RES.indexOf(k)]);
+  const plIcon = k => `<img class="res-icon" src="${esc(k === 'min' || k === 'build' ? plRow('build').image : k === 'general' ? 'images/general-speedup.png' : k === 'fc' || k === 'rfc' ? plRow(k).image : `images/${k}.png`)}" alt="">`;
+  const plChips = (cost, up) => `<span class="pl-chips">${['min', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].filter(k => cost[k]).map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}<bdi dir="ltr">${esc(plAmount(k, cost[k], up))}</bdi></span>`).join('')}</span>`;
+  const plPic = id => `<img class="pl-pic" src="${esc(BUILD[id].image)}" alt="" loading="lazy">`;
+  const plLevelHtml = label => `<bdi dir="ltr">${esc(plLabel(label))}</bdi>`;
+
+  const plOptions = (list, chosen) => list.map(([v, text]) => `<option value="${esc(v)}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(text)}</option>`).join('');
+
+  function plStepHave() {
+    const field = (k, units) => `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label><div class="pl-pair">
+      <input type="text" inputmode="decimal" autocomplete="off" id="pl-${k}" data-pl-have="${k}" value="${esc(pl.have[k] || '')}" placeholder="0">
+      ${units ? `<select data-pl-unit="${k}" aria-label="${esc(plLabelOf(k))}">${plOptions(units, pl.unit[k])}</select>` : ''}</div></div>`;
+    const times = ['d', 'h', 'm'].map((u, i) => [u, pt('units')[i]]);
+    const sizes = Object.keys(PL_UNIT_RES).map(u => [u, u]);
+    const level = (k, top, text) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${text(n)})` : '–']), pl.bonus[k])}</select></div>`;
+    return `<p class="card-desc">${esc(pt('note1'))}</p>
+      <div class="pl-grid">${field('build', times)}${field('general', times)}${field('fc')}${field('rfc')}${['meat', 'wood', 'coal', 'iron'].map(k => field(k, sizes)).join('')}</div>
+      <details class="pl-bonus"${Object.values(pl.bonus).some(v => +v || v === true) ? ' open' : ''}><summary>${esc(pt('bonus'))}</summary>
+        <div class="pl-grid">
+          <div class="field-box pl-wide"><label for="pl-speed">${esc(pt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="pl-speed" data-pl-bonus="speed" value="${esc(pl.bonus.speed)}" placeholder="0"><small>${esc(pt('speedHint'))}</small></div>
+          <label class="field-box pl-check"><input type="checkbox" data-pl-bonus="double"${pl.bonus.double ? ' checked' : ''}> <span>${esc(pt('double'))}</span></label>
+          ${level('agnes', 5, n => `−${PL_AGNES[n]}h`)}${level('zinman', 5, n => `−${3 * n}%`)}${level('valeria', 10, n => `+${2 * n}%`)}
+        </div></details>`;
+  }
+
+  function plStepDo() {
+    const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="">`];
+    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i ? '' : ' active'}"${i ? ' disabled' : ' data-pl-go="2"'}>${icons[i]}<strong>${esc(name)}</strong>${i ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
+  }
+
+  function plStepLevels() {
+    const card = id => {
+      const { levels } = BUILD[id];
+      const [min, max] = id === 'furnace' || pl.levels.furnace ? plBounds(id) : [0, -1];
+      const list = levels.slice(min, max + 1).map(r => [r[0], plLabel(r[0]) + (r === levels[levels.length - 1] ? ` (${pt('max')})` : '')]).reverse();
+      return `<div class="pl-build${id in pl.levels ? ' set' : ''}${id === 'furnace' ? ' pl-main' : ''}">${plPic(id)}<label for="pl-l-${id}">${esc(plName(id))}</label>
+        <select id="pl-l-${id}" data-pl-level="${id}"${list.length ? '' : ' disabled'}>${plOptions([['', pt('pick')], ...list], pl.levels[id] || '')}</select></div>`;
+    };
+    return `<p class="card-desc">${esc(pt('note3'))}</p>
+      <div class="pl-builds">${PL_ORDER.map(card).join('')}</div>
+      <button type="button" class="btn" id="pl-match"${pl.levels.furnace ? '' : ' disabled'}>${esc(pt('match'))}</button>`;
+  }
+
+  /* Upgrades of one building in a row become one line */
+  function plLines(steps) {
+    const lines = [];
+    steps.forEach(s => {
+      const last = lines[lines.length - 1];
+      const needs = s.for;
+      if (last && last.id === s.id && last.needs === needs) {
+        last.to = s.i;
+        Object.keys(s.cost).forEach(k => { last.cost[k] += s.cost[k]; });
+      } else lines.push({ id: s.id, from: s.i - 1, to: s.i, needs, cost: { ...s.cost } });
+    });
+    return lines.map(line => {
+      const { levels } = BUILD[line.id];
+      return `<li data-pl-line="${line.id}|${levels[line.from][0]}|${levels[line.to][0]}">${plPic(line.id)}<div><strong>${esc(plName(line.id))}</strong>
+        <span class="pl-level">${plLevelHtml(levels[line.from][0])} <i class="pl-arrow">→</i> ${plLevelHtml(levels[line.to][0])}</span>
+        ${line.needs ? `<small>${esc(pt('need', { b: plName(line.needs) }))}</small>` : ''}${plChips(line.cost)}</div>
+        <b class="pl-pts"><bdi dir="ltr">+${fmtNum(plPoints(line.cost))}</bdi></b></li>`;
+    }).join('');
+  }
+
+  function plResult(plan) {
+    const { used, left, stop, start } = plan;
+    const ev = DATA.events.svsprep;
+    const levelOf = n => plLabel(BUILD[n.id].levels[n.i][0]);
+    const stock = plStock();
+    const parts = Object.keys(PL_SCORES).filter(k => used[k]).map(k => `<li>${plIcon(k)} <bdi dir="ltr">${esc(plAmount(k, used[k]))}${k === 'min' ? ` (${fmtNum(used.min)}m)` : ''} × ${fmtNum(plWorth(k).points)}</bdi> <b>${fmtNum(used[k] * plWorth(k).points)}</b></li>`);
+    if (pl.bonus.valeria && plan.points) parts.push(`<li>${esc(pt('valeria'))} <b>+${2 * pl.bonus.valeria}%</b></li>`);
+    const goals = plDays().map(d => `<div class="pl-goals"><span>${esc(dayName(d))}</span>${ev.targets[d - 1].map(n => `<span class="pill-badge ${plan.points >= n ? 'green' : ''}">${plan.points >= n ? '✓ ' : ''}${fmtNum(n)}</span>`).join('')}</div>`).join('');
+    /* Construction speedups go first, because general ones also work elsewhere */
+    const build = Math.min(used.min, stock.build);
+    const spent = { build, general: used.min - build };
+    const rest = { build: stock.build - build, general: left.min - (stock.build - build) };
+    const table = ['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].map(k => `<tr><th>${plIcon(k)} ${esc(plLabelOf(k))}</th><td><bdi dir="ltr">${esc(plAmount(k, k in spent ? spent[k] : used[k], true))}</bdi></td><td><bdi dir="ltr">${esc(plAmount(k, k in rest ? rest[k] : left[k]))}</bdi></td></tr>`).join('');
+    let more = '';
+    if (stop && stop.unknown) more += `<p class="pl-note">${esc(pt('setFirst', { c: plName(stop.unknown.by), b: plName(stop.unknown.need) }))}</p>`;
+    else if (stop) more += `<div class="pl-note" data-pl-short="${stop.id}"><strong>${esc(pt('short', { b: plName(stop.id), l: levelOf(stop) }))}</strong>${plChips(stop.short, true)}${stop.steps.length > 1 ? `<small>${esc(pt('withNeeds'))}</small>` : ''}</div>`;
+    else more += `<p class="pl-note">${esc(pt('topAll'))}</p>`;
+    if (start) more += `<p class="pl-note tip">💡 ${esc(pt('start', { b: plName(start.id), l: levelOf(start), n: fmtNum(plPoints(start.use)) }))}</p>`;
+    return `<div class="calc-summary pl-total"><div class="pl-can">${esc(pt('can'))}</div><div class="pl-big" id="pl-points" data-points="${plan.points}">${fmtNum(plan.points)}</div>
+        ${parts.length ? `<ul class="pl-parts">${parts.join('')}</ul>` : ''}
+        <p>${esc(pt('days', { d: plDays().map(dayName).join(', ') }))}</p>
+        <div class="pl-can">${esc(t('milestones'))}</div>${goals}
+        ${used.power ? `<p>${esc(pt('power'))}: <bdi dir="ltr">+${fmtNum(used.power)}</bdi></p>` : ''}</div>
+      ${plan.steps.length ? `<h3>${esc(pt('order'))}</h3><ol class="pl-list">${plLines(plan.steps)}</ol>` : `<p class="pl-note"><strong>${esc(pt('nothing'))}</strong></p>`}
+      ${more}
+      ${plan.steps.length ? `<table class="pl-table"><thead><tr><td></td><th>${esc(pt('use'))}</th><th>${esc(pt('left'))}</th></tr></thead><tbody>${table}</tbody></table>` : ''}`;
+  }
+
+  function plStepPlan() {
+    const set = PL_ORDER.filter(id => id in pl.levels);
+    if (!set.length) return `<p class="pl-note"><strong>${esc(pt('noLevels'))}</strong></p>`;
+    const open = set.filter(id => BUILD[id].at[pl.levels[id]] + 1 < BUILD[id].levels.length);
+    const tabs = `<div class="filter-bar" role="group">${pt('modes').map((name, i) => `<button type="button" class="chip-btn${pl.mode === i ? ' active' : ''}" aria-pressed="${pl.mode === i}" data-pl-mode="${i}">${esc(name)}</button>`).join('')}</div>`;
+    let body = '';
+    if (!open.length) body = `<p class="pl-note">${esc(pt('topAll'))}</p>`;
+    else if (pl.mode === 0) body = plResult(plPlan(PL_GROUPS));
+    else if (pl.mode === 1) {
+      const all = open.map(id => ({ id, plan: plPlan([[id]]) })).sort((a, b) => b.plan.points - a.plan.points);
+      const chosen = all.find(x => x.id === pl.one) || all[0];
+      body = `<div class="pl-picks">${all.map(({ id, plan }) => {
+        const mine = plan.steps.filter(s => s.id === id);
+        const { levels, at } = BUILD[id];
+        const now = pl.levels[id];
+        return `<button type="button" class="pl-pick${id === chosen.id ? ' active' : ''}" aria-pressed="${id === chosen.id}" data-pl-one="${id}">${plPic(id)}<span><strong>${esc(plName(id))}</strong><small>${plLevelHtml(now)}${mine.length ? ` <i class="pl-arrow">→</i> ${plLevelHtml(levels[at[now] + mine.length][0])}` : ''}</small></span><b>${fmtNum(plan.points)}</b></button>`;
+      }).join('')}</div>${plResult(chosen.plan)}`;
+    } else {
+      const picks = (pl.many || open.filter(id => plRank(BUILD[id].levels[BUILD[id].levels.length - 1][0]) > 30)).filter(id => open.includes(id));
+      pl.many = picks;
+      body = `<div class="pl-picks">${open.map(id => `<button type="button" class="pl-pick${picks.includes(id) ? ' active' : ''}" aria-pressed="${picks.includes(id)}" data-pl-many="${id}">${plPic(id)}<span><strong>${esc(plName(id))}</strong><small>${plLevelHtml(pl.levels[id])}</small></span></button>`).join('')}</div>
+        ${picks.length ? plResult(plPlan([picks])) : `<p class="pl-note">${esc(pt('noPick'))}</p>`}`;
+    }
+    const link = (name, url) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+    return `${tabs}<p class="card-desc">${esc(pt('rules')[pl.mode])}</p>${body}
+      <p class="rec-fine">${esc(pt('fine'))}</p>
+      <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoSTools', 'https://wostools.net/building-calculator'), link('WoS Guru', 'https://wosguru.com/building-calculator')].join(', '))}</p>`;
+  }
+
+  function renderPlanner() {
+    const box = document.getElementById('planner');
+    document.getElementById('pl-open-name').textContent = pt('btn');
+    document.getElementById('pl-open-lead').textContent = pt('lead');
+    ['calc-card', 'rfc-card'].forEach(id => document.getElementById(id).classList.toggle('hidden', pl.open));
+    box.classList.toggle('hidden', !pl.open);
+    if (!pl.open || !DATA) return;
+    if (!BUILD) {
+      box.innerHTML = `<button type="button" class="btn" id="pl-back">‹ ${esc(pt('back'))}</button>${pl.failed ? `<p class="pl-note">${esc(t('loadErr'))}</p>` : ''}`;
+      return;
+    }
+    plClamp();
+    const last = pl.step === 3;
+    box.innerHTML = `<div class="pl-head"><h2 class="card-title">${esc(pt('btn'))}</h2><button type="button" class="btn" id="pl-back"><i class="pl-arrow">‹</i> ${esc(pt('back'))}</button></div>
+      <div class="pl-steps">${pt('steps').map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
+      <div class="pl-body">${[plStepHave, plStepDo, plStepLevels, plStepPlan][pl.step]()}</div>
+      <div class="pl-foot">${pl.step ? `<button type="button" class="btn" data-pl-go="${pl.step - 1}">${esc(pt('prev'))}</button>` : '<span></span>'}
+        ${last ? '' : `<button type="button" class="btn btn-green" data-pl-go="${pl.step + 1}">${esc(pt(pl.step === 2 ? 'show' : 'next'))}</button>`}</div>`;
+  }
+
+  function plRefresh(focusId) {
+    savePlanner();
+    renderPlanner();
+    const el = focusId && document.getElementById(focusId);
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  async function openPlanner() {
+    pl.open = true;
+    pl.failed = false;
+    renderPlanner();
+    document.getElementById('planner').scrollIntoView({ block: 'start' });
+    if (BUILD) return;
+    try {
+      const res = await fetch(`data/buildings.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`);
+      if (!res.ok) throw new Error(`buildings: ${res.status}`);
+      const { buildings } = await res.json();
+      BUILD = Object.fromEntries(buildings.map(b => [b.id, { ...b, at: Object.fromEntries(b.levels.map((r, i) => [r[0], i])) }]));
+    } catch (e) { pl.failed = true; }
+    renderPlanner();
+  }
+
+  function setupPlanner() {
+    loadPlanner();
+    const box = document.getElementById('planner');
+    document.getElementById('pl-open').addEventListener('click', openPlanner);
+    box.addEventListener('input', e => {
+      const { plHave, plBonus } = e.target.dataset;
+      if (plHave) pl.have[plHave] = e.target.value;
+      else if (plBonus) pl.bonus[plBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
+      else return;
+      savePlanner();
+    });
+    box.addEventListener('change', e => {
+      const { plUnit, plLevel } = e.target.dataset;
+      if (plUnit) { pl.unit[plUnit] = e.target.value; savePlanner(); }
+      if (!plLevel) return;
+      if (e.target.value) pl.levels[plLevel] = e.target.value;
+      else delete pl.levels[plLevel];
+      pl.many = null;
+      plRefresh(e.target.id);
+    });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const { plGo, plMode, plOne, plMany } = b.dataset;
+      if (b.id === 'pl-back') {
+        pl.open = false;
+        renderPlanner();
+        document.getElementById('pl-open').focus();
+      } else if (b.id === 'pl-match') {
+        PL_ORDER.slice(1).forEach(id => { delete pl.levels[id]; });
+        /* The Embassy limits the Command Center, so the order matters */
+        PL_ORDER.slice(1).forEach(id => {
+          const max = plBounds(id)[1];
+          if (max >= 0) pl.levels[id] = BUILD[id].levels[max][0];
+        });
+        pl.many = null;
+        plRefresh('pl-match');
+      } else if (plGo !== undefined) {
+        pl.step = +plGo;
+        plRefresh();
+        box.scrollIntoView({ block: 'start' });
+      } else if (plMode !== undefined) {
+        pl.mode = +plMode;
+        plRefresh();
+        box.querySelector(`[data-pl-mode="${plMode}"]`).focus({ preventScroll: true });
+      } else if (plOne) {
+        pl.one = plOne;
+        plRefresh();
+        box.querySelector(`[data-pl-one="${plOne}"]`).focus({ preventScroll: true });
+      } else if (plMany) {
+        pl.many = pl.many.includes(plMany) ? pl.many.filter(id => id !== plMany) : [...pl.many, plMany];
+        plRefresh();
+        box.querySelector(`[data-pl-many="${plMany}"]`).focus({ preventScroll: true });
+      }
+    });
+  }
+
   function updateCalculator(chosen) {
     const amount = s => (state.calcValues[s.action] || 0) * s.points;
     const total = chosen.items.reduce((sum, s) => sum + amount(s), 0);
@@ -4190,6 +4931,8 @@
     const put = (id, text) => { document.getElementById(id).textContent = text; };
     put('rfc-title', rf('title'));
     put('rfc-desc', rf('desc'));
+    put('rfc-open-name', rf('title'));
+    put('rfc-open-lead', rf('desc'));
     ['done', 'fc', 'have', 'goal'].forEach(k => { document.querySelector(`label[for="rfc-${k}"]`).textContent = rf(k); });
     put('rfc-rates-title', rf('rates'));
     put('rfc-fine', rf('fine'));
@@ -6491,6 +7234,7 @@
     renderMatrix();
     renderCalcInputs();
     renderRfc();
+    renderPlanner();
     renderCalendar();
     renderChat();
     renderMascot();
@@ -6640,6 +7384,10 @@
     });
 
     document.getElementById('rfc-inputs').addEventListener('input', renderRfc);
+    document.getElementById('rfc-open').addEventListener('click', () => {
+      document.getElementById('rfc-card').scrollIntoView({ block: 'start' });
+      document.getElementById('rfc-done').focus({ preventScroll: true });
+    });
 
     document.getElementById('rec-btn').addEventListener('click', () => {
       state.recOpen = !state.recOpen;
@@ -6687,6 +7435,7 @@
     setupPinnedHeaders();
     setupGuests();
     setupMascot();
+    setupPlanner();
     loadData();
 
     /* After a refresh from the notice, go back to the tab that was open */

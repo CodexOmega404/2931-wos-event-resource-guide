@@ -53,6 +53,21 @@ def check_run(where, start, end):
         errors.append(f'{where}: bad date {start} / {end}')
 
 
+def check_buildings(buildings):
+    known = {b['id']: [row[0] for row in b['levels']] for b in buildings}
+    for b in buildings:
+        check_text(f'building {b["id"]}', b['name'])
+        if not (DATA.parent / b['image']).is_file():
+            errors.append(f'building {b["id"]}: no picture at {b["image"]}')
+        if len(set(known[b['id']])) != len(b['levels']):
+            errors.append(f'building {b["id"]}: a level is listed twice')
+        for label, cost, seconds, power, needs in b['levels']:
+            if len(cost) != 6 or any(not isinstance(n, int) or n < 0 for n in [*cost, seconds]) or power <= 0:
+                errors.append(f'building {b["id"]} {label}: bad numbers')
+            if any(level not in known.get(other, []) for other, level in needs):
+                errors.append(f'building {b["id"]} {label}: needs a level that is not listed')
+
+
 def main():
     calendar = json.loads((DATA / 'calendar.json').read_text('utf-8'))
     data = json.loads((DATA / 'events.json').read_text('utf-8'))
@@ -153,6 +168,8 @@ def main():
             errors.append('update: needs 1 to 8 items, or the message passes 11 line breaks')
         for i, line in enumerate(update['items']):
             check_text(f'update line {i + 1}', line, compare_numbers=True)
+
+    check_buildings(json.loads((DATA / 'buildings.json').read_text(encoding='utf-8'))['buildings'])
 
     for line in errors:
         print('ERROR:', line)
