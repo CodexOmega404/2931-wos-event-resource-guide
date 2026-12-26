@@ -125,7 +125,7 @@ async function enter(page, player) {
     ['fc', 'rfc'].forEach(k => set(`[data-pl-have="${k}"]`, have[k]));
     Object.keys(bonus).forEach(k => set(`[data-pl-bonus="${k}"]`, bonus[k]));
   }, player);
-  await page.click('.pl-steps [data-pl-go="2"]');
+  await page.click('#planner .pl-steps [data-pl-go="2"]');
   await page.evaluate(levels => {
     const set = (id, value) => {
       const el = document.querySelector(`[data-pl-level="${id}"]`);
@@ -137,7 +137,7 @@ async function enter(page, player) {
   }, player.levels);
   const shown = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-pl-level]')].filter(el => el.value).map(el => [el.dataset.plLevel, el.value])));
   Object.keys(player.levels).forEach(id => { if (shown[id] !== player.levels[id]) problems.push(`level ${id}: chose ${player.levels[id]}, shows ${shown[id]}`); });
-  await page.click('.pl-steps [data-pl-go="3"]');
+  await page.click('#planner .pl-steps [data-pl-go="3"]');
 }
 
 async function main() {
@@ -152,7 +152,7 @@ async function main() {
   await page.waitForFunction(() => document.querySelector('#calc-mode option'));
   await page.evaluate(() => { if (!document.getElementById('lang-modal').classList.contains('hidden')) document.getElementById('lang-close-btn').click(); });
   await page.click('#pl-open');
-  await page.waitForSelector('.pl-steps');
+  await page.waitForSelector('#planner .pl-steps');
 
   /* The alliance's own example: Furnace FC 9 to FC 10 with exactly what the game asks */
   const exact = { levels: { furnace: 'FC9', embassy: 'FC9', 'marksman-camp': 'FC9' }, bonus: { speed: 0, double: false, agnes: 0, zinman: 0, valeria: 0 },
@@ -169,11 +169,11 @@ async function main() {
   const typed = async (lang, fc, meat) => {
     await page.evaluate(n => { document.getElementById('btn-lang-picker').click(); [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === n).click(); }, lang);
     await enter(page, exact);
-    await page.click('.pl-steps [data-pl-go="0"]');
+    await page.click('#planner .pl-steps [data-pl-go="0"]');
     await page.fill('#pl-fc', fc);
     await page.fill('#pl-meat', meat);
     await page.selectOption('[data-pl-unit="meat"]', 'M');
-    await page.click('.pl-steps [data-pl-go="3"]');
+    await page.click('#planner .pl-steps [data-pl-go="3"]');
     const { lines, points } = await read(page);
     if (lines.join() !== 'furnace|FC9|FC10' || points !== 20070000) problems.push(`${lang} "${fc}" and "${meat}": got ${lines.join()} and ${points} points`);
   };

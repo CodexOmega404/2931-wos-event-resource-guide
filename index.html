@@ -789,8 +789,8 @@
 
   /* Refined Fire Crystal calculator */
   #rfc-card { scroll-margin-top: 70px; }
-  #rfc-inputs input { font-size: 16px; } /* smaller text makes iPhones zoom in */
-  .rfc-tier { margin: 0 0 12px; font-size: 13px; }
+  #rfc-card input { font-size: 16px; } /* smaller text makes iPhones zoom in */
+  .rfc-tier { margin: 12px 0; font-size: 13px; }
   .rfc-tier small { display: block; font-size: 12px; color: var(--ink-muted); }
   .rfc-msg { margin: 0 0 14px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg); font-size: 13px; }
   .rfc-pace { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); padding: 12px; margin-bottom: 10px; }
@@ -815,10 +815,7 @@
   #rfc-rates { overflow-x: auto; }
   @media (max-width: 385px) { .rfc-luck { grid-template-columns: 1fr; } }
   .rfc-fine { margin: 10px 0 0; font-size: 12px; color: var(--ink-muted); }
-  @media (min-width: 760px) {
-    #rfc-inputs { grid-template-columns: repeat(4, 1fr); }
-    #rfc-inputs .field-box { display: flex; flex-direction: column; justify-content: space-between; }
-  }
+  [data-rfc-step].hidden { display: none; }
 
   /* SvS Points Planner */
   .pl-open {
@@ -1327,23 +1324,30 @@
         </div>
       </div>
 
-      <div class="card" id="rfc-card">
-        <h2 class="card-title" id="rfc-title">Refined Fire Crystal Calculator</h2>
-        <p class="card-desc" id="rfc-desc"></p>
-        <div class="calc-grid" id="rfc-inputs">
-          <div class="field-box"><label for="rfc-done"></label><input type="number" inputmode="numeric" id="rfc-done" min="0" max="100" step="1" placeholder="0" /></div>
-          <div class="field-box"><label for="rfc-fc"></label><input type="number" inputmode="numeric" id="rfc-fc" min="0" step="1" placeholder="0" /></div>
-          <div class="field-box"><label for="rfc-have"></label><input type="number" inputmode="numeric" id="rfc-have" min="0" step="1" placeholder="0" /></div>
-          <div class="field-box"><label for="rfc-goal"></label><input type="number" inputmode="numeric" id="rfc-goal" min="0" step="1" placeholder="0" /></div>
+      <div class="card hidden" id="rfc-card">
+        <div class="pl-head"><h2 class="card-title" id="rfc-title">Refined Fire Crystal Calculator</h2><button type="button" class="btn" id="rfc-back"></button></div>
+        <div class="pl-steps" id="rfc-steps"></div>
+        <div data-rfc-step="0">
+          <div class="field-box"><label for="rfc-done"><span></span></label><input type="number" inputmode="numeric" id="rfc-done" min="0" max="100" step="1" placeholder="0" /></div>
+          <p class="rfc-tier" id="rfc-tier"></p>
+          <details class="rfc-rates">
+            <summary id="rfc-rates-title"></summary>
+            <div id="rfc-rates"></div>
+          </details>
         </div>
-        <p class="rfc-tier" id="rfc-tier"></p>
-        <div id="rfc-results" aria-live="polite"></div>
-        <details class="rfc-rates">
-          <summary id="rfc-rates-title"></summary>
-          <div id="rfc-rates"></div>
-        </details>
-        <p class="rfc-fine" id="rfc-fine"></p>
-        <p class="rfc-fine" id="rfc-source"></p>
+        <div data-rfc-step="1" class="pl-grid">
+          <div class="field-box"><label for="rfc-fc"><img class="res-icon" src="images/fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-fc" min="0" step="1" placeholder="0" /></div>
+          <div class="field-box"><label for="rfc-have"><img class="res-icon" src="images/refined-fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-have" min="0" step="1" placeholder="0" /></div>
+        </div>
+        <div data-rfc-step="2">
+          <div class="field-box"><label for="rfc-goal"><img class="res-icon" src="images/refined-fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-goal" min="0" step="1" placeholder="0" /></div>
+        </div>
+        <div data-rfc-step="3">
+          <div id="rfc-results"></div>
+          <p class="rfc-fine" id="rfc-fine"></p>
+          <p class="rfc-fine" id="rfc-source"></p>
+        </div>
+        <div class="pl-foot" id="rfc-foot"></div>
       </div>
       <div class="card hidden" id="planner"></div>
     </section>
@@ -3063,6 +3067,7 @@
   /* Texts of the Refined Fire Crystal calculator. `paces` names the weekly plans in RFC_PACES, in order. */
   const RFC_I18N = {
     en: {
+      steps: "This week|What you have|Your target|Your weeks", show: "Show my weeks",
       title: "Refined Fire Crystal Calculator", desc: "See how many weeks it takes to reach your target by converting Fire Crystals.",
       done: "Conversions made this week (0 to 100)", fc: "Fire Crystals you have", have: "Refined Fire Crystals you have", goal: "Target Refined Fire Crystals",
       tier: "You are in Tier {n} of 5.", tierInfo: "The next conversion costs {c} Fire Crystals and gives {a} to {b} Refined Fire Crystals.", full: "You have made all 100 conversions for this week.", reset: "The weekly count resets on {d} (00:00 UTC).",
@@ -3075,6 +3080,7 @@
       source: "Rates: the game's Player Guides page, written by a player. WoSTools lists the same rates."
     },
     ko: {
+      steps: "이번 주|보유 자원|목표|걸리는 주", show: "걸리는 주 보기",
       title: "제련된 불의 수정 계산기", desc: "불의 수정을 변환해 목표에 도달하기까지 몇 주가 걸리는지 확인하세요.",
       done: "이번 주 변환 횟수 (0~100)", fc: "보유한 불의 수정", have: "보유한 제련된 불의 수정", goal: "목표 제련된 불의 수정",
       tier: "현재 5단계 중 {n}단계입니다.", tierInfo: "다음 변환에는 불의 수정 {c}개가 들고, 제련된 불의 수정 {a}~{b}개를 얻습니다.", full: "이번 주 변환 100회를 모두 마쳤습니다.", reset: "주간 횟수는 {d}에 초기화됩니다 (00:00 UTC).",
@@ -3087,6 +3093,7 @@
       source: "확률과 비용: 플레이어가 작성한 게임 내 플레이어 가이드. WoSTools의 수치도 같습니다."
     },
     zh: {
+      steps: "本周|现有资源|目标|所需周数", show: "查看所需周数",
       title: "精炼火晶计算器", desc: "看看用火晶转换，需要几周才能达到目标。",
       done: "本周已转换次数（0 到 100）", fc: "现有火晶", have: "现有精炼火晶", goal: "目标精炼火晶",
       tier: "你目前在第 {n} 档（共 5 档）。", tierInfo: "下一次转换消耗 {c} 火晶，获得 {a} 到 {b} 个精炼火晶。", full: "本周 100 次转换已全部用完。", reset: "每周次数于 {d} 重置（00:00 UTC）。",
@@ -3099,6 +3106,7 @@
       source: "数据来源：游戏内的玩家攻略页面，由玩家撰写。WoSTools 列出的数据相同。"
     },
     ja: {
+      steps: "今週|手持ち|目標|必要な週数", show: "必要な週数を見る",
       title: "精錬火晶計算機", desc: "火晶の変換で目標に届くまで何週間かかるかを確認できます。",
       done: "今週の変換回数（0〜100）", fc: "所持している火晶", have: "所持している精錬火晶", goal: "目標の精錬火晶",
       tier: "現在は全5段階中の第{n}段階です。", tierInfo: "次の変換は火晶{c}個で、精錬火晶が{a}〜{b}個手に入ります。", full: "今週の変換100回をすべて終えています。", reset: "週の回数は{d}にリセットされます（00:00 UTC）。",
@@ -3111,6 +3119,7 @@
       source: "数値：プレイヤーが書いたゲーム内のプレイヤーガイド。WoSToolsの数値も同じです。"
     },
     es: {
+      steps: "Esta semana|Lo que tienes|Tu meta|Tus semanas", show: "Ver mis semanas",
       title: "Calculadora de Cristales de Fuego Refinados", desc: "Mira cuántas semanas tardas en llegar a tu meta convirtiendo Cristales de Fuego.",
       done: "Conversiones hechas esta semana (0 a 100)", fc: "Cristales de Fuego que tienes", have: "Cristales de Fuego Refinados que tienes", goal: "Meta de Cristales de Fuego Refinados",
       tier: "Estás en el nivel {n} de 5.", tierInfo: "La próxima conversión cuesta {c} Cristales de Fuego y da de {a} a {b} Cristales de Fuego Refinados.", full: "Ya hiciste las 100 conversiones de esta semana.", reset: "La cuenta semanal se reinicia el {d} (00:00 UTC).",
@@ -3123,6 +3132,7 @@
       source: "Datos: la página de guías de jugadores del juego, escrita por un jugador. WoSTools muestra los mismos datos."
     },
     pt: {
+      steps: "Esta semana|O que você tem|Sua meta|Suas semanas", show: "Ver minhas semanas",
       title: "Calculadora de Cristais de Fogo Refinados", desc: "Veja quantas semanas leva para chegar à sua meta convertendo Cristais de Fogo.",
       done: "Conversões feitas nesta semana (0 a 100)", fc: "Cristais de Fogo que você tem", have: "Cristais de Fogo Refinados que você tem", goal: "Meta de Cristais de Fogo Refinados",
       tier: "Você está no nível {n} de 5.", tierInfo: "A próxima conversão custa {c} Cristais de Fogo e dá de {a} a {b} Cristais de Fogo Refinados.", full: "Você já fez as 100 conversões desta semana.", reset: "A contagem semanal reinicia em {d} (00:00 UTC).",
@@ -3135,6 +3145,7 @@
       source: "Dados: a página de guias de jogadores do jogo, escrita por um jogador. O WoSTools mostra os mesmos dados."
     },
     tr: {
+      steps: "Bu hafta|Elindekiler|Hedefin|Gereken hafta", show: "Gereken haftayı göster",
       title: "Rafine Ateş Kristali Hesaplayıcı", desc: "Ateş Kristali dönüştürerek hedefinize kaç haftada ulaşacağınızı görün.",
       done: "Bu hafta yapılan dönüştürme (0-100)", fc: "Elinizdeki Ateş Kristali", have: "Elinizdeki Rafine Ateş Kristali", goal: "Hedef Rafine Ateş Kristali",
       tier: "5 kademeden {n}. kademedesiniz.", tierInfo: "Sonraki dönüştürme {c} Ateş Kristali harcar ve {a} ile {b} arası Rafine Ateş Kristali verir.", full: "Bu haftaki 100 dönüştürmenin hepsini yaptınız.", reset: "Haftalık sayaç {d} günü sıfırlanır (00:00 UTC).",
@@ -3147,6 +3158,7 @@
       source: "Oranlar: oyundaki oyuncu rehberleri sayfası, bir oyuncu tarafından yazıldı. WoSTools aynı oranları gösteriyor."
     },
     ar: {
+      steps: "هذا الأسبوع|ما لديك|هدفك|عدد الأسابيع", show: "اعرض عدد الأسابيع",
       title: "حاسبة الكريستال الناري المكرر", desc: "اعرف كم أسبوعًا تحتاج للوصول إلى هدفك بتحويل الكريستال الناري.",
       done: "التحويلات التي أجريتها هذا الأسبوع (0 إلى 100)", fc: "الكريستال الناري لديك", have: "الكريستال الناري المكرر لديك", goal: "هدفك من الكريستال الناري المكرر",
       tier: "أنت في المستوى {n} من 5.", tierInfo: "التحويل التالي يكلف {c} من الكريستال الناري ويعطي من {a} إلى {b} من الكريستال الناري المكرر.", full: "أجريت كل التحويلات الـ 100 لهذا الأسبوع.", reset: "يُعاد ضبط العدد الأسبوعي في {d} (00:00 UTC).",
@@ -3159,6 +3171,7 @@
       source: "الأرقام: صفحة أدلة اللاعبين داخل اللعبة، كتبها أحد اللاعبين. يعرض WoSTools الأرقام نفسها."
     },
     id: {
+      steps: "Minggu ini|Yang kamu punya|Targetmu|Jumlah minggu", show: "Lihat jumlah minggu",
       title: "Kalkulator Kristal Api Murni", desc: "Lihat berapa minggu untuk mencapai target dengan mengonversi Kristal Api.",
       done: "Konversi minggu ini (0 sampai 100)", fc: "Kristal Api yang dimiliki", have: "Kristal Api Murni yang dimiliki", goal: "Target Kristal Api Murni",
       tier: "Kamu di Tier {n} dari 5.", tierInfo: "Konversi berikutnya memakai {c} Kristal Api dan memberi {a} sampai {b} Kristal Api Murni.", full: "Semua 100 konversi minggu ini sudah dipakai.", reset: "Hitungan mingguan direset pada {d} (00:00 UTC).",
@@ -3171,6 +3184,7 @@
       source: "Angka: halaman panduan pemain di dalam game, ditulis oleh seorang pemain. WoSTools mencantumkan angka yang sama."
     },
     de: {
+      steps: "Diese Woche|Dein Vorrat|Dein Ziel|Deine Wochen", show: "Meine Wochen zeigen",
       title: "Rechner für Veredelte Feuerkristalle", desc: "Sieh, wie viele Wochen du bis zu deinem Ziel brauchst, wenn du Feuerkristalle umwandelst.",
       done: "Umwandlungen diese Woche (0 bis 100)", fc: "Deine Feuerkristalle", have: "Deine Veredelten Feuerkristalle", goal: "Ziel an Veredelten Feuerkristallen",
       tier: "Du bist in Stufe {n} von 5.", tierInfo: "Die nächste Umwandlung kostet {c} Feuerkristalle und bringt {a} bis {b} Veredelte Feuerkristalle.", full: "Du hast alle 100 Umwandlungen dieser Woche gemacht.", reset: "Der Wochenzähler startet neu am {d} (00:00 UTC).",
@@ -3183,6 +3197,7 @@
       source: "Werte: die Seite mit Spieler-Guides im Spiel, geschrieben von einem Spieler. WoSTools nennt dieselben Werte."
     },
     fr: {
+      steps: "Cette semaine|Vos réserves|Votre objectif|Vos semaines", show: "Voir mes semaines",
       title: "Calculateur de Cristaux Ardents Raffinés", desc: "Voyez combien de semaines il faut pour atteindre votre objectif en convertissant des Cristaux Ardents.",
       done: "Conversions faites cette semaine (0 à 100)", fc: "Vos Cristaux Ardents", have: "Vos Cristaux Ardents Raffinés", goal: "Objectif de Cristaux Ardents Raffinés",
       tier: "Vous êtes au palier {n} sur 5.", tierInfo: "La prochaine conversion coûte {c} Cristaux Ardents et donne de {a} à {b} Cristaux Ardents Raffinés.", full: "Vous avez fait les 100 conversions de cette semaine.", reset: "Le compteur hebdomadaire est remis à zéro le {d} (00:00 UTC).",
@@ -3195,6 +3210,7 @@
       source: "Chiffres : la page des guides de joueurs du jeu, écrite par un joueur. WoSTools donne les mêmes chiffres."
     },
     it: {
+      steps: "Questa settimana|Cosa hai|Il tuo obiettivo|Le settimane", show: "Mostra le settimane",
       title: "Calcolatore di Cristalli di Fuoco Raffinati", desc: "Scopri quante settimane servono per arrivare all’obiettivo convertendo Cristalli di Fuoco.",
       done: "Conversioni fatte questa settimana (da 0 a 100)", fc: "Cristalli di Fuoco che hai", have: "Cristalli di Fuoco Raffinati che hai", goal: "Obiettivo di Cristalli di Fuoco Raffinati",
       tier: "Sei al livello {n} di 5.", tierInfo: "La prossima conversione costa {c} Cristalli di Fuoco e dà da {a} a {b} Cristalli di Fuoco Raffinati.", full: "Hai fatto tutte le 100 conversioni di questa settimana.", reset: "Il conteggio settimanale si azzera il {d} (00:00 UTC).",
@@ -4720,12 +4736,18 @@
       <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoSTools', 'https://wostools.net/building-calculator'), link('WoS Guru', 'https://wosguru.com/building-calculator')].join(', '))}</p>`;
   }
 
+  /* Only one of the event calculator, the planner and the Refined Fire Crystal calculator is on screen */
+  function showTool() {
+    document.getElementById('calc-card').classList.toggle('hidden', pl.open || rfcView.open);
+    document.getElementById('planner').classList.toggle('hidden', !pl.open);
+    document.getElementById('rfc-card').classList.toggle('hidden', !rfcView.open);
+  }
+
   function renderPlanner() {
     const box = document.getElementById('planner');
     document.getElementById('pl-open-name').textContent = pt('btn');
     document.getElementById('pl-open-lead').textContent = pt('lead');
-    ['calc-card', 'rfc-card'].forEach(id => document.getElementById(id).classList.toggle('hidden', pl.open));
-    box.classList.toggle('hidden', !pl.open);
+    showTool();
     if (!pl.open || !DATA) return;
     if (!BUILD) {
       box.innerHTML = `<button type="button" class="btn" id="pl-back">‹ ${esc(pt('back'))}</button>${pl.failed ? `<p class="pl-note">${esc(t('loadErr'))}</p>` : ''}`;
@@ -4940,14 +4962,60 @@
     return rf('oneIn', { n: fmtNum(Math.round(n / size) * size) });
   }
 
+  const RFC_KEY = 'wos_rfc_calculator_v1';
+  const RFC_FIELDS = ['done', 'fc', 'have', 'goal'];
+  const rfcView = { open: false, step: 0 };
+  const rfcMonday = () => today() - (new Date(today()).getUTCDay() + 6) % 7 * DAY; // weeks run Monday to Sunday
+
+  function setupRfc() {
+    const card = document.getElementById('rfc-card');
+    const input = k => document.getElementById(`rfc-${k}`);
+    try {
+      const saved = JSON.parse(localStorage.getItem(RFC_KEY)) || {};
+      if (saved.week !== rfcMonday()) delete saved.done; // the count starts again every Monday
+      RFC_FIELDS.forEach(k => { if (saved[k]) input(k).value = saved[k]; });
+    } catch (e) {}
+    card.addEventListener('input', () => {
+      try { localStorage.setItem(RFC_KEY, JSON.stringify({ week: rfcMonday(), ...Object.fromEntries(RFC_FIELDS.map(k => [k, input(k).value])) })); } catch (e) {}
+      renderRfc();
+    });
+    document.getElementById('rfc-open').addEventListener('click', () => {
+      rfcView.open = true;
+      renderRfc();
+      scrollToCard(card);
+    });
+    card.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.id === 'rfc-back') {
+        rfcView.open = false;
+        renderRfc();
+        document.getElementById('rfc-open').focus({ preventScroll: true });
+        scrollToCard(document.getElementById('calc-card'));
+      } else if (b.dataset.rfcGo) {
+        rfcView.step = +b.dataset.rfcGo;
+        renderRfc();
+        card.querySelector('#rfc-steps .active').focus({ preventScroll: true });
+        scrollToCard(card);
+      }
+    });
+  }
+
   function renderRfc() {
+    showTool();
     const number = (id, max) => Math.min(max, Math.max(0, Math.floor(parseFloat(document.getElementById(id).value) || 0)));
     const put = (id, text) => { document.getElementById(id).textContent = text; };
     put('rfc-title', rf('title'));
-    put('rfc-desc', rf('desc'));
     put('rfc-open-name', rf('title'));
     put('rfc-open-lead', rf('desc'));
-    ['done', 'fc', 'have', 'goal'].forEach(k => { document.querySelector(`label[for="rfc-${k}"]`).textContent = rf(k); });
+    if (!rfcView.open) return;
+    const { step: view } = rfcView;
+    document.getElementById('rfc-back').innerHTML = `<i class="pl-arrow">‹</i> ${esc(pt('back'))}`;
+    document.getElementById('rfc-steps').innerHTML = rf('steps').split('|').map((name, i) => `<button type="button" class="${i === view ? 'active' : i < view ? 'done' : ''}"${i === view ? ' aria-current="step"' : ''} data-rfc-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('');
+    document.getElementById('rfc-foot').innerHTML = `${view ? `<button type="button" class="btn" data-rfc-go="${view - 1}">${esc(pt('prev'))}</button>` : '<span></span>'}
+      ${view < 3 ? `<button type="button" class="btn btn-green" data-rfc-go="${view + 1}">${esc(view === 2 ? rf('show') : pt('next'))}</button>` : ''}`;
+    document.querySelectorAll('[data-rfc-step]').forEach(el => el.classList.toggle('hidden', +el.dataset.rfcStep !== view));
+    RFC_FIELDS.forEach(k => { document.querySelector(`label[for="rfc-${k}"] span`).textContent = rf(k); });
     put('rfc-rates-title', rf('rates'));
     put('rfc-fine', rf('fine'));
     document.getElementById('rfc-source').innerHTML = esc(rf('source')).replace('WoSTools', '<a href="https://wostools.net/rfc-simulator" target="_blank" rel="noopener">WoSTools</a>');
@@ -4958,8 +5026,8 @@
     const goal = number('rfc-goal', Infinity);
     const need = goal - number('rfc-have', Infinity);
     const now = today();
-    const daysLeft = 7 - (new Date(now).getUTCDay() + 6) % 7; // today included; weeks run Monday to Sunday
-    const monday = now + daysLeft * DAY;
+    const monday = rfcMonday() + 7 * DAY;
+    const daysLeft = (monday - now) / DAY; // today included
 
     const stepNow = done < RFC_WEEK_MAX ? Math.ceil((done + 1) / 20) : 0;
     const step = RFC_STEPS[stepNow - 1];
@@ -7397,12 +7465,6 @@
       renderCalcInputs();
     });
 
-    document.getElementById('rfc-inputs').addEventListener('input', renderRfc);
-    document.getElementById('rfc-open').addEventListener('click', () => {
-      scrollToCard(document.getElementById('rfc-card'));
-      document.getElementById('rfc-done').focus({ preventScroll: true });
-    });
-
     document.getElementById('rec-btn').addEventListener('click', () => {
       state.recOpen = !state.recOpen;
       renderCalcInputs();
@@ -7450,6 +7512,7 @@
     setupGuests();
     setupMascot();
     setupPlanner();
+    setupRfc();
     loadData();
 
     /* After a refresh from the notice, go back to the tab that was open */

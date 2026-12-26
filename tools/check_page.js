@@ -84,14 +84,24 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
             document.querySelectorAll('#calc-inputs input').forEach(input => { input.value = 3; input.dispatchEvent(new Event('input')); });
             look(`${lang} calculator ${value}`);
           });
+          document.getElementById('rfc-open').click();
+          const shown = [...document.querySelectorAll('#tab-resources > .card')].filter(c => c.offsetHeight).map(c => c.id).join();
+          if (shown !== 'rfc-card') bad.push(`${lang} Refined Fire Crystals: shows ${shown}`);
+          for (let n = 0; n < 4; n += 1) {
+            document.querySelector(`#rfc-steps [data-rfc-go="${n}"]`).click();
+            document.querySelector('.rfc-rates').open = true;
+            look(`${lang} Refined Fire Crystals step ${n + 1}`);
+            if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`${lang} Refined Fire Crystals step ${n + 1}: page is wider than the screen`);
+          }
           [[0, '', ''], [26, 500, 150], [100, 0, 3000]].forEach(([done, fc, goal]) => {
             Object.entries({ done, fc, goal }).forEach(([k, v]) => { document.getElementById(`rfc-${k}`).value = v; });
             document.getElementById('rfc-goal').dispatchEvent(new Event('input', { bubbles: true }));
-            document.querySelector('.rfc-rates').open = true;
             look(`${lang} Refined Fire Crystals ${goal}`);
             if (document.querySelectorAll('.rfc-pace').length !== (goal ? 6 : 0)) bad.push(`${lang} Refined Fire Crystals ${goal}: wrong number of weekly paces`);
             if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`${lang} Refined Fire Crystals ${goal}: page is wider than the screen`);
           });
+          document.getElementById('rfc-back').click();
+          if (document.getElementById('calc-card').classList.contains('hidden')) bad.push(`${lang} Refined Fire Crystals: the back button does not return`);
         }
         if (tab === 'calendar') {
           const weeks = document.querySelectorAll('#calendar-weeks button').length;
