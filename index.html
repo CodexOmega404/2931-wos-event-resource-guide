@@ -1014,6 +1014,7 @@
   /* The penguin's trick is a slide on its belly */
   .is-act[data-mascot="penguin"] .mascot-step { transform-origin: 50% 60%; animation: mascot-slide 2.4s ease-in-out; }
   .is-act[data-mascot="penguin"] .m-hd { animation: none; transform: rotate(-14deg); }
+  .is-act[data-mascot="penguin"] .m-f2 { display: none; }
   @keyframes mascot-breathe { 50% { transform: scale(1.015, 0.975); } }
   @keyframes mascot-swish { 50% { transform: rotate(9deg); } }
   @keyframes mascot-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
@@ -4161,9 +4162,10 @@
       <g fill="#F2A33C" stroke="#8A5208" stroke-width="2.4"><path class="m-la" d="M32 88 Q26 97 32 97 H49 Q51 91 45 87Z"/><path class="m-lb" d="M57 87 Q53 97 57 97 H75 Q77 90 69 88Z"/></g>
       <path d="M16 66 C16 40 32 26 52 26 C74 26 87 42 87 66 C87 84 74 92 52 92 C30 92 16 84 16 66Z" fill="#4A6C8C"/>
       <path d="M34 74 C34 60 44 56 58 56 C74 56 82 62 82 72 C81 84 71 89 58 89 C44 89 34 84 34 74Z" fill="#FBF7EC" stroke="none"/>
-      <path class="m-fl" d="M26 58 Q8 66 10 82 Q24 82 33 70Z" fill="#3B5874"/><path class="m-fl" d="M83 58 Q95 54 98 42 Q87 41 79 51Z" fill="#3B5874"/>
+      <path class="m-fl" d="M26 58 Q8 66 10 82 Q24 82 33 70Z" fill="#3B5874"/><path class="m-f2" d="M83 76 Q98 73 102 60 Q91 57 81 66Z" fill="#3B5874"/>
       <g class="m-hd">
-        <path d="M37 44 C35 32 47 27 58 34 C68 27 83 31 82 44 C81 56 72 61 60 61 C47 61 38 56 37 44Z" fill="#FBF7EC" stroke="none"/>
+        <path d="M22 43 C22 26 38 19 56 19 C76 19 91 27 91 43 C91 59 76 66 57 66 C37 66 22 59 22 43Z" fill="#4A6C8C"/>
+        <path d="M36 44 C35 31 48 27 59 34 C68 27 83 31 82 44 C81 56 72 60 59 60 C46 60 37 56 36 44Z" fill="#FBF7EC" stroke="none"/>
         <g class="m-ey" stroke="none"><ellipse cx="49" cy="42" rx="4" ry="5" fill="#1F1D1A"/><ellipse cx="72" cy="42" rx="4" ry="5" fill="#1F1D1A"/><circle cx="50.4" cy="40.2" r="1.5" fill="#FFF"/><circle cx="73.4" cy="40.2" r="1.5" fill="#FFF"/></g>
         <path d="M54 50 Q61 61 69 50Z" fill="#B8485C" stroke="#8A5208" stroke-width="2"/><path d="M52 49 Q61 41 71 49 Q61 54 52 49Z" fill="#F2A33C" stroke="#8A5208" stroke-width="2.2"/>
         <g fill="#F2A7A0" stroke="none"><ellipse cx="43" cy="51" rx="4" ry="2.6"/><ellipse cx="78" cy="51" rx="3.4" ry="2.4"/></g>
@@ -4303,15 +4305,35 @@
       <path d="M52 40 C36 46 24 62 25 80 Q26 95 42 95 H66 Q72 95 71 84 L70 44Z" fill="#33303F"/>
       <path class="m-lb" d="M54 66 L55 97 H66 L66 68Z M65 66 L67 97 H78 Q80 91 74 90 L74 62Z" fill="#33303F"/>
       <g class="m-hd">
-        <path d="M45 22 L40 -1 L59 11Z M74 10 L84 3 L85 -2 L93 -4 L91 22Z" fill="#33303F"/><path d="M48 15 L45 6 L54 12Z M82 12 L88 5 L87 15Z" fill="#8E6FA8" stroke="none"/>
+        <path d="M45 22 L40 -1 L59 11Z M75 11 L94 -1 L90 22Z" fill="#33303F"/><path d="M48 15 L45 6 L54 12Z M81 12 L89 6 L87 15Z" fill="#8E6FA8" stroke="none"/>
         <path d="M41 30 C41 14 53 9 67 9 C82 9 94 15 94 30 C94 42 82 51 68 51 C53 51 41 42 41 30Z" fill="#33303F"/>
-        <g class="m-ey" stroke="none"><path d="M49 26 Q56 22 63 29 Q60 37 54 36 Q49 34 49 26Z M74 29 Q81 22 88 26 Q88 34 83 36 Q77 37 74 29Z" fill="#F7D34A"/><ellipse cx="57" cy="30" rx="1.9" ry="4.6" fill="#17151D"/><ellipse cx="81" cy="30" rx="1.9" ry="4.6" fill="#17151D"/></g>
-        <path d="M65.5 37 H72 L68.7 40.500Z" fill="#C79BD8" stroke="none"/><path d="M61 43 Q66 46 68.7 41.5 Q72 46 79 41" fill="none" stroke="#B9B3CF" stroke-width="2.2"/>
+        <g class="m-ey" stroke="none"><circle cx="55" cy="29" r="7.6" fill="#BFE58A"/><circle cx="82" cy="29" r="7.6" fill="#BFE58A"/><ellipse cx="55.8" cy="29.4" rx="5" ry="5.8" fill="#17151D"/><ellipse cx="82.4" cy="29.4" rx="5" ry="5.8" fill="#17151D"/><circle cx="57.8" cy="27" r="2" fill="#FFF"/><circle cx="84.4" cy="27" r="2" fill="#FFF"/><circle cx="54" cy="32" r="1" fill="#FFF"/><circle cx="80.8" cy="32" r="1" fill="#FFF"/></g>
+        <g fill="#C9788E" stroke="none"><ellipse cx="48" cy="39.5" rx="3.8" ry="2.2"/><ellipse cx="88" cy="39.5" rx="3.2" ry="2.2"/></g>
+        <path d="M65.5 37 H72 L68.7 40.500Z" fill="#C79BD8" stroke="none"/><path d="M60 41.5 Q65 47 68.7 41.5 Q73 47 78 41.5" fill="none" stroke="#B9B3CF" stroke-width="2.2"/>
         <path d="M51 39 L40 37 M51 42 L41 45 M86 39 L98 36 M86 42 L98 44" fill="none" stroke="#B9B3CF" stroke-width="1.6"/>
       </g>
       <path d="M52 50 Q64 57 80 49" fill="none" stroke="#C23B4E" stroke-width="5.5"/>
       <path d="M64 58 L69 51 L74 58 L69 65Z" fill="#6FD3C8" stroke="#1F6F68" stroke-width="2"/>
-      <g class="m-ac"><path d="M72 70 Q84 72 90 64" fill="none" stroke-width="10"/><path d="M72 70 Q84 72 90 64" fill="none" stroke="#33303F" stroke-width="5"/><path d="M95 66 L110 72 L104 88 L89 82Z" fill="#F4E9D2" stroke="#7C4A1E" stroke-width="2.4"/><path d="M109 76 Q117 80 113 86 Q110 89 105 85" fill="none" stroke="#7C4A1E" stroke-width="2.4"/><path d="M97 60 L99 54 M105 63 L109 58" stroke="#4AA8DB" stroke-width="2.4"/></g>` }
+      <g class="m-ac"><path d="M99 62 L94 88" stroke="#3E7A34" stroke-width="3" fill="none"/><path d="M97 74 Q106 70 108 76 Q102 81 96 78Z" fill="#6DB04F" stroke="#3E7A34" stroke-width="1.8"/><path d="M70 72 Q84 78 95 74" fill="none" stroke-width="11"/><path d="M70 72 Q84 78 95 74" fill="none" stroke="#33303F" stroke-width="6"/><g fill="#FFF" stroke="#B48A3C" stroke-width="1.8"><circle cx="100" cy="47" r="5"/><circle cx="107" cy="52" r="5"/><circle cx="104.5" cy="60" r="5"/><circle cx="95.5" cy="60" r="5"/><circle cx="93" cy="52" r="5"/></g><circle cx="100" cy="54.5" r="4.6" fill="#F6B73C" stroke="#B48A3C" stroke-width="1.8"/></g>` },
+    { id: 'goldlion', move: 'walk', travel: 'leap', line: '#5A3413', svg: `
+      <g class="m-tl"><path d="M26 90 Q2 94 6 74" fill="none" stroke-width="9"/><path d="M26 90 Q2 94 6 74" fill="none" stroke="#D99A4A" stroke-width="4"/><path d="M6 78 Q-6 68 5 56 Q17 66 6 78Z" fill="#6E3B1C"/></g>
+      <path class="m-la" d="M24 82 Q14 97 24 97 H48 V82Z" fill="#C48439"/>
+      <path d="M44 48 C28 56 18 70 20 84 Q22 95 38 95 H66 Q74 95 74 84 L74 52Z" fill="#D99A4A"/>
+      <path d="M58 60 Q74 58 76 70 Q76 82 66 88 Q58 78 58 60Z" fill="#F5DDB0" stroke="none"/>
+      <path class="m-lb" d="M50 70 L52 97 H64 L64 72Z M66 70 L67 97 H80 Q83 91 76 89 L76 66Z" fill="#D99A4A"/>
+      <g class="m-hd">
+        <path d="M70 6 Q58 -4 48 5 Q34 2 32 14 Q18 18 23 31 Q12 40 22 49 Q18 62 32 63 Q38 74 50 67 Q62 72 68 62 L74 54Z" fill="#6E3B1C"/>
+        <path d="M36 22 Q42 28 44 36 M30 40 Q38 42 43 46 M38 57 Q44 54 47 50" fill="none" stroke="#9A5B2C" stroke-width="3"/>
+        <path d="M50 21 Q44 10 54 9 Q62 11 61 19Z" fill="#D99A4A"/>
+        <path d="M52 34 C50 20 62 13 74 16 C83 18 86 25 87 31 L97 37 Q101 42 97 47 Q93 55 80 56 C64 58 53 50 52 34Z" fill="#D99A4A"/>
+        <path d="M80 42 Q90 38 97 42 Q98 48 94 51 Q88 55 78 54 Q72 48 80 42Z" fill="#F5DDB0" stroke="none"/>
+        <path d="M91 34 Q99 34 99 39 Q97 43 92 41Z" fill="#3B2010" stroke-width="1.5"/><path d="M93 44 Q88 50 79 47" fill="none" stroke-width="2.4"/>
+        <path d="M76 55 Q80 64 85 54Z" fill="#6E3B1C" stroke-width="2.2"/>
+        <g class="m-ey" stroke="none"><ellipse cx="74" cy="32" rx="4" ry="4.8" fill="#1F1D1A"/><circle cx="75.4" cy="30.3" r="1.4" fill="#FFF"/></g><path d="M67 24 Q73 20 79 24" fill="none" stroke-width="2.6"/>
+        <ellipse cx="66" cy="43" rx="4" ry="2.6" fill="#E9866B" stroke="none"/>
+        <g class="m-ac"><path d="M56 6 L52 -11 L62 -4 L68 -15 L75 -4 L85 -9 L82 8 Q69 3 56 6Z" fill="#F6C945" stroke="#8A5F0C" stroke-width="2.6"/><circle cx="69" cy="-1" r="2.4" fill="#C23B4E" stroke="none"/><path d="M95 -8 V2 M90 -3 H100 M42 -10 V-2 M38 -6 H46" fill="none" stroke="#E0A21F" stroke-width="2.6"/></g>
+      </g>
+      <path d="M34 60 Q56 74 80 58 L81 67 Q56 83 33 70Z" fill="#D9622B" stroke="#7A2D0C"/><path d="M40 72 Q28 74 16 66 L14 76 Q26 85 42 79Z" fill="#D9622B" stroke="#7A2D0C"/><path d="M22 71 L20 79 M29 74 L28 82" stroke="#FFE3B8" stroke-width="2.6"/>` }
   ];
   const mascotSvg = m => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="${m.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${m.svg}</g></svg>`;
 
