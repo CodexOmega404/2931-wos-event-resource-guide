@@ -5238,6 +5238,20 @@
   "date": "2026-12-26",
   "items": [
    {
+    "en": "New calculator: weeks to reach your Refined Fire Crystal target",
+    "ko": "새 계산기: 제련된 불의 수정 목표까지 몇 주",
+    "zh": "新计算器：几周能达到精炼火晶目标",
+    "ja": "新しい計算機：精錬火晶の目標まで何週間か",
+    "es": "Calculadora de semanas para tus Cristales de Fuego Refinados",
+    "pt": "Calculadora de semanas para Cristais de Fogo Refinados",
+    "tr": "Yeni hesaplayıcı: Rafine Ateş Kristali hedefine kaç hafta",
+    "ar": "حاسبة جديدة: كم أسبوعًا لهدف الكريستال الناري المكرر",
+    "id": "Kalkulator baru: berapa minggu ke target Kristal Api Murni",
+    "de": "Neuer Rechner: Wochen bis zu deinen Veredelten Feuerkristallen",
+    "fr": "Nouveau calculateur : semaines pour vos Cristaux Ardents Raffinés",
+    "it": "Calcolatore: settimane per i Cristalli di Fuoco Raffinati"
+   },
+   {
     "en": "The matrix shows the game's own item pictures",
     "ko": "매트릭스에 게임 아이템 그림 표시",
     "zh": "矩阵改用游戏内的道具图片",
@@ -5292,20 +5306,6 @@
     "de": "Punkte für Allianz-Showdown und König des Eisfelds",
     "fr": "Points ajoutés : Duel d’Alliances et Roi de la Banquise",
     "it": "Punti aggiunti: Resa dei conti tra Alleanze e Re del Campo di Ghiaccio"
-   },
-   {
-    "en": "More events added, such as Snowbusters",
-    "ko": "제설 특공대 등 이벤트 추가",
-    "zh": "新增除雪小队等更多活动",
-    "ja": "除雪隊などのイベントを追加",
-    "es": "Más eventos, como Rompenieves",
-    "pt": "Mais eventos, como Destruidoras de Neve",
-    "tr": "Kar Avcıları gibi yeni etkinlikler eklendi",
-    "ar": "إضافة فعاليات أخرى مثل كاسر الثلوج",
-    "id": "Event baru, seperti Snowbusters",
-    "de": "Weitere Events, z. B. Schneeräumer",
-    "fr": "Plus d'événements, comme SOS Chasse-neige",
-    "it": "Altri eventi, come Spazzaneve"
    },
    {
     "en": "A turtle counts our days of saving for SvS",
