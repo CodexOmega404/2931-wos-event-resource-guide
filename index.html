@@ -1287,7 +1287,6 @@
       points: "points",
       waitWhy: "Save this for State-versus-State: it scores best on {d}.",
       svsNone: "Does not score in State-versus-State Preparation.",
-      taskNote: "Counts only if you accept a matching mission first.",
       countsNote: "Counts toward this event’s milestones.",
       dailyNote: "Daily mission: {m}",
       useBefore: "Use it all before the event ends.",
@@ -1407,7 +1406,6 @@
       points: "포인트",
       waitWhy: "최강 왕국을 위해 아끼세요. {d}에 가장 좋습니다.",
       svsNone: "최강 왕국 준비 단계에서는 점수가 없습니다.",
-      taskNote: "먼저 맞는 임무를 수락해야 인정됩니다.",
       countsNote: "이 이벤트의 달성 목표에 인정됩니다.",
       dailyNote: "일일 임무: {m}",
       useBefore: "이벤트가 끝나기 전에 모두 사용하세요.",
@@ -1527,7 +1525,6 @@
       points: "积分",
       waitWhy: "请留给最强王国：{d} 使用最划算。",
       svsNone: "在最强王国准备阶段不计分。",
-      taskNote: "需先接取对应任务才计分。",
       countsNote: "计入此活动的里程碑。",
       dailyNote: "每日任务：{m}",
       useBefore: "请在活动结束前用完。",
@@ -1647,7 +1644,6 @@
       points: "ポイント",
       waitWhy: "最強王国のために温存しましょう。{d}が最適です。",
       svsNone: "最強王国準備フェーズでは加点されません。",
-      taskNote: "先に対応するミッションを受けた場合のみ対象です。",
       countsNote: "このイベントのマイルストーンに加算されます。",
       dailyNote: "デイリーミッション：{m}",
       useBefore: "イベント終了前に使い切りましょう。",
@@ -1767,7 +1763,6 @@
       points: "puntos",
       waitWhy: "Guárdalo para Estado contra Estado: el mejor día es {d}.",
       svsNone: "No puntúa en la Preparación de Estado contra Estado.",
-      taskNote: "Solo cuenta si antes aceptas una misión que coincida.",
       countsNote: "Cuenta para las metas de este evento.",
       dailyNote: "Misión diaria: {m}",
       useBefore: "Úsalo todo antes de que termine el evento.",
@@ -1887,7 +1882,6 @@
       points: "pontos",
       waitWhy: "Guarde para Estado contra Estado: o melhor dia é {d}.",
       svsNone: "Não pontua na Preparação de Estado contra Estado.",
-      taskNote: "Só conta se você aceitar antes uma missão correspondente.",
       countsNote: "Conta para as metas deste evento.",
       dailyNote: "Missão diária: {m}",
       useBefore: "Use tudo antes do fim do evento.",
@@ -2007,7 +2001,6 @@
       points: "puan",
       waitWhy: "Eyaletler Savaşı için saklayın: en iyi gün {d}.",
       svsNone: "Eyaletler Savaşı Hazırlığında puan vermez.",
-      taskNote: "Yalnızca önce uygun bir görevi kabul ederseniz sayılır.",
       countsNote: "Bu etkinliğin hedeflerine sayılır.",
       dailyNote: "Günlük görev: {m}",
       useBefore: "Etkinlik bitmeden hepsini kullanın.",
@@ -2127,7 +2120,6 @@
       points: "نقطة",
       waitWhy: "احتفظ به لحرب الولايات: أفضل يوم هو {d}.",
       svsNone: "لا يُحتسب في تحضير حرب الولايات.",
-      taskNote: "يُحتسب فقط إذا قبلت مهمة مطابقة أولاً.",
       countsNote: "يُحتسب ضمن أهداف هذه الفعالية.",
       dailyNote: "مهمة يومية: {m}",
       useBefore: "استخدمه كله قبل انتهاء الفعالية.",
@@ -2247,7 +2239,6 @@
       points: "poin",
       waitWhy: "Simpan untuk State-versus-State: hari terbaik {d}.",
       svsNone: "Tidak memberi poin di Persiapan State-versus-State.",
-      taskNote: "Hanya dihitung jika kamu menerima misi yang cocok lebih dulu.",
       countsNote: "Dihitung untuk milestone acara ini.",
       dailyNote: "Misi harian: {m}",
       useBefore: "Pakai semuanya sebelum acara berakhir.",
@@ -2367,7 +2358,6 @@
       points: "Punkte",
       waitWhy: "Spare das für State-versus-State: bester Tag ist {d}.",
       svsNone: "Zählt nicht in der State-versus-State-Vorbereitung.",
-      taskNote: "Zählt nur, wenn du vorher eine passende Mission annimmst.",
       countsNote: "Zählt für die Meilensteine dieses Events.",
       dailyNote: "Tagesmission: {m}",
       useBefore: "Verbrauche alles, bevor das Event endet.",
@@ -2487,7 +2477,6 @@
       points: "points",
       waitWhy: "Gardez-le pour State-versus-State : le meilleur jour est {d}.",
       svsNone: "Ne rapporte pas de points en Préparation State-versus-State.",
-      taskNote: "Ne compte que si vous acceptez d’abord une mission correspondante.",
       countsNote: "Compte pour les paliers de cet événement.",
       dailyNote: "Mission quotidienne : {m}",
       useBefore: "Utilisez tout avant la fin de l’événement.",
@@ -2607,7 +2596,6 @@
       points: "punti",
       waitWhy: "Conservalo per Stato contro Stato: il giorno migliore è {d}.",
       svsNone: "Non dà punti nella Preparazione Stato contro Stato.",
-      taskNote: "Conta solo se prima accetti una missione corrispondente.",
       countsNote: "Conta per i traguardi di questo evento.",
       dailyNote: "Missione giornaliera: {m}",
       useBefore: "Usa tutto prima della fine dell'evento.",
@@ -2858,7 +2846,8 @@
       (ev.runs || []).forEach(([a, b]) => runs.push({ id, ev, start: dayOf(a), end: dayOf(b) }));
       if (ev.during) runs.filter(r => r.id === ev.during).forEach(r => runs.push({ id, ev, start: r.start, end: r.end }));
     });
-    RUNS = runs.sort((a, b) => a.start - b.start || a.end - b.end);
+    /* A hidden event only lends its dates to the events inside it */
+    RUNS = runs.filter(r => !r.ev.hidden).sort((a, b) => a.start - b.start || a.end - b.end);
   }
 
   /* ---------- Dates and times ----------
@@ -2929,6 +2918,8 @@
   /* Events that use this resource on this day: point values, or a note when no values are published */
   function entriesFor(row, day) {
     const list = [];
+    /* The 1,000-minute mission takes any speedup, so it counts for the safest one only */
+    const missionKey = row.id === safestSpeedup(day).id ? 'heal' : row.id === 'heal' ? '' : row.id;
     RUNS.filter(run => activeOn(run, day)).forEach(run => {
       const { ev } = run;
       if (row.event) {
@@ -2939,7 +2930,7 @@
       const items = (ev.scoring || []).filter(s => DATA.actions[s.action].row === row.id && (!s.stages || s.stages.includes(stage)));
       const notes = [];
       if (ev.counts && ev.counts.rows.includes(row.id) && (!ev.counts.days || ev.counts.days.includes(Math.round((day - run.start) / DAY) + 1))) notes.push(t(ev.counts.note));
-      const mission = ev.daily && ev.daily[row.id];
+      const mission = ev.daily && ev.daily[missionKey];
       if (mission) notes.push(fill('dailyNote', { m: missionName(mission) }));
       if (items.length || notes.length) list.push({ run, stage, items, notes, daily: !!mission });
     });
@@ -3394,7 +3385,7 @@
     const rows = ['build', 'research', 'train', 'learn'].map(rowOf);
     const cell = r => r.svs[Math.round((day - svs.start) / DAY)];
     const pick = svs && (rows.find(r => cell(r) === 'best') || rows.find(r => cell(r) === 'ok'));
-    return fill(pick ? 'safeToday' : 'safeHeal', { r: loc((pick || rowOf('heal')).name) });
+    return pick || rowOf('heal');
   }
 
   function renderChecklist() {
@@ -3411,7 +3402,8 @@
       const isDone = !!state.checklist[m.id];
       const btn = document.createElement('button');
       btn.type = 'button';
-      const tip = m.id === 'speedup' ? safestSpeedup(today()) : m.tip && loc(m.tip);
+      const safest = safestSpeedup(today());
+      const tip = m.id === 'speedup' ? fill(safest.id === 'heal' ? 'safeHeal' : 'safeToday', { r: loc(safest.name) }) : m.tip && loc(m.tip);
       btn.className = 'check-chip' + (isDone ? ' done' : '');
       btn.innerHTML = `<span>${isDone ? '✅' : '⬜'}</span><span>${esc(loc(m.name))}${tip ? `<br><small>${esc(tip)}</small>` : ''}</span>`;
       btn.addEventListener('click', () => {
@@ -3731,55 +3723,74 @@
     return preview === text ? { text } : { text, preview, note: t('chatIcons') };
   }
 
-  /* One day: what to spend, what to save, what ends. One item per line, and names share a line only when the day has
-     more than the game's 10 line breaks allow. */
+  /* One row of the alliance's own State-versus-State message: its name, its game picture, or both */
+  function chatLabel(r, preview) {
+    const row = r.row && DATA.rows.find(x => x.id === r.row);
+    const label = [r.name && loc(r.name), r.icon && (preview && r.name && row && row.gameIcon === r.icon ? '[»]' : gameIcon(r.icon))].filter(Boolean);
+    if (r.iconFirst) label.reverse();
+    return label.join(' ');
+  }
+
+  /* One day: what to spend, what to save, what ends. One item per line, and items share a line only when the day has
+     more than the game's 10 line breaks allow. Resources with a game picture look as they do in the State-versus-State message. */
   const CHAT_LINES = 11;
-  const CHAT_WIDTH = 26; // letters that fit beside a mark; Chinese, Japanese and Korean letters count double
-  function dailyMessage(day) {
-    const width = s => [...s].reduce((sum, c) => sum + (c.codePointAt(0) > 0x2E80 ? 2 : 1), 0);
+  const CHAT_WIDTH = 26; // letters that fit beside a mark; Chinese, Japanese and Korean letters count double, a game picture triple
+  const PICTURED = ['fc', 'fcs', 'train', 'build', 'research', 'shard'];
+  function dailyMessage(day, preview) {
+    const wide = c => (c >= '\uE000' && c <= '\uF8FF' ? 3 : c.codePointAt(0) > 0x2E80 ? 2 : 1);
+    const width = s => [...s].reduce((sum, c) => sum + wide(c), 0);
     const pack = (items, wrap = s => s) => items.reduce((lines, item) => {
       const joined = lines.length && `${lines[lines.length - 1]}, ${item}`;
       return joined && width(wrap(joined)) <= CHAT_WIDTH ? [...lines.slice(0, -1), joined] : [...lines, item];
     }, []);
-    const nameOf = row => loc(row.name).replace(/\s*[（(].*$/, '').replace(' - ', currentLang === 'en' ? ' ' : ': ');
-    const byIcon = ['fc', 'build', 'train', 'research'];
+    const pictures = DATA.events.svsprep.chat.rows;
+    /* A resource that only a daily mission asks for shows the amount */
+    const missionOnly = row => row.chat && entriesFor(row, day).every(e => e.daily && !e.items.length);
+    const nameOf = row => (PICTURED.includes(row.id) ? chatLabel(pictures.find(r => r.row === row.id))
+      : loc(missionOnly(row) ? row.chat : row.name).replace(/\s*[（(].*$/, '').replace(' - ', currentLang === 'en' ? ' ' : ': '));
 
     const status = new Map(DATA.rows.map(r => [r.id, statusFor(r, day)]));
     const list = test => {
       const rows = DATA.rows.filter(test);
       const has = id => rows.some(r => r.id === id);
-      const icons = byIcon.filter(has).map(iconOf).join(' ');
-      const names = rows.filter(r => !byIcon.includes(r.id) && !(r.id === 'rfc' && has('fc')) && !(r.id === 'essence' && has('widget')))
-        .map(r => nameOf(r) + (r.id === 'widget' && has('essence') ? ` ${iconOf('essence')}` : ''));
-      return { icons: icons ? [icons] : [], names };
+      /* Essence Stones share a line with Mithril, or with the Hero Widget when Mithril has another mark */
+      const partner = has('essence') && ['mithril', 'widget'].find(has);
+      const shown = rows.filter(r => !(r.id === 'rfc' && has('fc')) && !(r.id === 'essence' && partner));
+      const label = r => {
+        if (r.id === 'essence') return iconOf('essence');
+        if (r.id !== partner) return nameOf(r);
+        return r.id === 'mithril' ? chatLabel(pictures.find(x => x.row === 'mithril')) : `${nameOf(r)} ${iconOf('essence')}`;
+      };
+      return [...shown.filter(r => PICTURED.includes(r.id)), ...shown.filter(r => !PICTURED.includes(r.id))].map(label);
     };
     const best = list(r => status.get(r.id) === 'best');
     const ok = list(r => !r.event && status.get(r.id) === 'ok');
     /* On State-versus-State days its own message says what to save */
-    const save = svsOn(day) ? { icons: [], names: [] } : list(r => status.get(r.id) === 'wait' || (status.get(r.id) === 'hold' && nextSvsBest(r, day)));
+    const save = svsOn(day) ? [] : pack(list(r => status.get(r.id) === 'wait' || (status.get(r.id) === 'hold' && !r.renews && nextSvsBest(r, day))));
     const next = RUNS.find(r => r.id === 'svsprep' && r.start > day);
-    const label = next && (save.icons.length || save.names.length) ? [fill('chatSaveFor', { d: shortDay(next.start, true) })] : [];
-    const ending = RUNS.filter(r => r.end === day);
-    const ends = [...new Set(ending.filter(r => !ending.some(p => p.id === r.ev.during)).map(r => loc(r.ev.name)))];
+    const label = next && save.length ? [fill('chatSaveFor', { d: shortDay(next.start, true) })] : [];
+    const ends = [...new Set(RUNS.filter(r => r.end === day).map(r => loc((DATA.events[r.ev.during] || r.ev).name)))];
     const endLine = e => fill('chatEnding', { e });
 
-    const room = CHAT_LINES - 1 - save.icons.length - label.length;
-    const count = () => best.icons.length + best.names.length + ok.icons.length + ok.names.length + ends.length;
-    for (const part of [ok.names, best.names, ends]) {
+    const room = CHAT_LINES - 1 - Math.min(save.length, 2) - label.length;
+    const count = () => best.length + ok.length + ends.length;
+    for (const part of [ok, best, ends]) {
       if (count() > room) part.splice(0, part.length, ...pack(part, part === ends ? endLine : undefined));
     }
     /* Still too long: the matrix has the rest, so the least urgent lines go first */
-    for (const part of [ok.names, ok.icons, ends, best.names]) {
+    for (const part of [ok, ends, best]) {
       while (count() > room && part.length) part.pop();
     }
-    const saved = pack(save.names).slice(0, Math.max(0, room - count()));
+    const saved = save.slice(0, CHAT_LINES - 1 - label.length - count());
     const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
     const head = `${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC`;
-    return [`📅${head}📅`,
-      ...lines('✅', [...best.icons, ...best.names]),
-      ...lines('🆗', [...ok.icons, ...ok.names]),
-      ...lines('🔒', [...save.icons, ...saved, ...label]),
+    const text = [`📅${head}📅`,
+      ...lines('✅', best),
+      ...lines('🆗', ok),
+      ...lines('🔒', [...saved, ...label]),
       ...lines('🚨', ends.map(endLine))].join('\n');
+    /* In the preview, a name beside its own picture needs no second name in brackets */
+    return preview ? pictures.filter(r => PICTURED.includes(r.row)).reduce((s, r) => s.split(chatLabel(r)).join(chatLabel(r, true)), text) : text;
   }
 
   function chatMessages() {
@@ -3787,7 +3798,7 @@
     const first = today();
     const messages = [first, first + DAY].map(day => ({
       title: `${namedDay(day, true)} — ${t('chatDaily')}`,
-      ...withIcons(dailyMessage(day))
+      ...withIcons(dailyMessage(day), dailyMessage(day, true))
     }));
 
     const mark = { best: '✅', ok: '🆗', hold: '🚫' };
@@ -3807,10 +3818,8 @@
       const plan = svs.ev.chat;
       const write = (between, preview) => {
         const lines = plan.rows.map(r => {
-          const row = r.row && DATA.rows.find(x => x.id === r.row);
-          const label = [r.name && loc(r.name), r.icon && (preview && r.name && row && row.gameIcon === r.icon ? '[»]' : gameIcon(r.icon))].filter(Boolean);
-          if (r.iconFirst) label.reverse();
-          return `${(r.svs || row.svs).map(m => `${mark[m]}｜`).join('')}${label.join(' ')}`;
+          const svsMarks = r.svs || DATA.rows.find(x => x.id === r.row).svs;
+          return `${svsMarks.map(m => `${mark[m]}｜`).join('')}${chatLabel(r, preview)}`;
         });
         return `👑${loc(plan.title)}👑\n １   ２　３    ４    ５${between}${lines.join(between)}`;
       };

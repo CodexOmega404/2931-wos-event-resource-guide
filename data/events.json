@@ -15,27 +15,7 @@
     "fr": "Mobilisation de l'Alliance",
     "it": "Mobilitazione Alleanza"
    },
-   "guide": "mobilization",
-   "counts": {
-    "note": "taskNote",
-    "rows": [
-     "fc",
-     "build",
-     "research",
-     "train",
-     "learn",
-     "sigil",
-     "book",
-     "shard",
-     "widget",
-     "essence",
-     "cgear",
-     "charm",
-     "beast",
-     "pet",
-     "gather"
-    ]
-   }
+   "guide": "mobilization"
   },
   "canyon": {
    "name": {
@@ -72,7 +52,7 @@
   },
   "winter-festivities": {
    "name": {
-    "en": "Winter Festivities",
+    "en": "Wintertide Celebration",
     "ko": "겨울 축제",
     "zh": "冬日庆典",
     "ja": "冬の祭典",
@@ -80,16 +60,37 @@
     "pt": "Celebrações de Inverno",
     "tr": "Kış Şenlikleri",
     "ar": "احتفالات الشتاء",
-    "id": "Winter Festivities",
+    "id": "Wintertide Celebration",
     "de": "Festlichkeiten des Winters",
     "fr": "Festivités Hivernales",
     "it": "Festività Invernali"
    },
-   "guide": "winter-festivities",
+   "hidden": true
+  },
+  "christmas-symphony": {
+   "name": {
+    "en": "Christmas Symphony",
+    "ko": "크리스마스 이브의 악장",
+    "zh": "圣夜的乐章",
+    "ja": "聖夜の楽章",
+    "es": "Sinfonía de Navidad",
+    "pt": "Sinfonia de Natal",
+    "tr": "Noel Senfonisi",
+    "ar": "سيمفونية مهرجان الشتاء",
+    "id": "Simfoni Natal",
+    "de": "Weihnachtssymphonie",
+    "fr": "Symphonie de Noël",
+    "it": "Sinfonia di Natale"
+   },
+   "guide": "christmas-symphony",
+   "during": "winter-festivities",
    "counts": {
     "note": "countsNote",
     "rows": [
      "gather"
+    ],
+    "days": [
+     6
     ]
    }
   },
@@ -2706,51 +2707,37 @@
   }
  },
  "guides": {
-  "winter-festivities": {
+  "christmas-symphony": {
    "url": "https://wosguru.com/winter-festivities",
    "checked": "2026-12-26",
    "summary": [
     {
-     "en": "Earn Ice Orbs from the other holiday events, drop them in Penguin Park for Penguin Coins, then spend the coins in the Penguin Shop.",
-     "ko": "다른 겨울 이벤트에서 얼음 수정구를 모아 펭귄의 신기한 놀이터에서 떨어뜨려 펭귄 코인을 얻고, 펭귄 상회에서 사용하세요.",
-     "zh": "从其他节日活动获得冰晶球，在企鹅奇幻乐园投放换取企鹅币，再到企鹅商会消费。",
-     "ja": "他の冬イベントでアイスボールを集め、ペンギンランドで落としてペンギンコインを獲得し、ペンギン商会で使いましょう。",
-     "es": "Consigue Orbes de hielo en los demás eventos navideños, suéltalos en el Parque de pingüinos para ganar Monedas de pingüino y gástalas en la Tienda de pingüinos.",
-     "pt": "Ganhe Orbes de Gelo nos outros eventos festivos, solte-os no Parque do Pinguim para obter Moedas do Pinguim e gaste-as na Loja do Pinguim.",
-     "tr": "Diğer tatil etkinliklerinden Buz Küresi kazanın, Penguen Parkı'nda bırakıp Penguen Parası alın ve Penguen Dükkanı'nda harcayın.",
-     "ar": "اجمع الكرات الجليدية من فعاليات العيد الأخرى، وأسقطها في حديقة البطريق لتحصل على عملات البطريق، ثم أنفقها في متجر البطريق.",
-     "id": "Kumpulkan Bola Es dari acara liburan lainnya, jatuhkan di Taman Penguin untuk Koin Penguin, lalu belanjakan di Toko Penguin.",
-     "de": "Sammle Eiskugeln in den anderen Feiertags-Events, wirf sie im Pinguin Park für Pinguin-Münzen ab und gib die Münzen im Pinguin-Laden aus.",
-     "fr": "Gagnez des Orbes de glace dans les autres événements de fête, lâchez-les au Parc de Manchot pour obtenir des Pièces du manchot, puis dépensez-les au Magasin du manchot.",
-     "it": "Ottieni Sfere di Ghiaccio dagli altri eventi festivi, lasciale cadere nel Parco Pinguini per avere Monete Pinguino e spendile nel Negozio Pinguini."
+     "en": "A board of 15 one-time missions. Each finished row pays 2 Ice Orbs and each finished column pays 3.",
+     "ko": "한 번씩만 완료하는 임무 15개로 된 판입니다. 가로줄을 완성하면 얼음 수정구 2개, 세로줄을 완성하면 3개를 받습니다.",
+     "zh": "共15个一次性任务。每完成一行得2个冰晶球，每完成一列得3个。",
+     "ja": "1回限りのミッション15個のボードです。横1列の達成でアイスボール2個、縦1列の達成で3個もらえます。",
+     "es": "Un tablero de 15 misiones únicas. Cada fila completa da 2 Orbes de hielo y cada columna completa da 3.",
+     "pt": "Um quadro de 15 missões únicas. Cada linha completa dá 2 Orbes de Gelo e cada coluna completa dá 3.",
+     "tr": "Bir kez yapılan 15 görevlik bir tablo. Tamamlanan her satır 2, her sütun 3 Buz Küresi verir.",
+     "ar": "لوحة من 15 مهمة تُنجز كل منها مرة واحدة. كل صف مكتمل يمنح 2 من الكرات الجليدية، وكل عمود مكتمل يمنح 3.",
+     "id": "Papan berisi 15 misi sekali selesai. Tiap baris yang selesai memberi 2 Bola Es dan tiap kolom memberi 3.",
+     "de": "Ein Brett mit 15 einmaligen Missionen. Jede fertige Reihe bringt 2 Eiskugeln, jede fertige Spalte 3.",
+     "fr": "Un tableau de 15 missions uniques. Chaque ligne terminée donne 2 Orbes de glace et chaque colonne terminée en donne 3.",
+     "it": "Un tabellone di 15 missioni da fare una volta. Ogni riga completata dà 2 Sfere di Ghiaccio e ogni colonna ne dà 3."
     },
     {
-     "en": "The Penguin Shop stays open one day after the other festival events close.",
-     "ko": "펭귄 상회는 다른 축제 이벤트가 끝난 뒤 하루 더 열려 있습니다.",
-     "zh": "企鹅商会在其他庆典活动结束后会多开放一天。",
-     "ja": "ペンギン商会は、他の祭典イベントの終了後も1日長く開いています。",
-     "es": "La Tienda de pingüinos sigue abierta un día después de que cierran los demás eventos.",
-     "pt": "A Loja do Pinguim fica aberta um dia a mais que os outros eventos do festival.",
-     "tr": "Penguen Dükkanı, diğer şenlik etkinlikleri kapandıktan sonra bir gün daha açık kalır.",
-     "ar": "يبقى متجر البطريق مفتوحاً يوماً إضافياً بعد انتهاء فعاليات المهرجان الأخرى.",
-     "id": "Toko Penguin tetap buka satu hari setelah acara festival lainnya berakhir.",
-     "de": "Der Pinguin-Laden bleibt einen Tag länger offen als die anderen Festival-Events.",
-     "fr": "Le Magasin du manchot reste ouvert un jour de plus que les autres événements.",
-     "it": "Il Negozio Pinguini resta aperto un giorno in più rispetto agli altri eventi del festival."
-    },
-    {
-     "en": "A free player can make about 87 drops over the whole event, worth about 7,600 Penguin Coins.",
-     "ko": "무과금 플레이어는 이벤트 전체에서 약 87번 떨어뜨려 펭귄 코인 약 7,600개를 얻을 수 있습니다.",
-     "zh": "免费玩家整个活动约可投放87次，约得7,600企鹅币。",
-     "ja": "無課金プレイヤーは期間中に約87回落とせ、約7,600ペンギンコインになります。",
-     "es": "Un jugador gratuito puede soltar unos 87 orbes en todo el evento, unas 7600 Monedas de pingüino.",
-     "pt": "Um jogador gratuito consegue cerca de 87 lançamentos em todo o evento, cerca de 7.600 Moedas do Pinguim.",
-     "tr": "Ücretsiz bir oyuncu etkinlik boyunca yaklaşık 87 küre bırakabilir; bu yaklaşık 7.600 Penguen Parası eder.",
-     "ar": "يستطيع اللاعب المجاني إسقاط نحو 87 كرة طوال الفعالية، أي نحو 7,600 من عملات البطريق.",
-     "id": "Pemain gratis bisa menjatuhkan sekitar 87 bola selama acara, senilai sekitar 7.600 Koin Penguin.",
-     "de": "Ohne Käufe sind im ganzen Event etwa 87 Abwürfe möglich, also rund 7.600 Pinguin-Münzen.",
-     "fr": "Un joueur gratuit peut faire environ 87 lâchers sur tout l’événement, soit environ 7 600 Pièces du manchot.",
-     "it": "Un giocatore gratuito può fare circa 87 lanci in tutto l'evento, pari a circa 7.600 Monete Pinguino."
+     "en": "Two missions ask you to gather 10,000,000 and 20,000,000 resources. Gather on the Gather Resources day of Chiefs of Wintertide, so it counts for both.",
+     "ko": "자원 10,000,000개와 20,000,000개를 채집하는 임무가 있습니다. 겨울밤 영주의 자원 채집 날에 채집하면 두 이벤트에 모두 인정됩니다.",
+     "zh": "有两个任务要求采集10,000,000和20,000,000资源。在冬夜领主的采集资源日采集，两边都计入。",
+     "ja": "資源を10,000,000と20,000,000採集するミッションがあります。クリスマス領主の資源採集の日に集めれば、両方に加算されます。",
+     "es": "Dos misiones piden recolectar 10,000,000 y 20,000,000 de recursos. Hazlo el día de Recolectar Recursos de Gobernadores de Espíritu Invernal y contará para ambos.",
+     "pt": "Duas missões pedem para coletar 10.000.000 e 20.000.000 de recursos. Colete no dia de Coletar Recursos dos Chefes do Festival de Inverno, e conta para os dois.",
+     "tr": "İki görev 10.000.000 ve 20.000.000 kaynak toplamanızı ister. Kışın Şefleri etkinliğinin Kaynak Toplama gününde toplayın, ikisine de sayılır.",
+     "ar": "تطلب مهمتان جمع 10,000,000 و20,000,000 من الموارد. اجمعها في يوم جمع الموارد من حكام مهرجان الشتاء لتُحتسب في الاثنين.",
+     "id": "Dua misi meminta 10.000.000 dan 20.000.000 sumber daya. Kumpulkan pada hari Kumpulkan Sumber Daya di Chiefs of Wintertide agar dihitung untuk keduanya.",
+     "de": "Zwei Missionen verlangen 10.000.000 und 20.000.000 gesammelte Ressourcen. Sammle am Tag „Ressourcen sammeln“ von Gouverneure der Winterzeit, dann zählt es für beides.",
+     "fr": "Deux missions demandent de collecter 10 000 000 et 20 000 000 de ressources. Collectez le jour « Collecter des ressources » de Chefs hivernaux : cela compte pour les deux.",
+     "it": "Due missioni chiedono di raccogliere 10.000.000 e 20.000.000 di risorse. Raccogli nel giorno Raccogli Risorse di Capi di Wintertide, così vale per entrambi."
     }
    ]
   },
@@ -2785,6 +2772,20 @@
      "de": "Der erste Abwurf am Tag ist gratis. Nutze alle Kugeln: Reste werden beim Schließen des Parks zu einfachen Vorratstruhen.",
      "fr": "Le premier lâcher de chaque jour est gratuit. Utilisez toutes les orbes : le reste devient des coffres de base à la fermeture du parc.",
      "it": "Il primo lancio di ogni giorno è gratuito. Usa tutte le sfere: quelle rimaste diventano casse di rifornimenti base alla chiusura."
+    },
+    {
+     "en": "A free player can make about 87 drops over the whole event, worth about 7,600 Penguin Coins.",
+     "ko": "무과금 플레이어는 이벤트 전체에서 약 87번 떨어뜨려 펭귄 코인 약 7,600개를 얻을 수 있습니다.",
+     "zh": "免费玩家整个活动约可投放87次，约得7,600企鹅币。",
+     "ja": "無課金プレイヤーは期間中に約87回落とせ、約7,600ペンギンコインになります。",
+     "es": "Un jugador gratuito puede soltar unos 87 orbes en todo el evento, unas 7600 Monedas de pingüino.",
+     "pt": "Um jogador gratuito consegue cerca de 87 lançamentos em todo o evento, cerca de 7.600 Moedas do Pinguim.",
+     "tr": "Ücretsiz bir oyuncu etkinlik boyunca yaklaşık 87 küre bırakabilir; bu yaklaşık 7.600 Penguen Parası eder.",
+     "ar": "يستطيع اللاعب المجاني إسقاط نحو 87 كرة طوال الفعالية، أي نحو 7,600 من عملات البطريق.",
+     "id": "Pemain gratis bisa menjatuhkan sekitar 87 bola selama acara, senilai sekitar 7.600 Koin Penguin.",
+     "de": "Ohne Käufe sind im ganzen Event etwa 87 Abwürfe möglich, also rund 7.600 Pinguin-Münzen.",
+     "fr": "Un joueur gratuit peut faire environ 87 lâchers sur tout l’événement, soit environ 7 600 Pièces du manchot.",
+     "it": "Un giocatore gratuito può fare circa 87 lanci in tutto l'evento, pari a circa 7.600 Monete Pinguino."
     }
    ]
   },
@@ -4417,6 +4418,20 @@
     "fr": "Accélération Soins",
     "it": "Acceleratore Guarigione"
    },
+   "chat": {
+    "en": "1,000 Min Healing Speedup",
+    "ko": "치료 가속 1,000분",
+    "zh": "治疗加速 1,000分钟",
+    "ja": "治療加速 1,000分",
+    "es": "1,000 min Acel. Curación",
+    "pt": "1.000 min Acel. de Cura",
+    "tr": "İyileştirme: 1.000 dk",
+    "ar": "تسريع الشفاء 1,000 دقيقة",
+    "id": "Penyembuhan 1.000 menit",
+    "de": "1.000 Min. Heilung",
+    "fr": "1 000 min Accél. Soins",
+    "it": "1.000 min Acc. Guarigione"
+   },
    "svs": [
     "hold",
     "hold",
@@ -4966,6 +4981,20 @@
     "de": "Epische Rekrutierungsschlüssel",
     "fr": "Clés de Recrutement Épique",
     "it": "Chiavi Reclutamento Epico"
+   },
+   "chat": {
+    "en": "2 Epic Recruitment Keys",
+    "ko": "에픽 모집 열쇠 2개",
+    "zh": "史诗招募钥匙 2把",
+    "ja": "エピック募集の鍵 2個",
+    "es": "2 Llaves de Reclut. Épico",
+    "pt": "2 Chaves de Recrut. Épico",
+    "tr": "2 Epik Alım Anahtarı",
+    "ar": "2 من مفاتيح التجنيد الملحمي",
+    "id": "2 Kunci Rekrutmen Epik",
+    "de": "2 Epische Schlüssel",
+    "fr": "2 Clés de Recrut. Épique",
+    "it": "2 Chiavi Reclut. Epico"
    },
    "svs": [
     "hold",
