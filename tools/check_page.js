@@ -93,11 +93,12 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
             look(`${lang} Refined Fire Crystals step ${n + 1}`);
             if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`${lang} Refined Fire Crystals step ${n + 1}: page is wider than the screen`);
           }
-          [[0, '', ''], [26, 500, 150], [100, 0, 3000]].forEach(([done, fc, goal]) => {
+          [[0, '', ''], [26, 500, 150], [25, 1781, 102], [0, 900, 60], [100, 0, 3000]].forEach(([done, fc, goal]) => {
             Object.entries({ done, fc, goal }).forEach(([k, v]) => { document.getElementById(`rfc-${k}`).value = v; });
             document.getElementById('rfc-goal').dispatchEvent(new Event('input', { bubbles: true }));
             look(`${lang} Refined Fire Crystals ${goal}`);
-            if (document.querySelectorAll('.rfc-pace').length !== (goal ? 6 : 0)) bad.push(`${lang} Refined Fire Crystals ${goal}: wrong number of weekly paces`);
+            const paces = document.querySelectorAll('.rfc-pace').length; // fewer when a pace already reaches the target this week
+            if (goal === 3000 ? paces !== 6 : !paces !== !goal) bad.push(`${lang} Refined Fire Crystals ${goal}: wrong number of weekly paces`);
             if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`${lang} Refined Fire Crystals ${goal}: page is wider than the screen`);
           });
           document.getElementById('rfc-back').click();
