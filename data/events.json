@@ -1030,22 +1030,72 @@
    ],
    "chat": {
     "title": {
-     "en": "SVS PREP",
+     "en": "SVS Prep Guide",
      "ko": "최강 왕국 준비",
      "zh": "最强王国准备",
      "ja": "最強王国 準備",
-     "es": "PREP. SVS",
-     "pt": "PREP. SVS",
-     "tr": "SVS HAZIRLIK",
-     "ar": "تحضير SVS",
-     "id": "PERSIAPAN SVS",
-     "de": "SVS-VORB.",
-     "fr": "PRÉP. SVS",
-     "it": "PREP. SVS"
+     "es": "Guía Prep. SVS",
+     "pt": "Guia Prep. SVS",
+     "tr": "SVS Hazırlık",
+     "ar": "دليل تحضير SVS",
+     "id": "Panduan SVS",
+     "de": "SVS-Vorbereitung",
+     "fr": "Guide Prép. SVS",
+     "it": "Guida Prep. SVS"
     },
-    "extra": [
+    "rows": [
      {
-      "short": {
+      "row": "fc",
+      "icon": "E010"
+     },
+     {
+      "row": "fcs",
+      "name": {
+       "en": "Fc shards",
+       "ko": "불수정 조각",
+       "zh": "火晶微粒",
+       "ja": "火晶の欠片",
+       "es": "Frag. FC",
+       "pt": "Frag. FC",
+       "tr": "FC Parçası",
+       "ar": "شظايا FC",
+       "id": "Shard FC",
+       "de": "FC-Splitter",
+       "fr": "Éclat FC",
+       "it": "Framm. FC"
+      }
+     },
+     {
+      "row": "shard",
+      "name": {
+       "en": "Hero shard",
+       "ko": "영웅 조각",
+       "zh": "英雄碎片",
+       "ja": "英雄の欠片",
+       "es": "Frag. Héroe",
+       "pt": "Frag. Herói",
+       "tr": "Kahr. Parça",
+       "ar": "شظايا البطل",
+       "id": "Shard Hero",
+       "de": "Heldensplit.",
+       "fr": "Éclat Héros",
+       "it": "Framm. Eroe"
+      }
+     },
+     {
+      "row": "build",
+      "icon": "E013"
+     },
+     {
+      "row": "train",
+      "icon": "E014"
+     },
+     {
+      "row": "research",
+      "icon": "E015"
+     },
+     {
+      "name": {
        "en": "Wheel",
        "ko": "룰렛",
        "zh": "转盘",
@@ -1066,6 +1116,181 @@
        "hold",
        "hold"
       ]
+     },
+     {
+      "row": "gather",
+      "name": {
+       "en": "Gathering",
+       "ko": "채집",
+       "zh": "采集",
+       "ja": "採集",
+       "es": "Recolección",
+       "pt": "Coleta",
+       "tr": "Toplama",
+       "ar": "جمع الموارد",
+       "id": "Gathering",
+       "de": "Sammeln",
+       "fr": "Collecte",
+       "it": "Raccolta"
+      }
+     },
+     {
+      "row": "learn",
+      "name": {
+       "en": "E. skills",
+       "ko": "전문가",
+       "zh": "专家",
+       "ja": "専門家",
+       "es": "Expertos",
+       "pt": "Especial.",
+       "tr": "Uzmanlar",
+       "ar": "الخبراء",
+       "id": "Ahli",
+       "de": "Experten",
+       "fr": "Experts",
+       "it": "Esperti"
+      },
+      "icon": "E017"
+     },
+     {
+      "row": "sigil",
+      "name": {
+       "en": "Expert sigils",
+       "ko": "전문가 표식",
+       "zh": "专家印记",
+       "ja": "専門家の印",
+       "es": "Emb. Exp.",
+       "pt": "Sigilo Esp.",
+       "tr": "Uzm. Mührü",
+       "ar": "ختم الخبير",
+       "id": "Segel Ahli",
+       "de": "Exp.-Siegel",
+       "fr": "Embl. Exp.",
+       "it": "Sigillo Esp."
+      }
+     },
+     {
+      "row": "book",
+      "name": {
+       "en": "📘 knowledge",
+       "ko": "📘",
+       "zh": "📘",
+       "ja": "📘",
+       "es": "📘 Libros",
+       "pt": "📘 Livros",
+       "tr": "📘 Kitap",
+       "ar": "📘 كتب",
+       "id": "📘 Buku",
+       "de": "📘 Bücher",
+       "fr": "📘 Livres",
+       "it": "📘 Libri"
+      }
+     },
+     {
+      "row": "beast",
+      "name": {
+       "en": "Beast",
+       "ko": "야수",
+       "zh": "野兽",
+       "ja": "野獣",
+       "es": "Bestias",
+       "pt": "Feras",
+       "tr": "Canavarlar",
+       "ar": "الوحوش",
+       "id": "Beast",
+       "de": "Bestien",
+       "fr": "Bêtes",
+       "it": "Bestie"
+      }
+     },
+     {
+      "row": "pet",
+      "name": {
+       "en": "Pets advance",
+       "ko": "펫 승급",
+       "zh": "宠物进阶",
+       "ja": "ペット突破",
+       "es": "Mascotas",
+       "pt": "Mascotes",
+       "tr": "Evcil Hayv.",
+       "ar": "الحيوانات",
+       "id": "Hewan",
+       "de": "Haustiere",
+       "fr": "Familiers",
+       "it": "Animali"
+      }
+     },
+     {
+      "row": "charm",
+      "name": {
+       "en": "Chief Charm",
+       "ko": "영주 보석",
+       "zh": "领主宝石",
+       "ja": "領主宝石",
+       "es": "Amuletos",
+       "pt": "Amuletos",
+       "tr": "Tılsımlar",
+       "ar": "التمائم",
+       "id": "Charm",
+       "de": "Talismane",
+       "fr": "Charmes",
+       "it": "Talismani"
+      }
+     },
+     {
+      "row": "cgear",
+      "name": {
+       "en": "Chief Gear",
+       "ko": "영주 장비",
+       "zh": "领主装备",
+       "ja": "領主装備",
+       "es": "Eq. de Jefe",
+       "pt": "Eq. de Chefe",
+       "tr": "Şef Ekip.",
+       "ar": "عتاد الحاكم",
+       "id": "Gear Chief",
+       "de": "Anf.-Ausr.",
+       "fr": "Équip. Chef",
+       "it": "Equip. Capo"
+      }
+     },
+     {
+      "row": "widget",
+      "name": {
+       "en": "Widget gear",
+       "ko": "전용 장비",
+       "zh": "专属装备",
+       "ja": "専用装備",
+       "es": "Widget",
+       "pt": "Widget",
+       "tr": "Widget",
+       "ar": "Widget",
+       "id": "Widget",
+       "de": "Widget",
+       "fr": "Widget",
+       "it": "Widget"
+      }
+     },
+     {
+      "row": "mithril",
+      "name": {
+       "en": "Mithril",
+       "ko": "미스릴",
+       "zh": "秘银",
+       "ja": "ミスリル",
+       "es": "Mithril",
+       "pt": "Mithril",
+       "tr": "Mitril",
+       "ar": "ميثريل",
+       "id": "Mithril",
+       "de": "Mithril",
+       "fr": "Mithril",
+       "it": "Mithril"
+      }
+     },
+     {
+      "row": "essence",
+      "icon": "E016"
      }
     ]
    }
