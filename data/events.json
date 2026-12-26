@@ -4288,6 +4288,7 @@
    "id": "train",
    "gameIcon": "E014",
    "icon": "⚔️",
+   "image": "images/training-speedup.png",
    "name": {
     "en": "Troop Training Speedup",
     "ko": "병력 훈련 가속",
@@ -4328,6 +4329,7 @@
    "id": "build",
    "gameIcon": "E013",
    "icon": "🏗️",
+   "image": "images/construction-speedup.png",
    "name": {
     "en": "Construction Speedup",
     "ko": "건설 가속",
@@ -4368,6 +4370,7 @@
    "id": "research",
    "gameIcon": "E015",
    "icon": "🔬",
+   "image": "images/research-speedup.png",
    "name": {
     "en": "Research Speedup",
     "ko": "연구 가속",
@@ -4407,6 +4410,7 @@
   {
    "id": "heal",
    "icon": "🩹",
+   "image": "images/healing-speedup.png",
    "name": {
     "en": "Troop Healing Speedup",
     "ko": "병력 치료 가속",
@@ -4446,6 +4450,7 @@
   {
    "id": "learn",
    "icon": "⚡",
+   "image": "images/learning-speedup.png",
    "name": {
     "en": "Expert - Learning Speedup",
     "ko": "전문가 - 학습 가속",
@@ -4485,6 +4490,7 @@
   {
    "id": "sigil",
    "icon": "🎖️",
+   "image": "images/expert-sigils.png",
    "name": {
     "en": "Expert - Sigils",
     "ko": "전문가 표식",
@@ -4524,6 +4530,7 @@
   {
    "id": "book",
    "icon": "📘",
+   "image": "images/book-of-knowledge.png",
    "name": {
     "en": "Expert - Book of Knowledge",
     "ko": "지식의 서",
@@ -4618,6 +4625,7 @@
   {
    "id": "gather",
    "icon": "🌾",
+   "image": "images/gathering.png",
    "name": {
     "en": "Farm - Gathering",
     "ko": "자원 채집",
@@ -4672,6 +4680,7 @@
   {
    "id": "pet",
    "icon": "🐾",
+   "image": "images/pet-advancement.png",
    "name": {
     "en": "Pets - Advance",
     "ko": "펫 승급",
@@ -4711,6 +4720,7 @@
   {
    "id": "charm",
    "icon": "🔮",
+   "image": "images/chief-charm.png",
    "name": {
     "en": "Chief - Charm",
     "ko": "영주 보석",
@@ -4750,6 +4760,7 @@
   {
    "id": "cgear",
    "icon": "🛡️",
+   "image": "images/chief-gear.png",
    "name": {
     "en": "Chief - Gear",
     "ko": "영주 장비",
@@ -4832,7 +4843,7 @@
    "icon": "⚙️",
    "image": "images/hero-widget.png",
    "name": {
-    "en": "Hero Widget",
+    "en": "Hero - Widget",
     "ko": "전용 장비 부속품",
     "zh": "专属装备零件",
     "ja": "専用装備パーツ",
@@ -4951,6 +4962,7 @@
   {
    "id": "akey",
    "icon": "🗝️",
+   "image": "images/advanced-recruitment-keys.png",
    "name": {
     "en": "Advanced Recruitment Keys",
     "ko": "고급 모집 열쇠",
@@ -4976,6 +4988,7 @@
   {
    "id": "ekey",
    "icon": "🔑",
+   "image": "images/epic-recruitment-keys.png",
    "name": {
     "en": "Epic Recruitment Keys",
     "ko": "에픽 모집 열쇠",
