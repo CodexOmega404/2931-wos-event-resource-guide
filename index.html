@@ -947,13 +947,17 @@
   .turtle-board {
     display: flex;
     align-items: center;
+    position: relative;
     max-width: 236px;
     margin-bottom: 7px;
+    transform-origin: 2px calc(100% + 7px);
     border: 1.5px solid #7C4A1E;
     border-radius: 5px;
     background: #FFF6DC;
     color: #4A2C10;
   }
+  .turtle-board::after { content: ''; position: absolute; top: calc(100% - 1.5px); inset-inline-start: 0; width: 3px; height: 9px; background: #7C4A1E; } /* its pole, in the ground */
+  [dir="rtl"] .turtle-board { transform-origin: calc(100% - 2px) calc(100% + 7px); }
   .turtle-sign {
     margin: 0;
     padding: 4px 0;
@@ -4037,24 +4041,23 @@
     return since > SVS_SAVE_DAYS ? fill('turtlePrep', { n: since - SVS_SAVE_DAYS, b: t('legBest') }) : fill('turtleAsk', { n: since });
   }
 
-  /* The turtle moves like the mascots do (see makeRig). One front foot always holds the sign's pole; the pole and the
-     sign stay still, so the sign is easy to read. */
+  /* The turtle moves like the mascots do (see makeRig). It has four legs, the far ones darker. Its sign stands in
+     the ground beside it. Sent away, it pushes the sign along with its head. */
   const TURTLE = {
-    gait: 'four', line: '#2F5D34', view: '5 25.7 154 72', stride: 14, stay: 0.66, lift: 5, bob: 1.2, legs: {
-      far: { hip: [55, 80], x: 57, len: 6, w: 11, fill: '#74AB57', bend: 1, at: 0.5, toe: 4 },
-      hind: { hip: [40, 80], x: 39, len: 6, w: 12, fill: '#8CC46B', bend: 1, at: 0, toe: 4 },
-      fore: { hip: [89, 80], x: 90, len: 6, w: 12, fill: '#8CC46B', bend: -1, at: 0.25, toe: 4 } }, svg: `
+    gait: 'four', line: '#2F5D34', view: '5 25.7 154 72', stride: 13, stay: 0.68, lift: 4, bob: 1.2, legs: {
+      hindFar: { hip: [50, 78], x: 51, len: 7, w: 7.5, fill: '#5F9447', bend: 1, at: 0.5, toe: 2.5 },
+      foreFar: { hip: [97, 78], x: 98, len: 7, w: 7.5, fill: '#5F9447', bend: -1, at: 0.75, toe: 2.5 },
+      hind: { hip: [32, 78], x: 31, len: 7, w: 9, fill: '#8CC46B', bend: 1, at: 0, toe: 3 },
+      fore: { hip: [79, 78], x: 78, len: 7, w: 9, fill: '#8CC46B', bend: -1, at: 0.25, toe: 3 } }, svg: `
       <g stroke-width="2.5"><g data-g="body" data-p="64 88"><g data-g="tail" data-p="27 86"><path d="M24 83.7 Q12 83.7 7 90.7 Q18 93.7 30 89.7Z" fill="#8CC46B"/></g></g></g>
-      {x:far}{x:hind}{x:fore}
+      {x:hindFar}{x:foreFar}{x:hind}{x:fore}
       <g stroke-width="2.5"><g data-g="neck" data-p="96 84"><path d="M88 79.7 Q104 75.7 107 61.7 L124 65.7 Q118 87.7 92 87.7Z" fill="#8CC46B"/></g>
       <g data-g="body" data-p="64 88"><path d="M20 81.7 C20 47.7 40 29.7 64 29.7 C88 29.7 106 47.7 106 81.7Z" fill="#4E8F4A"/>
       <path d="M50 47.7 H78 L87 63.7 L77 78.7 H51 L41 63.7Z M50 47.7 L43 35.7 M78 47.7 L85 35.7 M87 63.7 L103 63.7 M41 63.7 L23 63.7" fill="#6BAA5A"/>
       <path d="M15 80.7 H109 Q112 87.7 104 88.7 H22 Q13 87.7 15 80.7Z" fill="#E3C77B"/></g>
       <g data-g="head" data-p="112 68"><ellipse cx="118" cy="49.7" rx="23" ry="20" fill="#A5D67F"/><path d="M114 55.7 Q117 59.7 120 55.7 Q123 59.7 126 55.7" fill="none" stroke-width="2"/>
         <g data-g="eyes" data-p="120 47.7" fill="#1F1D1A" stroke="none"><circle cx="110" cy="47.7" r="3.2"/><circle cx="130" cy="47.7" r="3.2"/></g>
-        <g fill="#F2A7A0" stroke="none"><ellipse cx="104" cy="55.7" rx="3.5" ry="2.2"/><ellipse cx="135" cy="55.7" rx="3.5" ry="2.2"/></g></g></g>
-      <path d="M154 25.7 V96.7" stroke="#7C4A1E" stroke-width="5" stroke-linecap="butt"/>
-      <path data-s="arm" fill="none" stroke-width="13"/><path data-s="arm" fill="none" stroke="#8CC46B" stroke-width="8"/>`,
+        <g fill="#F2A7A0" stroke="none"><ellipse cx="104" cy="55.7" rx="3.5" ry="2.2"/><ellipse cx="135" cy="55.7" rx="3.5" ry="2.2"/></g></g></g>`,
     pose(s, part, reach, c) {
       const head = part('head');
       const body = part('body');
@@ -4063,18 +4066,27 @@
       const look = bump(s.t % 9, 5, 7.6) * still;
       head.y += 0.5 * wave(s.t, 1.5) * still - 3 * look;
       head.r += 4 * look * wave(s.t, 2.4) - 1.5 * look;
-      head.x += 1.8 * Math.sin(2 * c + 0.6) * s.walk;
-      body.y -= 4 * s.walk; // gets up on its feet to walk
-      head.y -= 4 * s.walk;
+      body.y -= 2.5 + 2 * s.walk; // stands clear of the ground, so all four legs show
+      head.y -= 1.5 + 2 * s.walk;
       Object.assign(part('neck'), { x: head.x * 0.5, y: mix(body.y, head.y, 0.6), r: head.r * 0.3 });
       part('tail').r = 6 * wave(s.t, 1.3) * still + 8 * Math.sin(c) * s.walk;
-      reach.hind = [41, 84, bump(s.t % 9, 1.6, 2.3) * still];
-      reach.fore = [92, 84, bump(s.t % 9, 2.5, 3.2) * still];
-      return { arm: `M${num(104 + body.x)} ${num(76.7 + body.y)}Q${num(128 + body.x / 2)} ${num(85.7 + body.y * 0.6)} 153 71.7` };
+      reach.hind = [36, 84, bump(s.t % 9, 1.6, 2.3) * still];
+      reach.fore = [80, 84, bump(s.t % 9, 2.5, 3.2) * still];
+      /* Head down against the sign: its brow stays exactly on the sign's edge */
+      const press = s.press || 0;
+      if (press) {
+        head.r += 5 * press;
+        head.y += 2 * press;
+        part('eyes').sy *= 1 - 0.25 * press;
+        head.x = mix(head.x, s.touch - turtleBrow(head.r), press);
+        Object.assign(part('neck'), { x: head.x * 0.5, y: mix(body.y, head.y, 0.6), r: head.r * 0.3 });
+      }
     }
   };
-  const TURTLE_SPEED = 36; // pixels a second at its fastest
-  const turtlePet = { rig: null, state: null, frame: 0, last: 0, left: 0, speed: 0, gone: 0 };
+  const turtleBrow = deg => turn([118, 49.7], [112, 68], deg)[0] + 24; // where its head ends
+  const SIGN_EDGE = 150.25; // where the sign starts, in the drawing's units
+  const TURTLE_SPEED = 49; // units a second at its fastest, 28 pixels
+  const turtlePet = { rig: null, state: null, frame: 0, last: 0, left: 0, speed: 0, gone: 0, held: 0, from: 0 };
   function turtleFrame(now) {
     turtlePet.frame = 0;
     const box = document.getElementById('turtle');
@@ -4083,22 +4095,41 @@
     turtlePet.last = now;
     turtlePet.frame = requestAnimationFrame(turtleFrame);
     const { rig, state: s } = turtlePet;
+    const T = turtlePet;
     let by = 0;
     if (turtleLeaving) {
-      /* Says goodbye for two seconds, then sets off slowly */
-      turtlePet.left += dt;
-      if (turtlePet.left > 2) {
-        turtlePet.speed += (TURTLE_SPEED - turtlePet.speed) * (1 - Math.exp(-dt * 1.6));
-        by = turtlePet.speed * dt;
-        turtlePet.gone += by;
-        document.getElementById('turtle-walker').style.transform = `translateX(${num(turtlePet.gone * (document.documentElement.dir === 'rtl' ? -1 : 1))}px)`;
+      /* Says goodbye for two seconds, walks up to the sign, leans its head on it, and then pushes */
+      T.left += dt;
+      const near = SIGN_EDGE - 3 - turtleBrow(0);
+      if (T.left > 2 && !T.held) {
+        T.speed += (Math.min(14, 2 + 5 * (near - T.gone)) - T.speed) * (1 - Math.exp(-dt * 8));
+        by = Math.min(T.speed * dt, near - T.gone);
+        if (near - T.gone < 0.1) Object.assign(T, { held: dt, speed: 0, from: T.gone + by });
+      } else if (T.held) {
+        T.held += dt;
+        s.press = glide(T.held / 0.45);
+        if (T.held > 0.6) {
+          T.speed += (TURTLE_SPEED - T.speed) * (1 - Math.exp(-dt * 1.6));
+          by = T.speed * dt;
+        }
       }
+      T.gone += by;
     }
-    const units = by * 154 / 88;
-    s.step += units * TURTLE.stay / TURTLE.stride;
-    easeMascot(TURTLE, s, { walk: +(by > 0) }, dt, units);
+    s.step += by * TURTLE.stay / TURTLE.stride;
+    easeMascot(TURTLE, s, { walk: +(by > 0) }, dt, by);
+    /* Each step gives the sign a small shove and a wobble */
+    const shove = Math.sin(s.step * Math.PI * 4) * s.walk * (T.held > 0.6 ? 1 : 0);
+    const tilt = T.held ? 0.5 * s.press + (0.8 + 0.5 * shove) * Math.min(1, T.speed / 20) : 0;
+    const sign = T.held ? Math.max(0, T.gone - T.from + 0.5 * shove) : 0;
+    s.touch = SIGN_EDGE + sign - T.gone + 45 * Math.tan(tilt * Math.PI / 180);
     rig.pose(s);
-    if (turtlePet.gone > box.offsetWidth + 4) turtleGone();
+    if (turtleLeaving) {
+      const way = document.documentElement.dir === 'rtl' ? -1 : 1;
+      const px = 88 / 154 * way;
+      rig.svg.style.translate = `${num(T.gone * px)}px`;
+      Object.assign(document.querySelector('.turtle-board').style, { translate: `${num(sign * px)}px`, rotate: `${num(tilt * way)}deg` });
+    }
+    if (T.gone * 88 / 154 > box.offsetWidth + 4) turtleGone();
   }
   function wakeTurtle() {
     if (!turtlePet.rig) {
@@ -4112,8 +4143,10 @@
   function turtleGone() {
     turtleLeaving = false;
     renderTurtle();
-    Object.assign(turtlePet, { left: 0, speed: 0, gone: 0 });
-    document.getElementById('turtle-walker').style.transform = '';
+    Object.assign(turtlePet, { left: 0, speed: 0, gone: 0, held: 0, from: 0 });
+    turtlePet.state.press = 0;
+    turtlePet.rig.svg.style.translate = '';
+    Object.assign(document.querySelector('.turtle-board').style, { translate: '', rotate: '' });
   }
 
   /* Sent away, the turtle says goodbye, walks off, and returns on the next UTC day */
