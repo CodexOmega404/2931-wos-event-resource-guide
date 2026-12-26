@@ -939,27 +939,52 @@
   .score-table .now { background: var(--accent-amber-soft); }
   .score-table .tick { display: inline-block; width: 20px; line-height: 20px; border-radius: 5px; background: var(--accent-green); color: #FFFFFF; font-weight: 700; }
   .score-table .dot { opacity: 0.35; }
-  /* Save-for-SvS turtle: stands on the checklist card and holds its sign up */
-  .turtle { width: min(280px, 100%); margin: 2px auto -1px; }
-  .turtle-sign {
-    position: relative;
-    margin: 0;
-    padding: 8px 14px;
-    border: 2px solid #7C4A1E;
-    border-radius: 6px;
+  /* Save-for-SvS turtle: a small guest in the header that carries its sign like a flag, and leaves when asked */
+  .turtle { flex: 0 1 auto; margin-inline-start: auto; margin-bottom: -4px; overflow: hidden; }
+  .turtle-walker { display: flex; align-items: flex-start; width: max-content; max-width: 100%; }
+  .turtle-walker svg { flex: none; width: 88px; height: 41px; margin-inline-end: -5px; align-self: flex-end; }
+  [dir="rtl"] .turtle-walker svg { transform: scaleX(-1); }
+  .turtle-board {
+    display: flex;
+    align-items: center;
+    max-width: 236px;
+    margin-bottom: 7px;
+    border: 1.5px solid #7C4A1E;
+    border-radius: 5px;
     background: #FFF6DC;
     color: #4A2C10;
-    font-size: 14.5px;
+  }
+  .turtle-sign {
+    margin: 0;
+    padding: 4px 0;
+    padding-inline-start: 9px;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 1.3;
-    text-align: center;
+    line-height: 1.25;
     text-wrap: balance;
     word-break: auto-phrase; /* keeps Japanese words whole where the browser can */
   }
-  .turtle svg { display: block; width: 180px; margin: -2px auto 0; }
+  .turtle-bye { flex: none; align-self: stretch; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
   .turtle-eyes { transform-box: fill-box; transform-origin: center; animation: turtle-blink 5s infinite; }
+  .turtle.leaving .turtle-bye { visibility: hidden; }
+  .turtle.leaving .turtle-walker { --exit: 105%; animation: turtle-exit 4.5s 2s ease-in forwards; }
+  [dir="rtl"] .turtle.leaving .turtle-walker { --exit: -105%; }
+  .turtle.leaving .turtle-leg { transform-box: fill-box; transform-origin: top; animation: turtle-step 0.6s 2s infinite alternate ease-in-out; }
+  .turtle.leaving .turtle-leg + .turtle-leg { animation-direction: alternate-reverse; }
   @keyframes turtle-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
-  @media (prefers-reduced-motion: reduce) { .turtle-eyes { animation: none; } }
+  @keyframes turtle-exit { to { transform: translateX(var(--exit)); } }
+  @keyframes turtle-step { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  @media (max-width: 719px) {
+    /* On its own line, standing on the header's bottom edge */
+    .turtle { order: 1; flex-basis: 100%; margin-bottom: -26px; margin-inline-end: -16px; }
+    .turtle-walker { width: 100%; padding-inline-end: 12px; }
+    .turtle.leaving .turtle-walker { animation-duration: 6s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .turtle-eyes, .turtle.leaving .turtle-leg { animation: none; }
+    .turtle.leaving .turtle-walker { animation: turtle-fade 0.4s 3s forwards; }
+  }
+  @keyframes turtle-fade { to { opacity: 0; } }
   .source-line { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
   .source-line a { color: inherit; }
   .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
@@ -991,6 +1016,33 @@
           <button type="button" class="chip-btn" data-time-mode="local">My Time</button>
         </div>
         <span class="reset-pill" id="reset-pill"></span>
+        <!-- Save-for-SvS turtle (filled by renderTurtle) -->
+        <div class="turtle hidden" id="turtle">
+          <div class="turtle-walker" id="turtle-walker">
+            <svg viewBox="5 12 154 72" aria-hidden="true">
+              <g stroke="#2F5D34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 70 Q12 70 7 77 Q18 80 30 76Z" fill="#8CC46B" />
+                <path class="turtle-leg" d="M34 68 L31 82 H49 L51 68Z" fill="#8CC46B" />
+                <path class="turtle-leg" d="M82 68 L82 82 H100 L98 68Z" fill="#8CC46B" />
+                <path d="M88 66 Q104 62 107 48 L124 52 Q118 74 92 74Z" fill="#8CC46B" />
+                <path d="M20 68 C20 34 40 16 64 16 C88 16 106 34 106 68Z" fill="#4E8F4A" />
+                <path d="M50 34 H78 L87 50 L77 65 H51 L41 50Z M50 34 L43 22 M78 34 L85 22 M87 50 L103 50 M41 50 L23 50" fill="#6BAA5A" />
+                <path d="M15 67 H109 Q112 74 104 75 H22 Q13 74 15 67Z" fill="#E3C77B" />
+                <ellipse cx="118" cy="36" rx="23" ry="20" fill="#A5D67F" />
+                <path d="M114 42 Q117 46 120 42 Q123 46 126 42" fill="none" stroke-width="2" />
+              </g>
+              <g class="turtle-eyes" fill="#1F1D1A"><circle cx="110" cy="34" r="3.2" /><circle cx="130" cy="34" r="3.2" /></g>
+              <g fill="#F2A7A0"><ellipse cx="104" cy="42" rx="3.5" ry="2.2" /><ellipse cx="135" cy="42" rx="3.5" ry="2.2" /></g>
+              <path d="M154 12 V83" stroke="#7C4A1E" stroke-width="5" />
+              <path d="M104 63 Q128 72 153 58" fill="none" stroke="#2F5D34" stroke-width="13" stroke-linecap="round" />
+              <path d="M104 63 Q128 72 153 58" fill="none" stroke="#8CC46B" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <div class="turtle-board">
+              <p class="turtle-sign" id="turtle-sign" aria-live="polite"></p>
+              <button type="button" class="turtle-bye" id="turtle-bye">✕</button>
+            </div>
+          </div>
+        </div>
         <p class="time-note hidden" id="time-note"></p>
       </div>
       <nav class="desktop-tabs" aria-label="Main sections">
@@ -1021,28 +1073,6 @@
 
     <!-- TAB 1: VISUAL QUICK MATRIX -->
     <section id="tab-daily">
-      <!-- Save-for-SvS turtle (filled by renderTurtle) -->
-      <div class="turtle hidden" id="turtle">
-        <p class="turtle-sign" id="turtle-sign"></p>
-        <svg viewBox="0 0 180 84" aria-hidden="true">
-          <g stroke="#2F5D34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 70 Q12 70 7 77 Q18 80 30 76Z" fill="#8CC46B" />
-            <path d="M34 68 L31 82 H49 L51 68Z M82 68 L82 82 H100 L98 68Z" fill="#8CC46B" />
-            <path d="M88 66 Q104 62 107 48 L124 52 Q118 74 92 74Z" fill="#8CC46B" />
-            <path d="M20 68 C20 34 40 16 64 16 C88 16 106 34 106 68Z" fill="#4E8F4A" />
-            <path d="M50 34 H78 L87 50 L77 65 H51 L41 50Z M50 34 L43 22 M78 34 L85 22 M87 50 L103 50 M41 50 L23 50" fill="#6BAA5A" />
-            <path d="M15 67 H109 Q112 74 104 75 H22 Q13 74 15 67Z" fill="#E3C77B" />
-            <ellipse cx="118" cy="36" rx="23" ry="20" fill="#A5D67F" />
-            <path d="M114 42 Q117 46 120 42 Q123 46 126 42" fill="none" stroke-width="2" />
-          </g>
-          <g class="turtle-eyes" fill="#1F1D1A"><circle cx="110" cy="34" r="3.2" /><circle cx="130" cy="34" r="3.2" /></g>
-          <g fill="#F2A7A0"><ellipse cx="104" cy="42" rx="3.5" ry="2.2" /><ellipse cx="135" cy="42" rx="3.5" ry="2.2" /></g>
-          <path d="M154 0 V83" stroke="#7C4A1E" stroke-width="5" />
-          <path d="M104 63 Q128 72 153 58" fill="none" stroke="#2F5D34" stroke-width="13" stroke-linecap="round" />
-          <path d="M104 63 Q128 72 153 58" fill="none" stroke="#8CC46B" stroke-width="8" stroke-linecap="round" />
-        </svg>
-      </div>
-
       <!-- Compact Daily Double-Dip Checklist (Pinned at Top) -->
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
@@ -1342,6 +1372,8 @@
       turtleAsk: "Day {n} of asking you to save for SvS",
       turtlePrep: "SvS Prep Day {n}: OK, NOW you can spend! But only today's “{b}”.",
       turtleBattle: "It's SvS battle day! Thank you for saving!",
+      turtleLeave: "OK, OK, I'm going… slowly. I'll be back tomorrow!",
+      turtleSend: "Send the turtle away until tomorrow",
       chatEnding: "{e} Ends",
       chatStarts: "STARTING SOON",
       timeUtc: "UTC (Game Time)",
@@ -1464,6 +1496,8 @@
       turtleAsk: "SvS를 위해 아껴 달라고 부탁한 지 {n}일째",
       turtlePrep: "SvS 준비 {n}일차: 이제 써도 돼요! 단, 오늘의 “{b}”만요.",
       turtleBattle: "오늘은 SvS 전투일! 아껴 줘서 고마워요!",
+      turtleLeave: "알았어요, 갈게요… 천천히. 내일 또 올게요!",
+      turtleSend: "거북이를 내일까지 보내기",
       chatEnding: "{e} 종료",
       chatStarts: "곧 시작",
       timeUtc: "UTC (게임 시간)",
@@ -1586,6 +1620,8 @@
       turtleAsk: "第 {n} 天：求你为 SvS 攒资源",
       turtlePrep: "SvS 准备第 {n} 天：现在可以花了！但只花今天的“{b}”。",
       turtleBattle: "今天是 SvS 战斗日！谢谢你攒了资源！",
+      turtleLeave: "好啦好啦，我走……慢慢走。明天我还会来！",
+      turtleSend: "让乌龟离开，明天再来",
       chatEnding: "{e} 结束",
       chatStarts: "即将开始",
       timeUtc: "UTC（游戏时间）",
@@ -1708,6 +1744,8 @@
       turtleAsk: "SvSのために温存をお願いして{n}日目",
       turtlePrep: "SvS準備{n}日目：さあ、使ってOK！ただし今日の「{b}」だけ。",
       turtleBattle: "今日はSvSの決戦日！温存してくれてありがとう！",
+      turtleLeave: "はいはい、帰ります…ゆっくりね。また明日来るよ！",
+      turtleSend: "カメに明日まで帰ってもらう",
       chatEnding: "{e} 終了",
       chatStarts: "まもなく開始",
       timeUtc: "UTC（ゲーム時間）",
@@ -1830,6 +1868,8 @@
       turtleAsk: "Día {n} pidiéndote que ahorres para SvS",
       turtlePrep: "Preparación de SvS, día {n}: ¡AHORA sí puedes gastar! Pero solo lo marcado “{b}” hoy.",
       turtleBattle: "¡Hoy es la batalla de SvS! ¡Gracias por ahorrar!",
+      turtleLeave: "Está bien, ya me voy… despacito. ¡Mañana vuelvo!",
+      turtleSend: "Despedir a la tortuga hasta mañana",
       chatEnding: "Termina: {e}",
       chatStarts: "EMPIEZA PRONTO",
       timeUtc: "UTC (hora del juego)",
@@ -1952,6 +1992,8 @@
       turtleAsk: "Dia {n} pedindo para você guardar para o SvS",
       turtlePrep: "Preparação do SvS, dia {n}: AGORA pode gastar! Mas só o que está como “{b}” hoje.",
       turtleBattle: "Hoje é a batalha do SvS! Obrigado por guardar!",
+      turtleLeave: "Tá bom, já vou… devagarinho. Amanhã eu volto!",
+      turtleSend: "Dispensar a tartaruga até amanhã",
       chatEnding: "Termina: {e}",
       chatStarts: "COMEÇA EM BREVE",
       timeUtc: "UTC (hora do jogo)",
@@ -2074,6 +2116,8 @@
       turtleAsk: "SvS için biriktirmeni istediğim {n}. gün",
       turtlePrep: "SvS Hazırlık {n}. Gün: ŞİMDİ harcayabilirsin! Ama yalnızca bugünün “{b}” olanlarını.",
       turtleBattle: "Bugün SvS savaş günü! Biriktirdiğin için teşekkürler!",
+      turtleLeave: "Tamam, tamam, gidiyorum… yavaş yavaş. Yarın yine gelirim!",
+      turtleSend: "Kaplumbağayı yarına kadar gönder",
       chatEnding: "{e} bitiyor",
       chatStarts: "YAKINDA BAŞLIYOR",
       timeUtc: "UTC (oyun saati)",
@@ -2196,6 +2240,8 @@
       turtleAsk: "اليوم {n} وأنا أطلب منك أن تدّخر لـ SvS",
       turtlePrep: "تحضير SvS، اليوم {n}: الآن يمكنك الإنفاق! لكن فقط ما هو “{b}” اليوم.",
       turtleBattle: "اليوم معركة SvS! شكرًا لأنك ادّخرت!",
+      turtleLeave: "حسنًا، حسنًا، سأذهب… ببطء. سأعود غدًا!",
+      turtleSend: "اصرف السلحفاة حتى الغد",
       chatEnding: "ينتهي: {e}",
       chatStarts: "يبدأ قريباً",
       timeUtc: "UTC (توقيت اللعبة)",
@@ -2318,6 +2364,8 @@
       turtleAsk: "Hari ke-{n} memintamu menabung untuk SvS",
       turtlePrep: "Persiapan SvS Hari {n}: SEKARANG boleh dipakai! Tapi hanya yang “{b}” hari ini.",
       turtleBattle: "Hari ini pertempuran SvS! Terima kasih sudah menabung!",
+      turtleLeave: "Oke, oke, aku pergi… pelan-pelan. Besok aku kembali!",
+      turtleSend: "Suruh kura-kura pergi sampai besok",
       chatEnding: "Berakhir: {e}",
       chatStarts: "SEGERA DIMULAI",
       timeUtc: "UTC (waktu game)",
@@ -2440,6 +2488,8 @@
       turtleAsk: "Tag {n}, an dem ich dich bitte, für SvS zu sparen",
       turtlePrep: "SvS-Vorbereitung, Tag {n}: JETZT darfst du ausgeben! Aber nur, was heute „{b}“ ist.",
       turtleBattle: "Heute ist SvS-Kampftag! Danke fürs Sparen!",
+      turtleLeave: "Ist ja gut, ich gehe … langsam. Morgen bin ich wieder da!",
+      turtleSend: "Schildkröte bis morgen wegschicken",
       chatEnding: "Endet: {e}",
       chatStarts: "STARTET BALD",
       timeUtc: "UTC (Spielzeit)",
@@ -2562,6 +2612,8 @@
       turtleAsk: "Jour {n} à te demander d'économiser pour le SvS",
       turtlePrep: "Préparation SvS, jour {n} : MAINTENANT, dépense ! Mais seulement l'« {b} » du jour.",
       turtleBattle: "C'est le jour de la bataille SvS ! Merci d'avoir économisé !",
+      turtleLeave: "D'accord, je m'en vais… lentement. Je reviens demain !",
+      turtleSend: "Renvoyer la tortue jusqu'à demain",
       chatEnding: "Fin : {e}",
       chatStarts: "COMMENCE BIENTÔT",
       timeUtc: "UTC (heure du jeu)",
@@ -2684,6 +2736,8 @@
       turtleAsk: "Giorno {n} in cui ti chiedo di risparmiare per SvS",
       turtlePrep: "Preparazione SvS, giorno {n}: ORA puoi spendere! Ma solo ciò che oggi è “{b}”.",
       turtleBattle: "Oggi è il giorno della battaglia SvS! Grazie per aver risparmiato!",
+      turtleLeave: "Va bene, me ne vado… piano piano. Domani torno!",
+      turtleSend: "Manda via la tartaruga fino a domani",
       chatEnding: "Termina: {e}",
       chatStarts: "INIZIA PRESTO",
       timeUtc: "UTC (ora di gioco)",
@@ -3958,10 +4012,40 @@
     return since > SVS_SAVE_DAYS ? fill('turtlePrep', { n: since - SVS_SAVE_DAYS, b: t('legBest') }) : fill('turtleAsk', { n: since });
   }
 
+  /* Sent away, the turtle says goodbye, walks off, and returns on the next UTC day */
+  const TURTLE_KEY = 'wos_turtle_away_day';
+  let turtleAway = 0; // the day it was sent away
+  let turtleLeaving = false;
+  try { turtleAway = Number(localStorage.getItem(TURTLE_KEY)) || 0; } catch (e) {}
+
   function renderTurtle() {
-    const text = turtleSays(today());
-    document.getElementById('turtle').classList.toggle('hidden', !text);
+    const text = turtleLeaving ? t('turtleLeave') : turtleAway === today() ? '' : turtleSays(today());
+    const turtle = document.getElementById('turtle');
+    turtle.classList.toggle('hidden', !text);
+    turtle.classList.toggle('leaving', turtleLeaving);
     document.getElementById('turtle-sign').textContent = text;
+    fitTurtleSign();
+    const bye = document.getElementById('turtle-bye');
+    bye.title = t('turtleSend');
+    bye.setAttribute('aria-label', t('turtleSend'));
+  }
+
+  /* Balanced lines leave a gap beside them, so the board shrinks to its longest line */
+  function fitTurtleSign() {
+    const sign = document.getElementById('turtle-sign');
+    sign.style.width = '';
+    const text = document.createRange();
+    text.selectNodeContents(sign);
+    const width = text.getBoundingClientRect().width;
+    if (width) sign.style.width = `${Math.ceil(width) + 11}px`;
+  }
+
+  function sendTurtleAway() {
+    if (turtleLeaving) return;
+    turtleAway = today();
+    turtleLeaving = true;
+    try { localStorage.setItem(TURTLE_KEY, turtleAway); } catch (e) {}
+    renderTurtle();
   }
 
   function renderAll() {
@@ -4081,6 +4165,15 @@
         state.resTypeFilter = b.dataset.resType;
         renderMatrix();
       });
+    });
+
+    if (document.fonts) document.fonts.ready.then(fitTurtleSign);
+    window.addEventListener('resize', fitTurtleSign);
+    document.getElementById('turtle-bye').addEventListener('click', sendTurtleAway);
+    document.getElementById('turtle-walker').addEventListener('animationend', e => {
+      if (e.target.id !== 'turtle-walker') return;
+      turtleLeaving = false;
+      renderTurtle();
     });
 
     document.getElementById('btn-sort-toggle').addEventListener('click', () => {
