@@ -2400,36 +2400,6 @@
    },
    "guide": "fishing"
   },
-  "mias-fortune-hut": {
-   "name": {
-    "en": "Mia's Fortune Hut",
-    "ko": "미야의 점집",
-    "zh": "米娅的占卜屋",
-    "ja": "ミアの占い屋",
-    "es": "Cabaña Adivinación Mia",
-    "pt": "Cabana da Fortuna de Mia",
-    "tr": "Mia'nın Kehanet Kulübesi",
-    "ar": "كوخ الحظ لميا",
-    "id": "Pondok Ramalan Mia",
-    "de": "Mias Glückshütte",
-    "fr": "La Cabane Divine de Mia",
-    "it": "Capanna della Fortuna di Mia"
-   },
-   "tip": {
-    "en": "Runs only in some states. Check the Events page in the game to see if State 2931 has it.",
-    "ko": "일부 왕국에서만 열립니다. 2931 왕국에 있는지 게임의 이벤트 화면에서 확인하세요.",
-    "zh": "仅在部分王国开放。请在游戏的活动页面确认2931王国是否有此活动。",
-    "ja": "一部の王国でのみ開催されます。2931王国にあるか、ゲームのイベント画面で確認しましょう。",
-    "es": "Solo está en algunas regiones. Mira en Eventos dentro del juego si la 2931 lo tiene.",
-    "pt": "Só ocorre em alguns estados. Veja em Eventos no jogo se o Estado 2931 o tem.",
-    "tr": "Yalnızca bazı eyaletlerde açılır. Eyalet 2931'de olup olmadığını oyundaki Etkinlikler sayfasından kontrol edin.",
-    "ar": "تُقام في بعض المقاطعات فقط. تحقق من صفحة الفعاليات في اللعبة لمعرفة إن كانت متاحة في المقاطعة 2931.",
-    "id": "Hanya ada di beberapa state. Periksa halaman Acara di game untuk melihat apakah State 2931 memilikinya.",
-    "de": "Läuft nur in einigen Regionen. Prüfe im Spiel unter Events, ob Region 2931 dabei ist.",
-    "fr": "Uniquement dans certaines régions. Vérifiez dans la page Événements du jeu si la région 2931 y a droit.",
-    "it": "Attivo solo in alcuni stati. Controlla nella pagina Eventi del gioco se lo Stato 2931 ce l’ha."
-   }
-  },
   "state-of-power": {
    "name": {
     "en": "State of Power",

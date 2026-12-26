@@ -12,8 +12,7 @@
   {
    "id": "mercenary",
    "start": "2026-12-21",
-   "end": "2026-12-21",
-   "title": "Mercenary Prestige"
+   "end": "2026-12-21"
   },
   {
    "id": "ac-signup",
@@ -28,14 +27,12 @@
   {
    "id": "fishing",
    "start": "2026-12-22",
-   "end": "2026-12-24",
-   "title": "Fishing Tournament"
+   "end": "2026-12-24"
   },
   {
    "id": "snowbusters",
    "start": "2026-12-22",
-   "end": "2026-12-24",
-   "title": "Snowbusters"
+   "end": "2026-12-24"
   },
   {
    "id": "fortress",
@@ -68,12 +65,6 @@
    "end": "2026-12-26"
   },
   {
-   "id": "mias-fortune-hut",
-   "start": "2026-12-25",
-   "end": "2026-12-26",
-   "title": "Mia's Fortune Hut, Some states"
-  },
-  {
    "id": "canyon",
    "start": "2026-12-26",
    "end": "2026-12-26"
@@ -81,14 +72,12 @@
   {
    "id": "mercenary",
    "start": "2026-12-26",
-   "end": "2026-12-28",
-   "title": "Mercenary Prestige"
+   "end": "2026-12-28"
   },
   {
    "id": "state-of-power",
    "start": "2026-12-26",
-   "end": "2027-01-04",
-   "title": "State of Power"
+   "end": "2027-01-04"
   },
   {
    "id": "foundry",
@@ -123,8 +112,7 @@
   {
    "id": "frostfire-mine",
    "start": "2026-12-29",
-   "end": "2026-12-29",
-   "title": "Frostfire Mine"
+   "end": "2026-12-29"
   },
   {
    "id": "crazyjoe",
@@ -241,6 +229,11 @@
   "/svs": "95ffdae1df0bf609",
   "/winter-festivities": "76e9adcee728ca48",
   "/alliance-showdown": "e233b8ed874f6be4",
-  "/king-of-icefield": "d2727d238f002eb2"
+  "/king-of-icefield": "d2727d238f002eb2",
+  "/canyon-clash": "66a3b4992da083a7",
+  "/fishing": "ec13aa5d20d4730b",
+  "/frostfire-mine": "3c5e319d227dd768",
+  "/mercenary": "cff4dfc283645b25",
+  "/snowbusters": "27938631b210c894"
  }
 }
