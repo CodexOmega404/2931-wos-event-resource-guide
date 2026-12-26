@@ -98,7 +98,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
             const refused = [...new Set(symbols.filter(c => !allowed.has(c)))];
             if (refused.length) bad.push(`${lang} chat ${n}: not in the game's emoji set: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
             if (text.length > 500) bad.push(`${lang} chat ${n}: ${text.length} characters`);
-            if ((text.match(/\n/g) || []).length > 11) bad.push(`${lang} chat ${n}: too many line breaks`);
+            if ((text.match(/\n/g) || []).length > 10) bad.push(`${lang} chat ${n}: too many line breaks`);
           });
         }
       });
