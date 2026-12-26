@@ -51,7 +51,8 @@
     "de": "Canyon-Wettkampf",
     "fr": "Conflit du Canyon",
     "it": "Scontro nel Canyon"
-   }
+   },
+   "guide": "canyon-clash"
   },
   "foundry": {
    "name": {
@@ -1026,7 +1027,48 @@
      "name": "WoSTools",
      "url": "https://wostools.net/svs-prep-phase-guide"
     }
-   ]
+   ],
+   "chat": {
+    "title": {
+     "en": "SVS PREP",
+     "ko": "최강 왕국 준비",
+     "zh": "最强王国准备",
+     "ja": "最強王国 準備",
+     "es": "PREP. SVS",
+     "pt": "PREP. SVS",
+     "tr": "SVS HAZIRLIK",
+     "ar": "تحضير SVS",
+     "id": "PERSIAPAN SVS",
+     "de": "SVS-VORB.",
+     "fr": "PRÉP. SVS",
+     "it": "PREP. SVS"
+    },
+    "extra": [
+     {
+      "short": {
+       "en": "Wheel",
+       "ko": "룰렛",
+       "zh": "转盘",
+       "ja": "ルーレット",
+       "es": "Ruleta",
+       "pt": "Roda",
+       "tr": "Şans Çarkı",
+       "ar": "العجلة",
+       "id": "Wheel",
+       "de": "Glücksrad",
+       "fr": "Roue",
+       "it": "Ruota"
+      },
+      "svs": [
+       "hold",
+       "best",
+       "ok",
+       "hold",
+       "hold"
+      ]
+     }
+    ]
+   }
   },
   "svsbattle": {
    "name": {
@@ -2138,43 +2180,6 @@
     "it": "26–27 dic Abbinamento — segue la Fase di Preparazione!"
    }
   },
-  "mercenary-prestige": {
-   "name": {
-    "en": "Mercenary Prestige",
-    "ko": "용병 명예",
-    "zh": "雇佣兵荣耀",
-    "ja": "傭兵の名誉",
-    "es": "Prestigio Mercenario",
-    "pt": "Prestígio Mercenário",
-    "tr": "Paralı Asker Prestiji",
-    "ar": "هيبة المرتزقة",
-    "id": "Mercenary Prestige",
-    "de": "Söldner-Prestige",
-    "fr": "Prestige Mercenaire",
-    "it": "Prestigio Mercenario"
-   },
-   "by": "alliance",
-   "runs": [
-    [
-     "2026-12-26",
-     "2026-12-28"
-    ]
-   ],
-   "tip": {
-    "en": "Dec 26–28 alliance rallies",
-    "ko": "12월 26–28일 연맹 집결 이벤트",
-    "zh": "12月26–28日联盟集结活动",
-    "ja": "12月26–28日 同盟集結イベント",
-    "es": "26–28 dic rallies de alianza",
-    "pt": "26–28 dez ralis da aliança",
-    "tr": "26–28 Aralık ittifak toplu saldırıları",
-    "ar": "26–28 ديسمبر حشود التحالف",
-    "id": "26–28 Des reli aliansi",
-    "de": "26.–28. Dez Allianz-Rallyes",
-    "fr": "26–28 déc ralliements d'alliance",
-    "it": "26–28 dic raduni di alleanza"
-   }
-  },
   "hall-of-heroes": {
    "name": {
     "en": "Hall of Heroes",
@@ -2343,12 +2348,127 @@
      "2027-01-01"
     ]
    ]
+  },
+  "mercenary": {
+   "name": {
+    "en": "Mercenary Prestige",
+    "ko": "용병 명예",
+    "zh": "佣兵荣耀",
+    "ja": "傭兵の名誉",
+    "es": "Prestigio de Mercenario",
+    "pt": "Prestígio Mercenário",
+    "tr": "Paralı Asker Prestiji",
+    "ar": "هيبة المرتزقة",
+    "id": "Mercenary Prestige",
+    "de": "Söldner-Prestige",
+    "fr": "Prestige de Mercenaire",
+    "it": "Prestigio Mercenario"
+   },
+   "guide": "mercenary"
+  },
+  "snowbusters": {
+   "name": {
+    "en": "Snowbusters",
+    "ko": "제설 특공대",
+    "zh": "除雪小队",
+    "ja": "除雪隊",
+    "es": "Rompenieves",
+    "pt": "Destruidoras de Neve",
+    "tr": "Kar Avcıları",
+    "ar": "كاسر الثلوج",
+    "id": "Snowbusters",
+    "de": "Schneeräumer",
+    "fr": "SOS Chasse-neige",
+    "it": "Spazzaneve"
+   },
+   "guide": "snowbusters"
+  },
+  "fishing": {
+   "name": {
+    "en": "Fishing Tournament",
+    "ko": "낚시 선수권 대회",
+    "zh": "钓鱼锦标赛",
+    "ja": "穴釣り選手権",
+    "es": "Torneo de Pesca",
+    "pt": "Torneio de Pesca",
+    "tr": "Balık Tutma Turnuvası",
+    "ar": "مسابقة الصيد",
+    "id": "Turnamen Memancing",
+    "de": "Fischerturnier",
+    "fr": "Tournoi de Pêche",
+    "it": "Torneo di Pesca"
+   },
+   "guide": "fishing"
+  },
+  "mias-fortune-hut": {
+   "name": {
+    "en": "Mia's Fortune Hut",
+    "ko": "미야의 점집",
+    "zh": "米娅的占卜屋",
+    "ja": "ミアの占い屋",
+    "es": "Cabaña Adivinación Mia",
+    "pt": "Cabana da Fortuna de Mia",
+    "tr": "Mia'nın Kehanet Kulübesi",
+    "ar": "كوخ الحظ لميا",
+    "id": "Pondok Ramalan Mia",
+    "de": "Mias Glückshütte",
+    "fr": "La Cabane Divine de Mia",
+    "it": "Capanna della Fortuna di Mia"
+   },
+   "tip": {
+    "en": "Runs only in some states. Check the Events page in the game to see if State 2931 has it.",
+    "ko": "일부 왕국에서만 열립니다. 2931 왕국에 있는지 게임의 이벤트 화면에서 확인하세요.",
+    "zh": "仅在部分王国开放。请在游戏的活动页面确认2931王国是否有此活动。",
+    "ja": "一部の王国でのみ開催されます。2931王国にあるか、ゲームのイベント画面で確認しましょう。",
+    "es": "Solo está en algunas regiones. Mira en Eventos dentro del juego si la 2931 lo tiene.",
+    "pt": "Só ocorre em alguns estados. Veja em Eventos no jogo se o Estado 2931 o tem.",
+    "tr": "Yalnızca bazı eyaletlerde açılır. Eyalet 2931'de olup olmadığını oyundaki Etkinlikler sayfasından kontrol edin.",
+    "ar": "تُقام في بعض المقاطعات فقط. تحقق من صفحة الفعاليات في اللعبة لمعرفة إن كانت متاحة في المقاطعة 2931.",
+    "id": "Hanya ada di beberapa state. Periksa halaman Acara di game untuk melihat apakah State 2931 memilikinya.",
+    "de": "Läuft nur in einigen Regionen. Prüfe im Spiel unter Events, ob Region 2931 dabei ist.",
+    "fr": "Uniquement dans certaines régions. Vérifiez dans la page Événements du jeu si la région 2931 y a droit.",
+    "it": "Attivo solo in alcuni stati. Controlla nella pagina Eventi del gioco se lo Stato 2931 ce l’ha."
+   }
+  },
+  "state-of-power": {
+   "name": {
+    "en": "State of Power",
+    "ko": "최강 왕국",
+    "zh": "最强王国",
+    "ja": "最強王国",
+    "es": "Región de Poder",
+    "pt": "Estado de Poder",
+    "tr": "State of Power",
+    "ar": "مقاطعة القوة",
+    "id": "State of Power",
+    "de": "Region der Macht",
+    "fr": "Région au Pouvoir",
+    "it": "State of Power"
+   },
+   "guide": "svs"
+  },
+  "frostfire-mine": {
+   "name": {
+    "en": "Frostfire Mine",
+    "ko": "프로스트 파이어 광산 구역",
+    "zh": "燃霜矿区",
+    "ja": "燃霜鉱区",
+    "es": "Mina de fuego helado",
+    "pt": "Mina Fogofrio",
+    "tr": "Ayaz Ateşi Madeni",
+    "ar": "منجم الجليد اللهبي",
+    "id": "Tambang Frostfire",
+    "de": "Frostfeuer-Bergwerk",
+    "fr": "Mine Givrefeu",
+    "it": "Miniera Gelofuoco"
+   },
+   "guide": "frostfire-mine"
   }
  },
  "guides": {
   "winter-festivities": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "Earn Ice Orbs from the other holiday events, drop them in Penguin Park for Penguin Coins, then spend the coins in the Penguin Shop.",
@@ -2580,7 +2700,7 @@
   },
   "mobilization": {
    "url": "https://wosguru.com/alliance-mobilization",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "The first exclusive mission you complete each day pays 200%, and the others pay 120%. Put the 200% on your most expensive mission.",
@@ -2628,7 +2748,7 @@
   },
   "svs": {
    "url": "https://wosguru.com/svs",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "Each resource scores only on its listed days. Save it for one of those days.",
@@ -2676,7 +2796,7 @@
   },
   "ac": {
    "url": "https://wosguru.com/alliance-championship",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "Sign up Monday to Tuesday. Your army’s strength is frozen when you register, so turn your buffs on first.",
@@ -2724,7 +2844,7 @@
   },
   "fortress": {
    "url": "https://wosguru.com/facilities-fortresses",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "Fortress battles are fought every Friday in a 2-hour window.",
@@ -2806,7 +2926,7 @@
   },
   "frostdragon": {
    "url": "https://wosguru.com/frostdragon-tyrant",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "summary": [
     {
      "en": "Alliance sign-up runs from Monday 00:00 to Wednesday 00:00 UTC in event week. Only the strongest alliances in the zone qualify.",
@@ -2945,6 +3065,190 @@
      "de": "Drei zusätzliche tägliche Meilensteine bei 400.000, 500.000 und 600.000 Punkten geben Experten-Gegenstände.",
      "fr": "Trois paliers quotidiens supplémentaires, à 400 000, 500 000 et 600 000 points, donnent des objets d’expert.",
      "it": "Tre traguardi giornalieri aggiuntivi, a 400.000, 500.000 e 600.000 punti, danno oggetti Esperto."
+    }
+   ]
+  },
+  "mercenary": {
+   "url": "https://wosguru.com/mercenary",
+   "checked": "2026-12-26",
+   "summary": [
+    {
+     "en": "Scout and defeat 25 mercenaries in three days. The cheapest way is 5 alliance Help Requests and 20 solo attacks, for 575 Chief Stamina in total.",
+     "ko": "3일 안에 용병 25명을 정찰하고 처치하세요. 연맹 도움 요청 5회와 단독 공격 20회가 가장 저렴하며, 영주 체력은 총 575가 듭니다.",
+     "zh": "三天内侦察并击败25名雇佣兵。最省的方法是5次联盟求助加20次单人攻击，共需575点领主体力。",
+     "ja": "3日間で傭兵25体を偵察して倒します。同盟への支援要請5回と単独攻撃20回が最も安く、領主スタミナは合計575です。",
+     "es": "Explora y derrota a 25 mercenarios en tres días. Lo más barato son 5 solicitudes de ayuda a la alianza y 20 ataques en solitario: 575 de energía en total.",
+     "pt": "Explore e derrote 25 mercenários em três dias. O mais barato são 5 pedidos de ajuda à aliança e 20 ataques solo: 575 de vigor no total.",
+     "tr": "Üç günde 25 paralı askeri keşfedip yenin. En ucuz yol 5 ittifak yardım isteği ve 20 tekli saldırıdır: toplam 575 Şef dayanıklılığı.",
+     "ar": "استكشف 25 مرتزقًا واهزمهم خلال ثلاثة أيام. الطريقة الأرخص هي 5 طلبات مساعدة من التحالف و20 هجومًا فرديًا، بإجمالي 575 من طاقة الزعيم.",
+     "id": "Intai dan kalahkan 25 tentara bayaran dalam tiga hari. Cara termurah adalah 5 permintaan bantuan aliansi dan 20 serangan solo, total 575 stamina.",
+     "de": "Erkunde und besiege in drei Tagen 25 Söldner. Am günstigsten sind 5 Hilfsanfragen an die Allianz und 20 Soloangriffe: insgesamt 575 Ausdauer.",
+     "fr": "Repérez et battez 25 mercenaires en trois jours. Le moins cher : 5 demandes d’aide à l’alliance et 20 attaques en solo, soit 575 d’endurance au total.",
+     "it": "Esplora e sconfiggi 25 mercenari in tre giorni. Il modo più economico è 5 richieste di aiuto all’alleanza e 20 attacchi in solitaria: 575 di vigore in totale."
+    },
+    {
+     "en": "Attack alone first. If you lose, the stamina for that attack comes back when your march returns.",
+     "ko": "먼저 단독으로 공격하세요. 패배하면 행군이 돌아올 때 그 공격에 쓴 체력을 돌려받습니다.",
+     "zh": "先单人攻击。如果失败，行军返回时会退还这次攻击的体力。",
+     "ja": "まず単独で攻撃しましょう。負けても、行軍が戻るとその攻撃のスタミナが返ってきます。",
+     "es": "Ataca primero en solitario. Si pierdes, recuperas la energía de ese ataque cuando vuelve tu marcha.",
+     "pt": "Ataque primeiro sozinho. Se perder, o vigor desse ataque volta quando a marcha retorna.",
+     "tr": "Önce tek başınıza saldırın. Kaybederseniz o saldırının dayanıklılığı, birliğiniz dönünce geri gelir.",
+     "ar": "هاجم منفردًا أولًا. إذا خسرت، تُعاد طاقة ذلك الهجوم عند عودة قواتك.",
+     "id": "Serang sendiri dulu. Jika kalah, stamina serangan itu kembali saat pasukan pulang.",
+     "de": "Greife zuerst allein an. Verlierst du, bekommst du die Ausdauer für diesen Angriff bei der Rückkehr des Marsches zurück.",
+     "fr": "Attaquez d’abord en solo. En cas de défaite, l’endurance de cette attaque vous est rendue au retour de la marche.",
+     "it": "Attacca prima da solo. Se perdi, il vigore di quell’attacco ti viene restituito al rientro della marcia."
+    },
+    {
+     "en": "The alliance can defeat each Captain only once per event. Let everyone send a march before the strongest players finish it.",
+     "ko": "연맹은 이벤트마다 각 대장을 한 번만 처치할 수 있습니다. 강한 플레이어가 끝내기 전에 모두가 부대를 보내게 하세요.",
+     "zh": "每次活动中，联盟只能击败每名首领一次。先让所有人派出部队，再由最强的玩家收尾。",
+     "ja": "同盟が各隊長を倒せるのはイベント中1回だけです。強いプレイヤーがとどめを刺す前に、全員が部隊を送りましょう。",
+     "es": "La alianza solo puede derrotar a cada capitán una vez por evento. Que todos envíen una marcha antes de que los más fuertes lo rematen.",
+     "pt": "A aliança só pode derrotar cada capitão uma vez por evento. Deixe todos enviarem uma marcha antes que os mais fortes o finalizem.",
+     "tr": "İttifak her kaptanı etkinlik başına yalnızca bir kez yenebilir. En güçlüler bitirmeden önce herkes bir birlik göndersin.",
+     "ar": "يمكن للتحالف هزيمة كل قائد مرة واحدة فقط في كل فعالية. دعوا الجميع يرسل قواته قبل أن يجهز عليه الأقوى.",
+     "id": "Aliansi hanya bisa mengalahkan setiap kapten sekali per acara. Biarkan semua mengirim pasukan sebelum pemain terkuat menghabisinya.",
+     "de": "Die Allianz kann jeden Captain nur einmal pro Event besiegen. Lasst alle einen Marsch schicken, bevor die Stärksten ihn erledigen.",
+     "fr": "L’alliance ne peut vaincre chaque capitaine qu’une fois par événement. Laissez chacun envoyer une marche avant que les plus forts ne l’achèvent.",
+     "it": "L’alleanza può sconfiggere ogni capitano una sola volta per evento. Fate inviare una marcia a tutti prima che i più forti lo finiscano."
+    }
+   ]
+  },
+  "snowbusters": {
+   "url": "https://wosguru.com/snowbusters",
+   "checked": "2026-12-26",
+   "summary": [
+    {
+     "en": "Clear 95% of the snow in an area. A free rocket then clears the rest and completes it.",
+     "ko": "구역의 눈을 95%까지 치우세요. 그러면 무료 로켓이 나머지를 치워 구역을 완료합니다.",
+     "zh": "清除一个区域95%的积雪，随后免费火箭会清掉剩余部分并完成该区域。",
+     "ja": "エリアの雪を95%除去しましょう。残りは無料のロケットが片付けて完了します。",
+     "es": "Despeja el 95% de la nieve de una zona. Después, un cohete gratis despeja el resto y la completa.",
+     "pt": "Limpe 95% da neve de uma área. Depois, um foguete grátis limpa o resto e a conclui.",
+     "tr": "Bir bölgedeki karın %95'ini temizleyin. Ardından ücretsiz bir roket kalanı temizleyip bölgeyi tamamlar.",
+     "ar": "أزل 95% من ثلج المنطقة، ثم يزيل صاروخ مجاني الباقي ويكملها.",
+     "id": "Bersihkan 95% salju di satu area. Setelah itu roket gratis membersihkan sisanya dan menyelesaikan area.",
+     "de": "Räume 95 % des Schnees in einem Gebiet. Den Rest erledigt eine kostenlose Rakete und schließt es ab.",
+     "fr": "Dégagez 95 % de la neige d’une zone. Une fusée gratuite dégage ensuite le reste et la termine.",
+     "it": "Libera il 95% della neve di un’area. Poi un razzo gratuito libera il resto e la completa."
+    },
+    {
+     "en": "Upgrade the Coat first, because it restores fuel faster. Gear levels, coal and fuel reset when the event ends.",
+     "ko": "연료 회복이 빨라지는 외투를 먼저 강화하세요. 장비 레벨, 석탄, 연료는 이벤트가 끝나면 초기화됩니다.",
+     "zh": "先升级外套，它能加快燃料恢复。装备等级、煤炭和燃料会在活动结束时清零。",
+     "ja": "燃料の回復が速くなるコートを先に強化しましょう。装備レベル、石炭、燃料はイベント終了時にリセットされます。",
+     "es": "Mejora primero el abrigo, porque recupera combustible más rápido. El nivel del equipo, el carbón y el combustible se reinician al terminar el evento.",
+     "pt": "Melhore primeiro o casaco, pois ele recupera combustível mais rápido. O nível do equipamento, o carvão e o combustível são zerados no fim do evento.",
+     "tr": "Önce montu yükseltin, çünkü yakıtı daha hızlı yeniler. Ekipman seviyeleri, kömür ve yakıt etkinlik bitince sıfırlanır.",
+     "ar": "طوّر المعطف أولًا لأنه يسرّع استعادة الوقود. تُصفَّر مستويات العتاد والفحم والوقود عند انتهاء الفعالية.",
+     "id": "Tingkatkan mantel dulu karena memulihkan bahan bakar lebih cepat. Level perlengkapan, batu bara, dan bahan bakar direset saat acara berakhir.",
+     "de": "Verbessere zuerst den Mantel, denn er stellt Treibstoff schneller wieder her. Ausrüstungsstufen, Kohle und Treibstoff werden am Event-Ende zurückgesetzt.",
+     "fr": "Améliorez d’abord le manteau, qui régénère le carburant plus vite. Les niveaux d’équipement, le charbon et le carburant sont remis à zéro à la fin.",
+     "it": "Migliora prima il cappotto, perché recupera carburante più in fretta. Livelli dell’equipaggiamento, carbone e carburante si azzerano a fine evento."
+    }
+   ]
+  },
+  "fishing": {
+   "url": "https://wosguru.com/fishing",
+   "checked": "2026-12-26",
+   "summary": [
+    {
+     "en": "Reach 2,000 Fishing Points each day to claim all of that day's milestone rewards.",
+     "ko": "매일 얼음낚시 포인트 2,000점을 달성하면 그날의 단계 보상을 모두 받을 수 있습니다.",
+     "zh": "每天达到2,000冰钓积分，即可领取当天的全部阶段奖励。",
+     "ja": "毎日穴釣りポイント2,000を達成すると、その日の段階報酬をすべて受け取れます。",
+     "es": "Consigue 2.000 puntos de pesca cada día para reclamar todas las recompensas de ese día.",
+     "pt": "Alcance 2.000 pontos de pesca por dia para resgatar todas as recompensas daquele dia.",
+     "tr": "O günün tüm aşama ödüllerini almak için her gün 2.000 balıkçılık puanına ulaşın.",
+     "ar": "اجمع 2,000 نقطة صيد كل يوم للحصول على جميع مكافآت مراحل ذلك اليوم.",
+     "id": "Capai 2.000 poin memancing setiap hari untuk mengambil semua hadiah hari itu.",
+     "de": "Erreiche jeden Tag 2.000 Fischerpunkte, um alle Etappenbelohnungen des Tages zu erhalten.",
+     "fr": "Atteignez 2 000 points de pêche chaque jour pour obtenir toutes les récompenses de palier du jour.",
+     "it": "Raggiungi 2.000 punti pesca ogni giorno per riscuotere tutte le ricompense di quel giorno."
+    },
+    {
+     "en": "If a cast goes badly, pause and retreat. You can start it again, and it costs no bait.",
+     "ko": "낚시가 잘 안 풀리면 일시정지 후 퇴각하세요. 미끼를 쓰지 않고 다시 시작할 수 있습니다.",
+     "zh": "如果这一竿不顺利，请暂停并撤退。可以重新开始，不消耗鱼饵。",
+     "ja": "うまくいかないときは、一時停止して撤退しましょう。エサを消費せずにやり直せます。",
+     "es": "Si un lanzamiento va mal, pausa y retírate. Puedes repetirlo sin gastar cebo.",
+     "pt": "Se um lançamento for mal, pause e recue. Você pode recomeçar sem gastar isca.",
+     "tr": "Bir atış kötü giderse duraklatıp geri çekilin. Yem harcamadan yeniden başlayabilirsiniz.",
+     "ar": "إذا ساءت الرمية، أوقفها مؤقتًا وانسحب. يمكنك البدء من جديد دون استهلاك الطُّعم.",
+     "id": "Jika lemparan berjalan buruk, jeda lalu mundur. Anda bisa mengulang tanpa memakai umpan.",
+     "de": "Läuft ein Wurf schlecht, pausiere und zieh dich zurück. Du kannst neu beginnen, ohne Köder zu verbrauchen.",
+     "fr": "Si un lancer se passe mal, mettez en pause et repliez-vous. Vous pouvez recommencer sans dépenser d’appât.",
+     "it": "Se un lancio va male, metti in pausa e ritirati. Puoi ricominciare senza consumare esche."
+    }
+   ]
+  },
+  "frostfire-mine": {
+   "url": "https://wosguru.com/frostfire-mine",
+   "checked": "2026-12-26",
+   "summary": [
+    {
+     "en": "A 30-minute solo battle on one map. Register for a time slot on the same day. Your troops are never killed.",
+     "ko": "한 지도에서 30분 동안 진행되는 개인전입니다. 당일에 시간대를 신청하세요. 병력은 사망하지 않습니다.",
+     "zh": "在同一张地图上进行30分钟的个人战。请在当天报名一个时段。部队不会阵亡。",
+     "ja": "1つのマップで行う30分間の個人戦です。当日に時間帯を登録しましょう。兵士は死亡しません。",
+     "es": "Batalla individual de 30 minutos en un mismo mapa. Inscríbete en un horario ese mismo día. Tus tropas nunca mueren.",
+     "pt": "Batalha individual de 30 minutos em um só mapa. Inscreva-se em um horário no mesmo dia. Suas tropas nunca morrem.",
+     "tr": "Tek haritada 30 dakikalık bireysel savaş. Aynı gün bir saat dilimine kaydolun. Birlikleriniz ölmez.",
+     "ar": "معركة فردية مدتها 30 دقيقة على خريطة واحدة. سجّل في موعد خلال اليوم نفسه. لا تموت قواتك.",
+     "id": "Pertarungan solo 30 menit di satu peta. Daftar ke satu slot waktu pada hari yang sama. Pasukan tidak akan mati.",
+     "de": "Ein Einzelkampf von 30 Minuten auf einer Karte. Melde dich am selben Tag für ein Zeitfenster an. Deine Truppen sterben nie.",
+     "fr": "Bataille en solo de 30 minutes sur une seule carte. Inscrivez-vous à un créneau le jour même. Vos troupes ne meurent jamais.",
+     "it": "Battaglia individuale di 30 minuti su un’unica mappa. Iscriviti a una fascia oraria il giorno stesso. Le truppe non muoiono mai."
+    },
+    {
+     "en": "Send every free march to the golden Outbursts. They appear 10, 11, 12, 20, 21 and 22 minutes after the start and pay 200 Orichalcum a second.",
+     "ko": "비어 있는 부대를 모두 황금 분출 지점으로 보내세요. 시작 후 10, 11, 12, 20, 21, 22분에 나타나며 초당 오리칼쿰 200을 줍니다.",
+     "zh": "把所有空闲部队派往金色爆发点。它们在开始后第10、11、12、20、21、22分钟出现，每秒产出200山铜。",
+     "ja": "空いている部隊をすべて金色の噴出地点へ送りましょう。開始から10、11、12、20、21、22分後に現れ、毎秒200のオリハルコンを得られます。",
+     "es": "Envía todas las marchas libres a los estallidos dorados. Aparecen a los 10, 11, 12, 20, 21 y 22 minutos y dan 200 de oricalco por segundo.",
+     "pt": "Envie todas as marchas livres às erupções douradas. Elas surgem aos 10, 11, 12, 20, 21 e 22 minutos e rendem 200 de oricalco por segundo.",
+     "tr": "Boştaki tüm birlikleri altın patlamalara gönderin. Başlangıçtan 10, 11, 12, 20, 21 ve 22 dakika sonra çıkar ve saniyede 200 orikalkum verir.",
+     "ar": "أرسل كل القوات المتاحة إلى الانفجارات الذهبية. تظهر بعد 10 و11 و12 و20 و21 و22 دقيقة من البداية وتمنح 200 أوريكالكوم في الثانية.",
+     "id": "Kirim semua pasukan kosong ke ledakan emas. Muncul pada menit 10, 11, 12, 20, 21, dan 22 setelah mulai dan memberi 200 orichalcum per detik.",
+     "de": "Schicke alle freien Märsche zu den goldenen Ausbrüchen. Sie erscheinen 10, 11, 12, 20, 21 und 22 Minuten nach dem Start und geben 200 Orichalkum pro Sekunde.",
+     "fr": "Envoyez toutes les marches libres vers les éruptions dorées. Elles apparaissent 10, 11, 12, 20, 21 et 22 minutes après le début et donnent 200 d’orichalque par seconde.",
+     "it": "Invia tutte le marce libere alle eruzioni dorate. Compaiono 10, 11, 12, 20, 21 e 22 minuti dopo l’inizio e danno 200 di oricalco al secondo."
+    }
+   ]
+  },
+  "canyon-clash": {
+   "url": "https://wosguru.com/canyon-clash",
+   "checked": "2026-12-26",
+   "summary": [
+    {
+     "en": "Three alliances fight for one hour. Every building you hold pays points each minute, so take buildings early.",
+     "ko": "세 연맹이 한 시간 동안 싸웁니다. 점령한 건물은 매분 점수를 주므로 일찍 점령하세요.",
+     "zh": "三个联盟交战一小时。占领的每座建筑每分钟都会产出积分，所以要尽早占领。",
+     "ja": "3つの同盟が1時間戦います。占領した建物は毎分ポイントを生むので、早めに占領しましょう。",
+     "es": "Tres alianzas luchan durante una hora. Cada edificio que controlas da puntos cada minuto, así que tómalos pronto.",
+     "pt": "Três alianças lutam por uma hora. Cada edifício que você controla rende pontos por minuto, então tome-os cedo.",
+     "tr": "Üç ittifak bir saat savaşır. Elinizdeki her bina dakika başına puan verir, bu yüzden binaları erken alın.",
+     "ar": "تتقاتل ثلاثة تحالفات لمدة ساعة. كل مبنى تسيطر عليه يمنح نقاطًا كل دقيقة، لذا سيطر على المباني مبكرًا.",
+     "id": "Tiga aliansi bertarung selama satu jam. Setiap bangunan yang dikuasai memberi poin tiap menit, jadi rebut lebih awal.",
+     "de": "Drei Allianzen kämpfen eine Stunde lang. Jedes gehaltene Gebäude bringt jede Minute Punkte, also nehmt sie früh ein.",
+     "fr": "Trois alliances s’affrontent pendant une heure. Chaque bâtiment tenu rapporte des points par minute : prenez-les tôt.",
+     "it": "Tre alleanze combattono per un’ora. Ogni edificio che controlli dà punti ogni minuto, quindi conquistali presto."
+    },
+    {
+     "en": "Whoever holds the center building when time runs out gets 50,000 bonus points. Your real troops are not lost.",
+     "ko": "시간이 끝날 때 중앙 건물을 차지한 연맹은 보너스 50,000점을 받습니다. 실제 병력은 잃지 않습니다.",
+     "zh": "时间结束时占据中央建筑的一方获得50,000奖励积分。不会损失真实部队。",
+     "ja": "終了時に中央の建物を占領している同盟は、ボーナス50,000ポイントを得ます。実際の兵士は失われません。",
+     "es": "Quien controle el edificio central al acabar el tiempo recibe 50.000 puntos extra. No pierdes tropas reales.",
+     "pt": "Quem controlar o edifício central no fim do tempo ganha 50.000 pontos extras. Você não perde tropas reais.",
+     "tr": "Süre bittiğinde merkez binayı tutan ittifak 50.000 bonus puan alır. Gerçek birliklerinizi kaybetmezsiniz.",
+     "ar": "من يسيطر على المبنى المركزي عند انتهاء الوقت يحصل على 50,000 نقطة إضافية. لا تخسر قواتك الحقيقية.",
+     "id": "Aliansi yang menguasai bangunan tengah saat waktu habis mendapat 50.000 poin bonus. Pasukan asli Anda tidak hilang.",
+     "de": "Wer bei Ablauf der Zeit das Gebäude in der Mitte hält, erhält 50.000 Bonuspunkte. Echte Truppen gehen nicht verloren.",
+     "fr": "L’alliance qui tient le bâtiment central à la fin du temps gagne 50 000 points bonus. Vos vraies troupes ne sont pas perdues.",
+     "it": "Chi controlla l’edificio centrale allo scadere del tempo ottiene 50.000 punti bonus. Le truppe reali non si perdono."
     }
    ]
   }
@@ -3655,7 +3959,21 @@
     "hold",
     "hold",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "Fire Crystal",
+    "ko": "불의 수정",
+    "zh": "火晶",
+    "ja": "火晶",
+    "es": "Crist. Fuego",
+    "pt": "Crist. Fogo",
+    "tr": "Ateş Krist.",
+    "ar": "كريستال ناري",
+    "id": "Kristal Api",
+    "de": "Feuerkrist.",
+    "fr": "Crist. Ard.",
+    "it": "Crist. Fuoco"
+   }
   },
   {
    "id": "rfc",
@@ -3705,7 +4023,21 @@
     "hold",
     "hold",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "FC Shard",
+    "ko": "불수정 조각",
+    "zh": "火晶微粒",
+    "ja": "火晶の欠片",
+    "es": "Frag. FC",
+    "pt": "Frag. FC",
+    "tr": "FC Parçası",
+    "ar": "شظايا FC",
+    "id": "Shard FC",
+    "de": "FC-Splitter",
+    "fr": "Éclat FC",
+    "it": "Framm. FC"
+   }
   },
   {
    "id": "train",
@@ -3730,7 +4062,21 @@
     "hold",
     "best",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "Training",
+    "ko": "훈련 가속",
+    "zh": "训练加速",
+    "ja": "訓練加速",
+    "es": "Entrenam.",
+    "pt": "Treino",
+    "tr": "Eğitim",
+    "ar": "التدريب",
+    "id": "Latihan",
+    "de": "Ausbildung",
+    "fr": "Entraînem.",
+    "it": "Addestram."
+   }
   },
   {
    "id": "build",
@@ -3755,7 +4101,21 @@
     "hold",
     "hold",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "Building",
+    "ko": "건설 가속",
+    "zh": "建筑加速",
+    "ja": "建造加速",
+    "es": "Construcc.",
+    "pt": "Construção",
+    "tr": "İnşaat",
+    "ar": "البناء",
+    "id": "Konstruksi",
+    "de": "Bauen",
+    "fr": "Construct.",
+    "it": "Costruz."
+   }
   },
   {
    "id": "research",
@@ -3780,7 +4140,21 @@
     "hold",
     "hold",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "Research",
+    "ko": "연구 가속",
+    "zh": "科研加速",
+    "ja": "研究加速",
+    "es": "Investig.",
+    "pt": "Pesquisa",
+    "tr": "Araştırma",
+    "ar": "البحث",
+    "id": "Riset",
+    "de": "Forschung",
+    "fr": "Recherche",
+    "it": "Ricerca"
+   }
   },
   {
    "id": "heal",
@@ -3830,7 +4204,21 @@
     "ok",
     "hold",
     "ok"
-   ]
+   ],
+   "short": {
+    "en": "Exp. Learning",
+    "ko": "전문가 학습",
+    "zh": "专家学习",
+    "ja": "専門家学習",
+    "es": "Estudio Exp.",
+    "pt": "Estudo Esp.",
+    "tr": "Uzm. Öğren.",
+    "ar": "تعلم الخبير",
+    "id": "Belajar Ahli",
+    "de": "Exp.-Lernen",
+    "fr": "Étude Exp.",
+    "it": "Studio Esp."
+   }
   },
   {
    "id": "sigil",
@@ -3855,7 +4243,21 @@
     "ok",
     "hold",
     "hold"
-   ]
+   ],
+   "short": {
+    "en": "Exp. Sigil",
+    "ko": "전문가 표식",
+    "zh": "专家印记",
+    "ja": "専門家の印",
+    "es": "Emb. Exp.",
+    "pt": "Sigilo Esp.",
+    "tr": "Uzm. Mührü",
+    "ar": "ختم الخبير",
+    "id": "Segel Ahli",
+    "de": "Exp.-Siegel",
+    "fr": "Embl. Exp.",
+    "it": "Sigillo Esp."
+   }
   },
   {
    "id": "book",
@@ -3880,7 +4282,21 @@
     "ok",
     "hold",
     "hold"
-   ]
+   ],
+   "short": {
+    "en": "📘 Books",
+    "ko": "📘",
+    "zh": "📘",
+    "ja": "📘",
+    "es": "📘 Libros",
+    "pt": "📘 Livros",
+    "tr": "📘 Kitap",
+    "ar": "📘 كتب",
+    "id": "📘 Buku",
+    "de": "📘 Bücher",
+    "fr": "📘 Livres",
+    "it": "📘 Libri"
+   }
   },
   {
    "id": "beast",
@@ -3905,7 +4321,21 @@
     "best",
     "hold",
     "hold"
-   ]
+   ],
+   "short": {
+    "en": "Beasts",
+    "ko": "야수",
+    "zh": "野兽",
+    "ja": "野獣",
+    "es": "Bestias",
+    "pt": "Feras",
+    "tr": "Canavarlar",
+    "ar": "الوحوش",
+    "id": "Beast",
+    "de": "Bestien",
+    "fr": "Bêtes",
+    "it": "Bestie"
+   }
   },
   {
    "id": "gather",
@@ -3945,6 +4375,20 @@
     "de": "Beim State-versus-State zählt das Sammeln, wenn der Marsch zurückkehrt. Schicke Märsche so los, dass sie an Tag 2 zurück sind.",
     "fr": "En State-versus-State, la collecte compte au retour de la marche. Envoyez vos marches pour qu’elles reviennent le Jour 2.",
     "it": "In State-versus-State la raccolta conta quando la marcia torna a casa. Invia le marce in modo che rientrino il Giorno 2."
+   },
+   "short": {
+    "en": "Gathering",
+    "ko": "채집",
+    "zh": "采集",
+    "ja": "採集",
+    "es": "Recolección",
+    "pt": "Coleta",
+    "tr": "Toplama",
+    "ar": "جمع الموارد",
+    "id": "Gathering",
+    "de": "Sammeln",
+    "fr": "Collecte",
+    "it": "Raccolta"
    }
   },
   {
@@ -3970,7 +4414,21 @@
     "ok",
     "hold",
     "best"
-   ]
+   ],
+   "short": {
+    "en": "Pet Advance",
+    "ko": "펫 승급",
+    "zh": "宠物进阶",
+    "ja": "ペット突破",
+    "es": "Mascotas",
+    "pt": "Mascotes",
+    "tr": "Evcil Hayv.",
+    "ar": "الحيوانات",
+    "id": "Hewan",
+    "de": "Haustiere",
+    "fr": "Familiers",
+    "it": "Animali"
+   }
   },
   {
    "id": "charm",
@@ -3995,7 +4453,21 @@
     "ok",
     "best",
     "hold"
-   ]
+   ],
+   "short": {
+    "en": "Chief Charm",
+    "ko": "영주 보석",
+    "zh": "领主宝石",
+    "ja": "領主宝石",
+    "es": "Amuletos",
+    "pt": "Amuletos",
+    "tr": "Tılsımlar",
+    "ar": "التمائم",
+    "id": "Charm",
+    "de": "Talismane",
+    "fr": "Charmes",
+    "it": "Talismani"
+   }
   },
   {
    "id": "cgear",
@@ -4020,7 +4492,21 @@
     "hold",
     "hold",
     "best"
-   ]
+   ],
+   "short": {
+    "en": "Chief Gear",
+    "ko": "영주 장비",
+    "zh": "领主装备",
+    "ja": "領主装備",
+    "es": "Eq. de Jefe",
+    "pt": "Eq. de Chefe",
+    "tr": "Şef Ekip.",
+    "ar": "عتاد الحاكم",
+    "id": "Gear Chief",
+    "de": "Anf.-Ausr.",
+    "fr": "Équip. Chef",
+    "it": "Equip. Capo"
+   }
   },
   {
    "id": "shard",
@@ -4045,7 +4531,21 @@
     "ok",
     "hold",
     "hold"
-   ]
+   ],
+   "short": {
+    "en": "Hero Shard",
+    "ko": "영웅 조각",
+    "zh": "英雄碎片",
+    "ja": "英雄の欠片",
+    "es": "Frag. Héroe",
+    "pt": "Frag. Herói",
+    "tr": "Kahr. Parça",
+    "ar": "شظايا البطل",
+    "id": "Shard Hero",
+    "de": "Heldensplit.",
+    "fr": "Éclat Héros",
+    "it": "Framm. Eroe"
+   }
   },
   {
    "id": "widget",
@@ -4070,7 +4570,21 @@
     "hold",
     "ok",
     "best"
-   ]
+   ],
+   "short": {
+    "en": "Widget",
+    "ko": "전용 장비",
+    "zh": "专属装备",
+    "ja": "専用装備",
+    "es": "Widget",
+    "pt": "Widget",
+    "tr": "Widget",
+    "ar": "Widget",
+    "id": "Widget",
+    "de": "Widget",
+    "fr": "Widget",
+    "it": "Widget"
+   }
   },
   {
    "id": "mithril",
@@ -4095,7 +4609,21 @@
     "hold",
     "ok",
     "best"
-   ]
+   ],
+   "short": {
+    "en": "Mithril",
+    "ko": "미스릴",
+    "zh": "秘银",
+    "ja": "ミスリル",
+    "es": "Mithril",
+    "pt": "Mithril",
+    "tr": "Mitril",
+    "ar": "ميثريل",
+    "id": "Mithril",
+    "de": "Mithril",
+    "fr": "Mithril",
+    "it": "Mithril"
+   }
   },
   {
    "id": "essence",
@@ -4120,7 +4648,21 @@
     "hold",
     "ok",
     "best"
-   ]
+   ],
+   "short": {
+    "en": "Essence",
+    "ko": "에너지석",
+    "zh": "能源石",
+    "ja": "エナジー源石",
+    "es": "Esencia",
+    "pt": "Essência",
+    "tr": "Öz Taşı",
+    "ar": "حجر الجوهر",
+    "id": "Batu Esensi",
+    "de": "Essenzstein",
+    "fr": "Essence",
+    "it": "Essenza"
+   }
   },
   {
    "id": "akey",

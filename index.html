@@ -3749,8 +3749,14 @@
 
     const svs = RUNS.find(r => r.id === 'svsprep' && r.end >= first && r.start <= first + 7 * DAY);
     if (svs) {
-      const plan = svs.ev.stages.map((_, i) => `${tx('days')[i]} (${shortDay(svs.start + i * DAY, true)}): ${DATA.rows.filter(r => r.svs && r.svs[i] === 'best').map(r => loc(r.name)).join(', ')}`);
-      messages.push({ title: loc(svs.ev.name), text: chatMessage(`🔥 ${loc(svs.ev.name)} (UTC)`, [{ title: `⭐ ${t('legBest')}`, lines: true, items: plan }]) });
+      /* One resource per row. A row's marks hold no spaces, so the game's chat moves each row to a new line by itself.
+         Real line breaks would run out: the game keeps only 10. */
+      const mark = { best: '✅', ok: '🆗', hold: '🚫' };
+      const rows = [...DATA.rows, ...svs.ev.chat.extra].filter(r => r.short && r.svs)
+        .sort((a, b) => a.svs.indexOf('best') - b.svs.indexOf('best'))
+        .map(r => `${r.svs.map(s => `${mark[s]}｜`).join('')}${loc(r.short)}`);
+      const top = `👑${loc(svs.ev.chat.title)} ${shortDay(svs.start, true)}👑\n${[...'１２３４５'].map(n => `${n}｜`).join('')}\n`;
+      messages.push({ title: loc(svs.ev.name), text: top + rows.join(' '), preview: top + rows.join('\n') });
     }
     messages.push(TOOL_MESSAGE[currentLang] || TOOL_MESSAGE.en);
     return messages;
@@ -3771,7 +3777,10 @@
         </div>
         <pre class="chat-pre"></pre>
       `;
-      card.querySelector('.chat-pre').textContent = msg.text;
+      const pre = card.querySelector('.chat-pre');
+      pre.textContent = msg.preview || msg.text;
+      pre.dataset.copy = msg.text;
+      if (msg.preview) pre.dir = 'ltr';
       const btn = document.createElement('button');
       btn.className = 'btn btn-green';
       btn.textContent = t('copyBtn');

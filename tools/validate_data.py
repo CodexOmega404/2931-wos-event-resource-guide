@@ -36,6 +36,15 @@ def check_text(where, value, compare_numbers=False):
             errors.append(f'{where}: numbers differ in {lang}: {numbers(words)} vs {numbers(value["en"])}')
 
 
+def check_short(where, value):
+    """A name that has to fit beside the five day marks in the game's chat."""
+    check_text(where, value)
+    for lang, words in value.items():
+        width = sum(2 if ord(c) > 0x2E80 else 1 for c in words)
+        if width > 13:
+            errors.append(f'{where}: {lang} is too wide for the chat ({width} of 13)')
+
+
 def check_run(where, start, end):
     try:
         if dt.date.fromisoformat(start) > dt.date.fromisoformat(end):
@@ -69,6 +78,8 @@ def main():
         check_text(f'row {name}', row['name'])
         if 'tip' in row:
             check_text(f'row {name} tip', row['tip'])
+        if 'short' in row:
+            check_short(f'row {name} short name', row['short'])
         if ('svs' in row) == ('event' in row):
             errors.append(f'row {name}: needs either svs or event')
         if 'svs' in row and (len(row['svs']) != 5 or set(row['svs']) - {'best', 'ok', 'hold'}):
@@ -96,6 +107,8 @@ def main():
         stages = event.get('stages', [])
         for i, stage in enumerate(stages):
             check_text(f'event {name} stage {i + 1}', stage)
+        for i, extra in enumerate(event.get('chat', {}).get('extra', [])):
+            check_short(f'event {name} chat row {i + 1}', extra['short'])
         for score in event.get('scoring', []):
             if score['action'] not in actions:
                 errors.append(f'event {name}: unknown action {score["action"]}')

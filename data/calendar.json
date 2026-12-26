@@ -1,7 +1,7 @@
 {
  "state": "2931",
  "source": "https://wosguru.com/events",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "weeks": [
   "2026-12-21",
   "2026-12-28",
@@ -9,6 +9,12 @@
   "2027-01-11"
  ],
  "runs": [
+  {
+   "id": "mercenary",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "title": "Mercenary Prestige"
+  },
   {
    "id": "ac-signup",
    "start": "2026-12-21",
@@ -18,6 +24,18 @@
    "id": "mobilization",
    "start": "2026-12-21",
    "end": "2026-12-26"
+  },
+  {
+   "id": "fishing",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "title": "Fishing Tournament"
+  },
+  {
+   "id": "snowbusters",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "title": "Snowbusters"
   },
   {
    "id": "fortress",
@@ -50,9 +68,27 @@
    "end": "2026-12-26"
   },
   {
+   "id": "mias-fortune-hut",
+   "start": "2026-12-25",
+   "end": "2026-12-26",
+   "title": "Mia's Fortune Hut, Some states"
+  },
+  {
    "id": "canyon",
    "start": "2026-12-26",
    "end": "2026-12-26"
+  },
+  {
+   "id": "mercenary",
+   "start": "2026-12-26",
+   "end": "2026-12-28",
+   "title": "Mercenary Prestige"
+  },
+  {
+   "id": "state-of-power",
+   "start": "2026-12-26",
+   "end": "2027-01-04",
+   "title": "State of Power"
   },
   {
    "id": "foundry",
@@ -83,6 +119,12 @@
    "id": "expedition-arena",
    "start": "2026-12-28",
    "end": "2027-01-03"
+  },
+  {
+   "id": "frostfire-mine",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "title": "Frostfire Mine"
   },
   {
    "id": "crazyjoe",
@@ -192,11 +234,13 @@
   }
  ],
  "guideHashes": {
-  "/alliance-championship": "17756d008c99ffb6",
-  "/alliance-mobilization": "6d558e2b8039699e",
-  "/facilities-fortresses": "a3534af7bf7cce62",
-  "/frostdragon-tyrant": "78f3bd366ecc7e80",
-  "/svs": "bb6fe176074df969",
-  "/winter-festivities": "bf752eb227241781"
+  "/alliance-championship": "af7c73575fd137c1",
+  "/alliance-mobilization": "500ae1e2187b87f7",
+  "/facilities-fortresses": "d1c7b056069895f0",
+  "/frostdragon-tyrant": "fe0d1187e1470a68",
+  "/svs": "95ffdae1df0bf609",
+  "/winter-festivities": "76e9adcee728ca48",
+  "/alliance-showdown": "e233b8ed874f6be4",
+  "/king-of-icefield": "d2727d238f002eb2"
  }
 }
