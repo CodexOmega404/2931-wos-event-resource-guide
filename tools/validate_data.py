@@ -76,6 +76,8 @@ def main():
             errors.append(f'action {name}: unknown row {action["row"]}')
     for name, row in rows.items():
         check_text(f'row {name}', row['name'])
+        if 'image' in row and not (DATA.parent / row['image']).is_file():
+            errors.append(f'row {name}: no picture at {row["image"]}')
         if 'tip' in row:
             check_text(f'row {name} tip', row['tip'])
         if 'short' in row:

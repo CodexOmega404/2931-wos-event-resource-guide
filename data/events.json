@@ -4181,6 +4181,7 @@
    "id": "fc",
    "gameIcon": "E010",
    "icon": "🔥",
+   "image": "images/fire-crystal.png",
    "name": {
     "en": "Fire Crystal",
     "ko": "불의 수정",
@@ -4220,6 +4221,7 @@
   {
    "id": "rfc",
    "icon": "💎",
+   "image": "images/refined-fire-crystal.png",
    "name": {
     "en": "Refined Fire Crystal",
     "ko": "제련된 불의 수정",
@@ -4245,6 +4247,7 @@
   {
    "id": "fcs",
    "icon": "✨",
+   "image": "images/fire-crystal-shard.png",
    "name": {
     "en": "Fire Crystal Shard",
     "ko": "불의 수정 조각",
@@ -4560,6 +4563,7 @@
   {
    "id": "beast",
    "icon": "🔋",
+   "image": "images/chief-stamina.png",
    "name": {
     "en": "Chief Stamina (Beast / Polar Terror)",
     "ko": "영주 스태미나 (야수 / 빙원 괴수)",
@@ -4786,6 +4790,7 @@
    "id": "shard",
    "gameIcon": "E019",
    "icon": "🧩",
+   "image": "images/hero-shard.png",
    "name": {
     "en": "Hero - Shard",
     "ko": "영웅 조각",
@@ -4825,6 +4830,7 @@
   {
    "id": "widget",
    "icon": "⚙️",
+   "image": "images/hero-widget.png",
    "name": {
     "en": "Hero Widget",
     "ko": "전용 장비 부속품",
@@ -4864,6 +4870,7 @@
   {
    "id": "mithril",
    "icon": "🪨",
+   "image": "images/mithril.png",
    "name": {
     "en": "Hero - Mithril",
     "ko": "미스릴",
@@ -4904,6 +4911,7 @@
    "id": "essence",
    "gameIcon": "E016",
    "icon": "💠",
+   "image": "images/essence-stones.png",
    "name": {
     "en": "Hero - Essence Stones",
     "ko": "마스터리 에너지석",
