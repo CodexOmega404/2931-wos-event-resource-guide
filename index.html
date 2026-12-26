@@ -4186,23 +4186,25 @@
       <g data-g="body" data-p="52 95"><g data-g="rump" data-p="32 88"><path d="M30 84 L17 93 L36 94Z" fill="#3B5874"/></g>
       <path d="M56 17 C78 17 91 29 91 47 C91 56 89 62 89 70 C89 86 75 93 56 93 C37 93 24 86 24 70 C24 62 21 56 21 47 C21 29 34 17 56 17Z" fill="#4A6C8C"/>
       <path d="M38 74 C38 62 46 56 59 56 C74 56 81 63 81 73 C80 84 71 89 59 89 C46 89 38 84 38 74Z" fill="#FBF7EC" stroke="none"/>
-      <g data-g="wingA" data-p="35 61"><path d="M30 60 C22 66 18 76 21 85 C31 84 38 76 39 65" fill="#3B5874"/></g>
-      <g data-g="wingB" data-p="83 70"><path d="M83 76 Q98 73 102 60 Q91 57 81 66Z" fill="#3B5874"/></g>
+      <g data-g="wingA" data-p="33 57"><path d="M29 54 C21 61 15 73 17 84 C18 88 23 87 26 83 C32 76 36 68 36 60" fill="#3B5874"/></g>
+      <g data-g="wingB" data-p="80 57"><path d="M84 54 C92 61 97 73 95 84 C94 88 89 87 86 83 C80 76 77 68 77 60" fill="#3B5874"/></g>
       <g data-g="head" data-p="57 56"><path d="M36 44 C35 31 48 27 59 34 C68 27 83 31 82 44 C81 56 72 60 59 60 C46 60 37 56 36 44Z" fill="#FBF7EC" stroke="none"/>
         <g class="m-ey" data-g="eyes" data-p="60 42" stroke="none"><ellipse cx="49" cy="42" rx="4" ry="5" fill="#1F1D1A"/><ellipse cx="72" cy="42" rx="4" ry="5" fill="#1F1D1A"/><circle cx="50.4" cy="40.2" r="1.5" fill="#FFF"/><circle cx="73.4" cy="40.2" r="1.5" fill="#FFF"/></g>
         <path d="M54 50 Q61 61 69 50Z" fill="#B8485C" stroke="#8A5208" stroke-width="2"/><path d="M52 49 Q61 41 71 49 Q61 54 52 49Z" fill="#F2A33C" stroke="#8A5208" stroke-width="2.2"/>
         <g fill="#F2A7A0" stroke="none"><ellipse cx="43" cy="51" rx="4" ry="2.6"/><ellipse cx="78" cy="51" rx="3.4" ry="2.4"/></g>
         <path d="M31 21 Q30 3 42 2 Q58 -2 73 3 Q81 5 81 21Z" fill="#F0B94A" stroke="#8A5208"/>
         <path d="M30 17 Q56 10 82 17 Q88 25 98 31 Q90 36 78 30 Q56 23 36 31 Q22 38 14 33 Q25 26 30 17Z" fill="#E8794A" stroke="#8A3B18"/>
-        <path d="M57 3 V12 M53 5.5 L61 9.7 M61 5.5 L53 9.7" stroke="#FFF" stroke-width="2"/><path d="M25 30 Q56 16 88 29" fill="none" stroke="#FFD9B8" stroke-width="1.6" stroke-dasharray="3 4"/></g></g>
-      <g data-g="snow" data-p="86 90"><circle cx="100" cy="92" r="4" fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"/><circle cx="107" cy="86" r="3" fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"/><circle cx="106" cy="94" r="2.4" fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"/></g>`,
+        <path d="M57 3 V12 M53 5.5 L61 9.7 M61 5.5 L53 9.7" stroke="#FFF" stroke-width="2"/><path d="M25 30 Q56 16 88 29" fill="none" stroke="#FFD9B8" stroke-width="1.6" stroke-dasharray="3 4"/></g></g>`,
       pose(s, part, reach, c) {
         ['footA', 'footB'].forEach(name => {
           const f = footAt(this, s, name);
           Object.assign(part(name), { x: f.x, y: -5 * f.up, r: 16 * f.up });
         });
-        part('wingA').r = 8 + 9 * Math.sin(c + 0.6) * s.walk + 2 * wave(s.t, 2) * (1 - s.walk) + 40 * s.air;
-        part('wingB').r = -6 + 9 * Math.sin(c) * s.walk + 7 * wave(s.t, 3.4) * (1 - s.walk) * (1 - s.act) - 40 * s.air;
+        /* Flippers hang from the shoulders, held a little out for balance, and swing by turns */
+        const flap = 6 * wave(s.t, 26) * s.air;
+        const out = 5 + 1.5 * wave(s.t, 1.8) * (1 - s.walk) + 7 * s.walk + 38 * s.air;
+        part('wingA').r = out + 7 * Math.sin(c) * s.walk + flap;
+        part('wingB').r = -out + 7 * Math.sin(c) * s.walk - flap;
         part('rump').r = 7 * Math.sin(c) * s.walk;
         /* Down on the belly, a slide, and back up */
         const down = glide(s.trick / 0.45) * (1 - glide((s.trick - 1.8) / 0.5)) * (s.trick ? 1 : 0);
@@ -4211,9 +4213,8 @@
         root.x += -27 * down + 9 * (glide((s.trick - 0.3) / 1.4) - 0.5) * down;
         root.y += -30 * down - 4 * bump(down, 0, 1);
         part('head').r -= 20 * down;
-        part('wingB').r -= 62 * down;
-        part('wingA').r += 24 * down;
-        Object.assign(part('snow'), { o: 0 });
+        part('wingB').r += 36 * down;
+        part('wingA').r -= 6 * down;
       } },
     { id: 'raven', gait: 'bird', travel: 'fly', line: '#10131D', stride: 15, lift: 7, bob: 1, legs: {
       a: { hip: [44, 78], x: 43, len: 10, w: 4, fill: '#4A4F5E', bend: 1, at: 0, foot: 0, toe: 7, heel: 5, air: [-16, -12] },
@@ -4243,32 +4244,30 @@
         part('fold').r = -7 * caw;
         flapWings(s, part, 'fold', ['wing', 1], ['wingFar', 0.8]);
       } },
-    { id: 'dragon', gait: 'two', travel: 'fly', line: '#1F4F7A', stride: 13, lift: 6, bob: 1.6, legs: {
-      far: { hip: [47, 82], x: 46, len: 6, w: 11, fill: '#6DB6E6', bend: -1, at: 0.5, toe: 5, air: [-10, -2] },
-      near: { hip: [63, 82], x: 63, len: 6, w: 11, fill: '#83C9F4', bend: -1, at: 0, toe: 6, air: [-12, -1] } },
-      tail: { p: [[38, 76], [28, 84], [17, 83], [12, 74]], w: 8, fill: '#83C9F4', swing: 7 }, svg: `
-      <g data-g="body" data-p="54 92"><g data-g="wing" data-p="38 62"><path d="M40 56 C36 36 22 26 6 26 L12 38 L5 46 L17 52 L16 61 L36 66Z" fill="#CFEBFF"/></g>
-      <g data-g="fold" data-p="38 64"><path d="M38 58 L16 42 L18 54 L10 58 L22 66 L36 70Z" fill="#CFEBFF"/></g></g>
-      {o:tail}{f:tail}<g data-g="tip" data-p="13 74"><path d="M14 78 L2 76 L8 62 L20 70Z" fill="#CFEBFF"/></g>
-      {x:far}{o:near}
-      <g data-g="body" data-p="54 92"><path d="M30 76 C30 58 42 52 54 52 C70 52 76 62 76 74 C76 88 66 93 52 93 C38 93 30 88 30 76Z" fill="#83C9F4"/>
-      <path d="M48 74 C48 62 56 58 64 60 C72 62 74 70 73 77 C72 87 66 91 58 91 C50 90 48 84 48 74Z" fill="#F2FAFF" stroke="none"/><path d="M50 70 H73 M50 79 H72" stroke="#A8D4EE" stroke-width="2.2"/></g>
-      {f:near}
-      <g data-g="head" data-p="54 56"><path d="M42 18 L32 2 L52 10Z M70 12 L80 0 L82 18Z" fill="#FFF1CF"/>
+    { id: 'dragon', gait: 'four', travel: 'fly', line: '#1F4F7A', stride: 16, lift: 6, bob: 1.7, legs: fourLegs([26, 74], [59, 75], 10, 8.6, 10, '#83C9F4', '#6DB6E6'),
+      tail: { p: [[20, 72], [10, 74], [2, 68], [1, 57]], w: 8, fill: '#83C9F4', swing: 7 }, svg: `
+      {o:tail}{f:tail}<g data-g="tip" data-p="13 72"><path d="M5 74 L12 57 L22 73 L13 70Z" fill="#CFEBFF"/></g>
+      {x:hindFar}{x:foreFar}{o:hind}{o:fore}
+      <g data-g="body" data-p="48 74"><path d="M17 64 L15 53 L26 57 L29 48 L38 55Z" fill="#CFEBFF"/>
+      <path d="M15 72 Q15 56 35 55 H68 Q80 58 78 74 Q76 87 60 87 H30 Q15 87 15 72Z" fill="#83C9F4"/><path d="M64 58 Q77 60 76.5 73 Q75 84 63 85.3 Q55 72 64 58Z" fill="#F2FAFF" stroke="none"/><path d="M61 68 H76 M61.5 76 H75" stroke="#A8D4EE" stroke-width="2.2"/></g>
+      {f:hind}{f:fore}
+      <g data-g="body" data-p="48 74"><g data-g="wing" data-p="45 60"><path d="M48 54 C44 34 30 22 10 20 L17 32 L9 40 L22 46 L20 56 L39 66 Q51 65 48 54Z" fill="#CFEBFF"/></g>
+      <g data-g="fold" data-p="45 62"><path d="M46 57 L20 38 L23 50 L13 53 L27 61 L25 68 L40 68 Q51 66 46 57Z" fill="#CFEBFF"/><path d="M42 61 L24 50" fill="none" stroke="#7FB9DD" stroke-width="2.2"/></g></g>
+      <g data-g="head" data-p="60 60"><g transform="translate(12.4 6.7) scale(0.88)"><path d="M42 18 L32 2 L52 10Z M70 12 L80 0 L82 18Z" fill="#FFF1CF"/>
         <path d="M30 26 L20 22 L28 36 L19 38 L30 46" fill="#CFEBFF"/>
         <path d="M28 34 C28 14 44 8 58 8 C76 8 84 20 84 30 C94 32 96 40 92 47 C88 56 74 58 58 58 C40 58 28 52 28 34Z" fill="#83C9F4"/>
         <g class="m-ey" data-g="eyes" data-p="60 32" stroke="none"><ellipse cx="52" cy="32" rx="7" ry="8.5" fill="#FFF"/><ellipse cx="76" cy="31" rx="6" ry="8" fill="#FFF"/><ellipse cx="54" cy="33" rx="4.6" ry="6" fill="#17324C"/><ellipse cx="77.5" cy="32" rx="4" ry="5.8" fill="#17324C"/><circle cx="55.5" cy="30" r="1.7" fill="#FFF"/><circle cx="79" cy="29" r="1.6" fill="#FFF"/></g>
         <path d="M60 48 Q74 54 88 45" fill="none" stroke-width="2.6"/><g fill="#1F4F7A" stroke="none"><circle cx="84" cy="39" r="1.5"/><circle cx="90" cy="39" r="1.5"/></g>
-        <ellipse cx="44" cy="45" rx="4.5" ry="3" fill="#F7A9B5" stroke="none"/></g>
-      <g data-g="puff" data-p="92 50"><g fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"><circle cx="99" cy="56" r="6"/><circle cx="107" cy="50" r="8"/><circle cx="110" cy="62" r="6"/></g></g>`,
+        <ellipse cx="44" cy="45" rx="4.5" ry="3" fill="#F7A9B5" stroke="none"/></g></g>
+      <g data-g="puff" data-p="94 50"><g fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"><circle cx="99" cy="56" r="6"/><circle cx="107" cy="50" r="8"/><circle cx="110" cy="62" r="6"/></g></g>`,
       pose(s, part) {
         const blow = glide((s.trick - 0.55) / 1.1);
         const breath = bump(s.trick, 0, 0.6);
         part('head').r += -9 * breath + 5 * bump(s.trick, 0.5, 1.7);
-        part('body').sx *= 1 + 0.05 * breath;
-        Object.assign(part('puff'), { x: -8 + 16 * blow, y: -5 * blow, sx: 0.3 + 0.9 * blow, sy: 0.3 + 0.9 * blow, o: bump(blow, 0, 1) });
+        part('body').sy *= 1 + 0.04 * breath;
+        Object.assign(part('puff'), { x: -6 + 16 * blow, y: -5 * blow, sx: 0.3 + 0.9 * blow, sy: 0.3 + 0.9 * blow, o: bump(blow, 0, 1) });
         flapWings(s, part, 'fold', ['wing', 1]);
-        part('fold').r += 5 * wave(s.t, 2.2);
+        part('fold').r += 4 * wave(s.t, 2.2) + 3 * Math.sin(s.step * 12.57) * s.walk;
       } },
     { id: 'lion', gait: 'four', travel: 'leap', line: '#66758C', stride: 17, lift: 6, bob: 1.8, legs: fourLegs([27, 73], [58, 74], 9, 9, 10, '#FFF', '#E3EAF2'),
       tail: { p: [[21, 66], [12, 63], [7, 54], [8, 44]], w: 4, fill: '#FFF', swing: 8 }, svg: `
@@ -4501,18 +4500,17 @@
         <path d="M78 55 L94 65" stroke="#7A5A1E" stroke-width="6"/><path d="M78 55 L94 65" stroke="#E8B84A" stroke-width="2.6"/><path d="M85 62 L80 71" stroke="#6B3F2A" stroke-width="4.6"/>
         <path d="M86 55 V65 M81.7 57.5 L90.3 62.5 M90.3 57.5 L81.7 62.5" stroke="#FFF" stroke-width="1.6"/><path d="M65 60 Q72 72 81 68" fill="none" stroke-width="11"/><path d="M65 60 Q72 72 81 68" fill="none" stroke="#D9E2EC" stroke-width="6"/><circle cx="82" cy="67" r="4.2" fill="#F2C9A4" stroke-width="2.4"/></g>
       <path d="M36 54 Q54 66 76 54" fill="none" stroke-width="11"/><path d="M36 54 Q54 66 76 54" fill="none" stroke="#FFF6E6" stroke-width="6"/></g>
-      <g data-g="head" data-p="56 54"><path d="M31 30 L6 26 Q14 42 33 42Z" fill="#F2C9A4"/><path d="M27 33 L15 31" stroke="#D89A78" stroke-width="2.2"/>
+      <g data-g="head" data-p="56 54"><g data-g="hair" data-p="40 34"><path d="M40 14 C27 18 22 32 24 44 C25 51 21 54 19 56 C25 60 31 58 33 55 C34 60 40 62 45 57 L48 40Z" fill="#E3BC5C" stroke="#8A6320"/><path d="M29 38 C28 46 30 51 33 55" fill="none" stroke="#8A6320" stroke-width="2.2"/></g><path d="M31 30 L6 26 Q14 42 33 42Z" fill="#F2C9A4"/><path d="M27 33 L15 31" stroke="#D89A78" stroke-width="2.2"/>
         <path d="M30 32 C30 15 42 9 57 9 C73 9 84 17 84 33 C84 47 73 54 58 54 C42 54 30 47 30 32Z" fill="#F2C9A4"/>
         <path d="M29 38 C22 14 40 1 58 2 C78 3 88 14 86 31 C80 28 74 22 71 15 C66 24 52 29 40 27 C38 32 36 38 29 38Z" fill="#F3D27A" stroke="#8A6320"/>
-        <path d="M44 9 Q56 5 66 9 M36 19 Q38 13 43 11" fill="none" stroke="#FFF0BE" stroke-width="2.8"/>
+        <path d="M42 7 C36 1 30 2 27 6 C32 7 34 10 35 13 M84 22 C90 24 92 29 90 34 C86 33 84 31 82 27" fill="#F3D27A" stroke="#8A6320"/><path d="M44 9 Q56 5 66 9 M36 19 Q38 13 43 11" fill="none" stroke="#FFF0BE" stroke-width="2.8"/>
         <path d="M35 21 Q58 28 85 17" fill="none" stroke="#5F7389" stroke-width="4.4"/><path d="M35 21 Q58 28 85 17" fill="none" stroke="#E3ECF4" stroke-width="1.8"/><path d="M66 18 L70 23 L66 28 L62 23Z" fill="#6FD3C8" stroke="#1F6F68" stroke-width="1.8"/>
         <g class="m-ey" data-g="eyes" data-p="60 37" stroke="none"><ellipse cx="54" cy="37" rx="3.9" ry="4.9" fill="#6A4A8C"/><ellipse cx="74" cy="37" rx="3.9" ry="4.9" fill="#6A4A8C"/><circle cx="55.4" cy="35.2" r="1.5" fill="#FFF"/><circle cx="75.4" cy="35.2" r="1.5" fill="#FFF"/></g>
-        <path d="M60 46 Q66 50 71 45" fill="none" stroke-width="2.4"/><g fill="#EBA08A" stroke="none"><ellipse cx="46" cy="44" rx="4" ry="2.6"/><ellipse cx="79" cy="44" rx="2.8" ry="2.2"/></g>
-        <g data-g="braid" data-p="35 40"><path d="M33 38 Q23 44 27 53 Q19 59 25 67 Q19 73 24 83 Q33 78 32 69 Q38 62 33 55 Q39 47 38 40Z" fill="#F3D27A" stroke="#8A6320"/><path d="M27 53 L33 55 M25 67 L32 69" stroke="#8A6320" stroke-width="2.2"/><path d="M23 73 H33" stroke="#1F8A94" stroke-width="4"/></g></g>
+        <path d="M60 46 Q66 50 71 45" fill="none" stroke-width="2.4"/><g fill="#EBA08A" stroke="none"><ellipse cx="46" cy="44" rx="4" ry="2.6"/><ellipse cx="79" cy="44" rx="2.8" ry="2.2"/></g></g>
       <g data-g="trail" data-p="80 40"><g fill="none" stroke="#4AA8DB" stroke-width="2.2"><path d="M72 4 Q100 4 110 34" stroke="#A9DDF5" stroke-width="4"/><path d="M82 -10 V0 M77.7 -7.5 L86.3 -2.5 M86.3 -7.5 L77.7 -2.5 M104 0 V10 M99.7 2.5 L108.3 7.5 M108.3 2.5 L99.7 7.5 M113 44 V54 M108.7 46.5 L117.3 51.5 M117.3 46.5 L108.7 51.5"/></g></g>`,
       pose(s, part, reach, c) {
         part('cloak').r = 5 * Math.sin(2 * c - 1) * s.walk + 7 * s.walk + 1.6 * wave(s.t, 1.6) + 22 * s.air;
-        part('braid').r = 7 * Math.sin(c - 0.8) * s.walk + 4 * s.walk + 2 * wave(s.t, 1.5) + 20 * s.air;
+        part('hair').r = 3.5 * Math.sin(2 * c - 0.8) * s.walk + 3 * s.walk + 1.2 * wave(s.t, 1.5) + 12 * s.air;
         /* Winds up, sweeps down, and brings the sword back to rest */
         const wind = glide(s.trick / 0.45) * (1 - glide((s.trick - 0.55) / 0.3));
         const sweep = glide((s.trick - 0.55) / 0.3) * (1 - glide((s.trick - 1.5) / 0.6));
@@ -4589,6 +4587,7 @@
       } },
     { id: 'ghostbees', trickFor: 4.4, gait: 'float', travel: 'fly', line: '#3A3048', stride: 60, bob: 0, svg: `
       <g transform="translate(-6 0)"><g data-g="beeOne" data-p="56 50">
+      <g data-g="wingsOne" data-p="56 64"><path d="M40 62 C26 52 6 54 5 65 C5 76 26 77 40 68Z M72 62 C86 52 106 54 107 65 C107 76 86 77 72 68Z" fill="#D5F1F7" stroke="#5C93A8"/></g>
       <g data-g="tailOne" data-p="56 50"><path d="M50 88 L56 103 L62 88Z" fill="#3A3048"/><ellipse cx="56" cy="65" rx="27" ry="26" fill="#F9BC35"/><path d="M29.4 69 Q56 79 82.6 69 L79.7 77.5 Q56 88 32.3 77.5Z M39 85.2 Q56 91 73 85.2 A27 26 0 0 1 39 85.2Z" fill="#3A3048" stroke="none"/></g>
       <g data-g="feelOne" data-p="56 16"><path d="M48 14 C48 3 41 -3 33 0 M64 14 C64 3 71 -3 79 0" fill="none" stroke-width="4"/><circle cx="32.5" cy="1.5" r="3" fill="#3A3048"/><circle cx="79.5" cy="1.5" r="3" fill="#3A3048"/></g>
       <g data-g="armAOne" data-p="34 48"><path d="M36 41 C27 40 25 27 16 25 C7 24 5 34 12 37 C17 39 18 52 35 54" fill="#FFF"/></g><g data-g="armBOne" data-p="78 48"><path d="M76 41 C85 40 87 27 96 25 C105 24 107 34 100 37 C95 39 94 52 77 54" fill="#FFF"/></g>
@@ -4596,6 +4595,7 @@
       <g class="m-ey" data-g="eyesOne" data-p="57 33" stroke="none"><ellipse cx="48" cy="33" rx="6" ry="7.4" fill="#2A2233"/><ellipse cx="67" cy="33" rx="6" ry="7.4" fill="#2A2233"/><circle cx="49.4" cy="30" r="2.2" fill="#FFF"/><circle cx="68.4" cy="30" r="2.2" fill="#FFF"/></g>
       <g data-g="mouthOne" data-p="57.5 46"><ellipse cx="57.5" cy="46" rx="3.2" ry="4" fill="#2A2233" stroke="none"/></g><g fill="#F7B3BF" stroke="none"><ellipse cx="40" cy="43" rx="3.6" ry="2.4"/><ellipse cx="75" cy="43" rx="3.6" ry="2.4"/></g>
       <g data-g="booOne" data-p="56 4"><path d="M56 -8 V-20 M38 -8 L30 -18 M74 -8 L82 -18" fill="none" stroke="#E0912B" stroke-width="5"/></g></g></g><g transform="translate(-6 0)"><g data-g="beeTwo" data-p="56 50">
+      <g data-g="wingsTwo" data-p="56 64"><path d="M40 62 C26 52 6 54 5 65 C5 76 26 77 40 68Z M72 62 C86 52 106 54 107 65 C107 76 86 77 72 68Z" fill="#D5F1F7" stroke="#5C93A8"/></g>
       <g data-g="tailTwo" data-p="56 50"><path d="M50 88 L56 103 L62 88Z" fill="#3A3048"/><ellipse cx="56" cy="65" rx="27" ry="26" fill="#F9BC35"/><path d="M29.4 69 Q56 79 82.6 69 L79.7 77.5 Q56 88 32.3 77.5Z M39 85.2 Q56 91 73 85.2 A27 26 0 0 1 39 85.2Z" fill="#3A3048" stroke="none"/></g>
       <g data-g="feelTwo" data-p="56 16"><path d="M48 14 C48 3 41 -3 33 0 M64 14 C64 3 71 -3 79 0" fill="none" stroke-width="4"/><circle cx="32.5" cy="1.5" r="3" fill="#3A3048"/><circle cx="79.5" cy="1.5" r="3" fill="#3A3048"/></g>
       <g data-g="armATwo" data-p="34 48"><path d="M36 41 C27 40 25 27 16 25 C7 24 5 34 12 37 C17 39 18 52 35 54" fill="#FFF"/></g><g data-g="armBTwo" data-p="78 48"><path d="M76 41 C85 40 87 27 96 25 C105 24 107 34 100 37 C95 39 94 52 77 54" fill="#FFF"/></g>
@@ -4620,11 +4620,12 @@
           const own = `bee${n}`;
           Object.assign(part(own), {
             x: mix(23 * Math.cos(at), side * (21 - 9 * sneak - 5 * pop + 5 * jump), s.act),
-            y: mix(20 * Math.sin(at), 2 + 11 * sneak - 5 * pop - 17 * jump, s.act) + 2.2 * wave(s.t, 3.1, i * 1.9) * (1 - 0.6 * s.act),
+            y: mix(16 * Math.sin(at), 2 + 11 * sneak - 5 * pop - 17 * jump, s.act) + 2.2 * wave(s.t, 3.1, i * 1.9) * (1 - 0.6 * s.act),
             r: 5 * wave(s.t, 2.2, i * 1.4) + 6 * s.walk + 5 * jump * wave(s.t, 38),
-            sx: 0.55 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop - 0.06 * jump) * (left > 0.5 ? -1 : 1) * (0.35 + 0.65 * Math.abs(1 - 2 * left)),
-            sy: 0.55 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop + 0.12 * jump)
+            sx: 0.56 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop - 0.06 * jump) * (left > 0.5 ? -1 : 1) * (0.35 + 0.65 * Math.abs(1 - 2 * left)),
+            sy: 0.56 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop + 0.12 * jump)
           });
+          part(`wings${n}`).sy = 0.72 + 0.28 * wave(s.t, 34, i);
           part(`feel${n}`).r = 6 * wave(s.t, 2.6, i * 1.3 - 0.8) - 6 * s.walk - 14 * jump;
           part(`tail${n}`).r = 5 * wave(s.t, 2.3, i - 1) + 5 * s.walk;
           Object.assign(part(`mouth${n}`), { sx: 1 + 0.7 * pop + 0.35 * jump, sy: 1 + 1.3 * pop + 0.8 * jump });
