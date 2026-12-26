@@ -3694,12 +3694,22 @@
     wrap.scrollLeft += document.documentElement.dir === 'rtl' ? box.right - name.left : box.left - name.right;
   }
 
-  /* Alliance chat (Tab 4). Members live in many time zones, so these messages always use UTC. */
+  /* Alliance chat (Tab 4). Members live in many time zones, so these messages always use UTC.
+     The game shows only the emojis in tools/in_game_emojis.txt; tools/check_page.js enforces that list. */
   const CHAT_LIMIT = 500;
   function chatMessage(head, blocks) {
     const lists = blocks.filter(b => b.items.length).map(b => ({ ...b, items: [...b.items] }));
     const write = () => `${head}\n\n${lists.map(b => (b.lines ? `${b.title}:\n${b.items.map(i => `• ${i}`).join('\n')}` : `${b.title}:\n• ${b.items.join(', ')}${b.cut ? ' …' : ''}`)).join('\n')}`;
     while (write().length >= CHAT_LIMIT) {
+      /* A list with one line per day keeps every day and shortens the longest line instead */
+      const daily = lists.find(b => b.lines);
+      if (daily) {
+        const at = daily.items.reduce((max, line, i) => (line.length > daily.items[max].length ? i : max), 0);
+        const end = daily.items[at].lastIndexOf(', ');
+        if (end < 0) break;
+        daily.items[at] = `${daily.items[at].slice(0, end)} …`;
+        continue;
+      }
       const longest = lists.reduce((a, b) => (b.items.length > a.items.length ? b : a));
       if (longest.items.length < 2) break;
       longest.items.pop();
@@ -3723,7 +3733,7 @@
           { title: `🎯 ${t('chatUse')}`, items: pick('best') },
           { title: `🆗 ${t('chatMin')}`, items: pick('ok') },
           { title: `🔒 ${t('chatSave')}`, items: save },
-          { title: `⏰ ${day === first ? t('chatEnds') : `${t('chatEndsOn')} ${shortDay(day, true)} (23:59 UTC)`}`, items: runNames(RUNS.filter(r => r.end === day)) }
+          { title: `🔚 ${day === first ? t('chatEnds') : `${t('chatEndsOn')} ${shortDay(day, true)} (23:59 UTC)`}`, items: runNames(RUNS.filter(r => r.end === day)) }
         ])
       };
     });
@@ -3733,14 +3743,14 @@
     if (soon.size) {
       messages.push({
         title: t('eventsStripHeading').replace(/\s*[（(].*$/, ''),
-        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `▶️ ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }])
+        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }])
       });
     }
 
     const svs = RUNS.find(r => r.id === 'svsprep' && r.end >= first && r.start <= first + 7 * DAY);
     if (svs) {
       const plan = svs.ev.stages.map((_, i) => `${tx('days')[i]} (${shortDay(svs.start + i * DAY, true)}): ${DATA.rows.filter(r => r.svs && r.svs[i] === 'best').map(r => loc(r.name)).join(', ')}`);
-      messages.push({ title: loc(svs.ev.name), text: chatMessage(`🔥 ${loc(svs.ev.name)} (UTC)`, [{ title: `✓ ${t('legBest')}`, lines: true, items: plan }]) });
+      messages.push({ title: loc(svs.ev.name), text: chatMessage(`🔥 ${loc(svs.ev.name)} (UTC)`, [{ title: `⭐ ${t('legBest')}`, lines: true, items: plan }]) });
     }
     messages.push(TOOL_MESSAGE[currentLang] || TOOL_MESSAGE.en);
     return messages;
