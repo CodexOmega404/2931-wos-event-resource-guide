@@ -2555,18 +2555,18 @@
   },
   "emporium-of-enigma": {
    "name": {
-    "en": "Frosty Fortune & Emporium of Enigma",
-    "ko": "서리 행운 & 수수께끼 상점",
-    "zh": "冰霜奇遇与谜境商店",
-    "ja": "フロスティフォーチュン＆エニグマ商店",
-    "es": "Fortuna Helada y Emporio del Enigma",
-    "pt": "Fortuna Gelada e Empório do Enigma",
-    "tr": "Buzul Şansı ve Enigma Mağazası",
-    "ar": "الحظ الجليدي ومتجر اللغز",
-    "id": "Frosty Fortune & Emporium of Enigma",
-    "de": "Frostiges Glück & Enigma-Emporium",
-    "fr": "Frosty Fortune & Emporium of Enigma",
-    "it": "Fortuna Gelida & Emporio dell'Enigma"
+    "en": "Emporium of Enigma",
+    "ko": "수수께끼 상점",
+    "zh": "谜境商店",
+    "ja": "エニグマ商店",
+    "es": "Emporio del Enigma",
+    "pt": "Empório do Enigma",
+    "tr": "Enigma Mağazası",
+    "ar": "متجر اللغز",
+    "id": "Emporium of Enigma",
+    "de": "Enigma-Emporium",
+    "fr": "Emporium of Enigma",
+    "it": "Emporio dell'Enigma"
    },
    "by": "alliance",
    "runs": [
