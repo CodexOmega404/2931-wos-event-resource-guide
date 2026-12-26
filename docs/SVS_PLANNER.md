@@ -1,6 +1,6 @@
 # SvS Points Planner
 
-The button on the Points Calculator opens a planner: enter resources, choose what to do, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research and Train Troops are placeholders marked "Coming soon".
+The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research and Train Troops are placeholders marked "Coming soon".
 
 ## Points
 
@@ -15,7 +15,28 @@ Crystals and speedups score when they are used, so an upgrade that is started bu
 - **Several buildings**: only the chosen ones, lowest first.
 - The shortage for the next upgrade is counted against what is left after the whole plan, so it agrees with the "Left over" column.
 - A plan only counts upgrades that finish. Construction speedups are used before general ones.
-- Time = base ÷ (1 + construction speed) × 0.8 with Double Time − Agnes. Zinman takes 3% per level off resources, not crystals. Valeria adds 2% points per level. All of these are optional.
+- The construction bonuses are all optional. See the next section.
+
+## Construction bonuses
+
+| Bonus | Value | How it works |
+| --- | --- | --- |
+| City Growth Bonus | typed by the player | Construction Speed under Growth in the game's Bonus Overview |
+| President Skill: Mercantilism | +10% speed | Whole state, 24 hours |
+| Chief Order: Double Time | −20% time | Upgrades started in its 5 minutes |
+| Pet Skill: Builder's Aide | +5 / 7 / 9 / 12 / 15% speed | Upgrades started in its 5 minutes |
+| Vice President | +10% speed, +15% under a Supreme President | While holding the seat, in 30-minute slots. +10% confirmed in the game by the alliance; +15% comes from guides only |
+| Agnes: Project Management | −2 / 3 / 4 / 6 / 8 hours | Every upgrade, steps like FC 9-1 included |
+| Zinman: Bastionist | −3% resources and +3% speed per level | Not on crystals |
+| Valeria: Well Prepared | +2% SvS points per level | |
+
+Minutes = base ÷ (1 + all speed) × 0.8 with Double Time − Agnes, never below zero. Speed bonuses add up with each other.
+
+Does the Bonus Overview number move with buffs that are running? WoS Guru and TGA's calculator say it does. The alliance is checking it in the game with the Vice President seat (95.80% before it). Until that is known, the page asks players to read the number while the three speed buffs are off, which is right either way. WoS Guru says the number also includes Zinman's speed, so his counts by itself only when the typed number is empty or lower than his.
+
+Sources, 26 December 2026: values from `whiteout-survival-data` and WoS Guru's calculator, which agree on all of them. Second opinions: Heaven Guardian (Builder's Aide, Double Time, Zinman, Vice President 10% and 15%), TGA's calculator (Mercantilism, Agnes, Builder's Aide, Double Time), Whiteout Survival Wiki (Vice President 10% and 15%). The formula is WoS Guru's. Heaven Guardian confirms the division and that Double Time is separate. Taking Agnes's hours off last rests on WoS Guru alone.
+
+`images/find-power.png` and `images/find-speed.png` are cropped from the alliance's screenshots. The player's picture and power number are replaced.
 
 ## Where the numbers come from
 

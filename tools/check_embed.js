@@ -72,10 +72,14 @@ async function visit(browser, name, options) {
   await click('close the language window', '#lang-close-btn');
   await click('open the planner', '#pl-open', true);
   await guide.waitForSelector('#planner .pl-steps');
-  for (const [step, selector] of [['next to step 2', '#planner .pl-foot .btn-green'], ['choose Upgrade Building', '.pl-choice.active']]) {
+  for (const [step, selector] of [['choose Upgrade Building', '.pl-choice.active'], ['next to step 3', '#planner .pl-foot .btn-green']]) {
     await down();
     await click(step, selector, true);
   }
+  await click('back to step 2', '#planner .pl-steps [data-pl-go="1"]', true);
+  await click('turn on Mercantilism', '[data-pl-bonus="merc"]');
+  await click('open the pictures', '.pl-where summary');
+  await click('on to step 3', '#planner .pl-steps [data-pl-go="2"]', true);
   await guide.selectOption('#pl-l-furnace', 'FC9');
   await outer[0].evaluate(() => { window.moved = 0; });
   for (const [step, selector] of [['set all levels', '#pl-match'], ['show the plan', '#planner .pl-foot .btn-green'], ['one building', '[data-pl-mode="1"]'], ['pick a building', '[data-pl-one]'],
