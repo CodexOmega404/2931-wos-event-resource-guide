@@ -95,11 +95,12 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
         if (tab === 'chat') {
           document.querySelectorAll('.chat-pre').forEach((pre, n) => {
             const text = pre.dataset.copy; // what the Copy button puts in the clipboard
+            const inbox = 'inbox' in pre.dataset; // the Alliance Inbox message: no emojis, 512 characters, 11 line breaks
             const symbols = text.match(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u2190-\u21FF\u2300-\u2BFF\uFE0F\u200D\uE000-\uF8FF\u{1F000}-\u{1FAFF}]/gu) || [];
-            const refused = [...new Set(symbols.filter(c => !allowed.has(c)))];
-            if (refused.length) bad.push(`${lang} chat ${n}: not in the game's emoji set: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
-            if (text.length > 500) bad.push(`${lang} chat ${n}: ${text.length} characters`);
-            if ((text.match(/\n/g) || []).length > 10) bad.push(`${lang} chat ${n}: too many line breaks`);
+            const refused = [...new Set(symbols.filter(c => inbox || !allowed.has(c)))];
+            if (refused.length) bad.push(`${lang} chat ${n}: ${inbox ? 'emojis in the inbox message' : "not in the game's emoji set"}: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
+            if (text.length > (inbox ? 512 : 500)) bad.push(`${lang} chat ${n}: ${text.length} characters`);
+            if ((text.match(/\n/g) || []).length > (inbox ? 11 : 10)) bad.push(`${lang} chat ${n}: too many line breaks`);
           });
         }
       });

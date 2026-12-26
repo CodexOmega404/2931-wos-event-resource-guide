@@ -146,6 +146,14 @@ def main():
         if set(event.get('daily', {}).values()) - missions:
             errors.append(f'event {name}: unknown daily mission')
 
+    update = data.get('update')
+    if update:
+        check_run('update', update.get('date'), update.get('date'))
+        if not 1 <= len(update['items']) <= 8:
+            errors.append('update: needs 1 to 8 items, or the message passes 11 line breaks')
+        for i, line in enumerate(update['items']):
+            check_text(f'update line {i + 1}', line, compare_numbers=True)
+
     for line in errors:
         print('ERROR:', line)
     print(f'{len(events)} events, {len(guides)} guides, {len(actions)} actions, {len(calendar["runs"])} dates: '

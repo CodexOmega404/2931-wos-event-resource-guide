@@ -5233,5 +5233,108 @@
     "it": "Il vigore normale basta. Conserva gli oggetti di vigore."
    }
   }
- ]
+ ],
+ "update": {
+  "date": "2026-12-26",
+  "items": [
+   {
+    "en": "The matrix shows the game's own item pictures",
+    "ko": "매트릭스에 게임 아이템 그림 표시",
+    "zh": "矩阵改用游戏内的道具图片",
+    "ja": "一覧表にゲーム内のアイテム画像を表示",
+    "es": "La matriz muestra las imágenes del juego",
+    "pt": "A matriz mostra as imagens do jogo",
+    "tr": "Matriste oyunun kendi eşya resimleri var",
+    "ar": "المصفوفة تعرض صور العناصر من اللعبة",
+    "id": "Matriks memakai gambar item dari game",
+    "de": "Die Matrix zeigt die Bilder aus dem Spiel",
+    "fr": "La matrice affiche les images du jeu",
+    "it": "La matrice mostra le immagini del gioco"
+   },
+   {
+    "en": "Best and OK days count real event missions only",
+    "ko": "추천일은 실제 이벤트 임무만 기준으로 표시",
+    "zh": "推荐日期只按真实的活动任务计算",
+    "ja": "おすすめ日は実際のイベント任務だけで判定",
+    "es": "Los días recomendados solo cuentan misiones reales",
+    "pt": "Os dias recomendados só contam missões reais",
+    "tr": "Önerilen günler yalnızca gerçek görevlere dayanır",
+    "ar": "الأيام الموصى بها تعتمد على مهام الفعاليات الفعلية فقط",
+    "id": "Hari yang disarankan hanya dari misi event nyata",
+    "de": "Empfohlene Tage zählen nur echte Event-Missionen",
+    "fr": "Les jours conseillés ne comptent que les vraies missions",
+    "it": "I giorni consigliati contano solo missioni reali"
+   },
+   {
+    "en": "New Chief Stamina row: when to use or save it",
+    "ko": "영주 스태미나 항목 추가: 쓸 때와 아낄 때 안내",
+    "zh": "新增领主体力一行：何时使用、何时保留",
+    "ja": "領主体力の行を追加：使う日と温存する日",
+    "es": "Nueva fila Vigor del Jefe: cuándo usarlo o guardarlo",
+    "pt": "Nova linha Vigor do Chefe: quando usar ou guardar",
+    "tr": "Yeni Şef Dayanıklılığı satırı: ne zaman kullanmalı, ne zaman saklamalı",
+    "ar": "صف جديد: طاقة الحاكم، متى تستخدمها ومتى تدخرها",
+    "id": "Baris baru Stamina Chief: kapan dipakai atau disimpan",
+    "de": "Neue Zeile Gouverneur-Ausdauer: wann nutzen, wann sparen",
+    "fr": "Nouvelle ligne Endurance du Chef : quand l'utiliser ou la garder",
+    "it": "Nuova riga Vigore del Capo: quando usarlo o conservarlo"
+   },
+   {
+    "en": "Points added for Alliance Showdown and King of Icefield",
+    "ko": "연맹 대작전, 빙원의 왕 점수 추가",
+    "zh": "新增联盟大作战和冻土之王的积分",
+    "ja": "同盟大作戦と氷原支配者のポイントを追加",
+    "es": "Puntos de Enfrentamiento de alianzas y Rey del Campo de Hielo",
+    "pt": "Pontos de Confronto da Aliança e Rei Do Campo De Gelo",
+    "tr": "İttifak Hesaplaşması ve Buz Sahasının Kralı puanları eklendi",
+    "ar": "إضافة نقاط مواجهة التحالف وملك الحقل الجليدي",
+    "id": "Poin Alliance Showdown dan King of Icefield ditambahkan",
+    "de": "Punkte für Allianz-Showdown und König des Eisfelds",
+    "fr": "Points ajoutés : Duel d’Alliances et Roi de la Banquise",
+    "it": "Punti aggiunti: Resa dei conti tra Alleanze e Re del Campo di Ghiaccio"
+   },
+   {
+    "en": "More events added, such as Snowbusters",
+    "ko": "제설 특공대 등 이벤트 추가",
+    "zh": "新增除雪小队等更多活动",
+    "ja": "除雪隊などのイベントを追加",
+    "es": "Más eventos, como Rompenieves",
+    "pt": "Mais eventos, como Destruidoras de Neve",
+    "tr": "Kar Avcıları gibi yeni etkinlikler eklendi",
+    "ar": "إضافة فعاليات أخرى مثل كاسر الثلوج",
+    "id": "Event baru, seperti Snowbusters",
+    "de": "Weitere Events, z. B. Schneeräumer",
+    "fr": "Plus d'événements, comme SOS Chasse-neige",
+    "it": "Altri eventi, come Spazzaneve"
+   },
+   {
+    "en": "A turtle counts our days of saving for SvS",
+    "ko": "거북이가 SvS 절약 일수를 세어 줍니다",
+    "zh": "小乌龟会数我们为 SvS 攒资源的天数",
+    "ja": "カメがSvSに向けた温存の日数をカウント",
+    "es": "Una tortuga cuenta los días de ahorro para SvS",
+    "pt": "Uma tartaruga conta os dias de economia para o SvS",
+    "tr": "Kaplumbağa SvS için biriktirme günlerini sayıyor",
+    "ar": "سلحفاة تعدّ أيام الادخار لـ SvS",
+    "id": "Kura-kura menghitung hari menabung untuk SvS",
+    "de": "Eine Schildkröte zählt die Spartage für SvS",
+    "fr": "Une tortue compte les jours d'économie pour le SvS",
+    "it": "Una tartaruga conta i giorni di risparmio per SvS"
+   },
+   {
+    "en": "18 mascots to meet. The paw button hides them",
+    "ko": "마스코트 18종 등장, 발바닥 버튼으로 숨기기",
+    "zh": "18 个吉祥物登场，点爪印按钮可隐藏",
+    "ja": "マスコット18種が登場。肉球ボタンで非表示",
+    "es": "18 mascotas. El botón de la huella las oculta",
+    "pt": "18 mascotes. O botão da pata os esconde",
+    "tr": "18 maskot var. Pati düğmesi onları gizler",
+    "ar": "18 شخصية مرحة، وزر المخلب يخفيها",
+    "id": "18 maskot. Tombol tapak menyembunyikannya",
+    "de": "18 Maskottchen. Der Pfoten-Knopf blendet sie aus",
+    "fr": "18 mascottes. Le bouton patte les masque",
+    "it": "18 mascotte. Il pulsante zampa le nasconde"
+   }
+  ]
+ }
 }

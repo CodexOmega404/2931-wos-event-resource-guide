@@ -21,6 +21,7 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
    - **UNREADABLE GUIDE PAGES**: keep the current details and mention it in the report.
    - **LEFT OUT**: WoS Guru marks these "Some states" and doesn't say which, so they stay out of the guide. Mia's Fortune Hut was not in State 2931's calendar on 26 December 2026.
    - **REMOVED** dates that are still in the future: normal when an event moves. Mention it in the report.
+   - If members will notice the change, such as a new event or new point values, rewrite `update` (see "The update message"). Moved dates alone don't count.
 4. Run `python3 tools/validate_data.py`. Fix every error.
 5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It must report 0 problems.
 6. Commit to `main` and push.
@@ -64,3 +65,14 @@ Rules for the data:
 - The daily chat message has one item per line and uses full names (alliance, 26 December 2026: short names are unclear). `name` is what it shows. Resources with a confirmed game picture look as they do in the State-versus-State message, such as the Fire Crystal picture and "Shard" (alliance, 26 December 2026). This applies to every alliance chat message.
 - The State-versus-State chat message is a grid with one resource per row. A name beside the marks must stay within 13 characters (Chinese, Japanese and Korean characters count double), or the game wraps it.
 - The chat messages use seven of the game's own pictures: E010 Fire Crystal, E013 building speedup, E014 training speedup, E015 research speedup, E016 Essence Stone, E017 plain speedup, E019 Hero Shard. An icon takes 3 of the 13 characters. Never add another code unless the alliance has confirmed its picture in the game.
+
+## The update message
+
+The "AVG Event Guide Update" box in the Alliance Chat tab tells the alliance what is new. It is pasted into the game's Alliance Inbox, not its chat, so it has its own limits (alliance, 26 December 2026): 512 characters, 11 line breaks and no emojis or game pictures, with one update per line after a "•". `tools/check_page.js` checks them in every language.
+
+It comes from `update` in `data/events.json`: a `date` and up to 8 `items`, each in 12 languages. The page adds the title, the date and the link.
+
+- Rewrite it whenever something members will notice goes live, whether in the data or on the page. Fixes and internal changes don't count.
+- On a new day, replace all items and set `date`. On the same day (Philippine time), add to them, and merge or drop the least important ones to stay within the limits.
+- Say only what is new, in a few plain words. Members already know the tool.
+- When nothing is new, leave it alone. The message shows its date, so it never reads as today's news.
