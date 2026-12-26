@@ -24,6 +24,10 @@ const server = http.createServer((req, res) => {
     return page(`<style>body{margin:0;height:100vh;overflow:hidden}header{height:56px}main{height:calc(100vh - 56px);overflow:hidden}div{height:calc(100vh + 144px)}iframe{width:100%;height:calc(100vh - 56px);border:0;display:block}</style>
       <header>Site</header><main><div><iframe src="http://127.0.0.1:${port}/wrapper"></iframe></div></main>`);
   }
+  if (url === '/stuck') {
+    return page(`<style>body{margin:0}header{position:fixed;top:0;left:0;right:0;height:56px;background:#212121;z-index:1}main{padding-top:56px}iframe{width:100%;height:calc(100vh + 136px);border:0;display:block}</style>
+      <header></header><main><iframe src="http://127.0.0.1:${port}/wrapper"></iframe></main>`);
+  }
   if (url === '/wrapper') {
     return page(`<style>body{margin:0;height:calc(100vh + 200px)}iframe{width:100%;height:100vh;border:0;display:block}</style><iframe src="http://localhost:${port}/?tab=resources"></iframe>`);
   }
@@ -109,18 +113,62 @@ async function visit(browser, name, options) {
   await context.close();
 }
 
+/* A phone can leave the site scrolled down, with the guide's top behind the site's fixed bar. The guide must then start
+   below the bar, keep the reader's place, and go back to normal when the site does. */
+async function checkStuckSite(browser) {
+  const name = 'phone, site stuck scrolled down';
+  const context = await browser.newContext({ viewport: { width: 390, height: 700 }, screen: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await context.route(url => !/^(localhost|127\.0\.0\.1)$/.test(url.hostname), route => route.abort());
+  const page = await context.newPage();
+  page.on('pageerror', error => problems.push(`${name}: ${error.message}`));
+  await page.goto(`http://localhost:${server.address().port}/stuck`);
+  let guide;
+  for (let i = 0; i < 100 && !guide; i += 1) {
+    guide = page.frames().find(f => f.url().includes('tab=resources'));
+    if (!guide) await page.waitForTimeout(100);
+  }
+  await guide.waitForFunction(() => document.querySelector('#calc-mode option'));
+  const top = async selector => {
+    const [site, inside] = [await page.evaluate(() => window.scrollY), await guide.evaluate(s => document.querySelector(s).getBoundingClientRect().top, selector)];
+    return Math.round(56 - site + inside);
+  };
+  const move = async y => { await page.evaluate(n => window.scrollTo(0, n), y); await page.waitForTimeout(700); };
+  const same = async (step, selector, wanted) => {
+    const got = await top(selector);
+    if (Math.abs(got - wanted) > 2) problems.push(`${name}, ${step}: ${selector} is at ${got}px on the screen instead of ${wanted}px`);
+  };
+
+  await page.waitForTimeout(700);
+  const title = await top('h1');
+  const windowTop = await top('#lang-modal .modal-card');
+  await move(192);
+  if (await page.evaluate(() => window.scrollY) !== 192) problems.push(`${name}: the test page did not scroll`);
+  await same('first view', 'h1', title);
+  if (await top('#lang-modal .modal-card') < Math.min(56, windowTop)) problems.push(`${name}: the language window is behind the bar`);
+  await guide.evaluate(() => document.querySelector('#lang-close-btn').click());
+  await guide.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  await same('scrolled down', '.mobile-tabs', 56);
+  await move(0);
+  await guide.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  await same('site back at its top', 'h1', title);
+  await context.close();
+}
+
 async function main() {
   await new Promise(done => server.listen(0, done));
   const browser = await chromium.launch();
   await Promise.all([
     visit(browser, 'computer', { viewport: { width: 1867, height: 956 } }),
     visit(browser, 'small computer', { viewport: { width: 1280, height: 640 } }),
-    visit(browser, 'phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+    visit(browser, 'phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }),
+    checkStuckSite(browser)
   ]);
   await browser.close();
   server.close();
   problems.forEach(p => console.log('PROBLEM:', p));
-  console.log(`both tools in an embed at 3 screen sizes: ${problems.length} problems`);
+  console.log(`both tools in an embed at 3 screen sizes, and a site stuck scrolled down: ${problems.length} problems`);
   process.exit(problems.length ? 1 : 0);
 }
 
