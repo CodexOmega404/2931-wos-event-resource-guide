@@ -3977,6 +3977,17 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* Bring a card to the top of this page. scrollIntoView(), and focus() without preventScroll, also scroll
+     the Google Site around the embed, and visitors can't scroll that back. */
+  function scrollToCard(el) {
+    const top = el.getBoundingClientRect().top;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    /* The computer menu is not pinned like the phone menu, so stop above it when it is right over the card */
+    const menu = document.querySelector('.desktop-tabs');
+    const gap = menu.offsetHeight ? top - menu.getBoundingClientRect().top : 0;
+    window.scrollTo({ top: Math.max(0, top + window.scrollY - (gap > 0 && gap < 200 ? gap + 12 : margin)) });
+  }
+
   /* Keep a table's date header in view: copy it into .pinned-head with the same column widths */
   function pinHeader(theadId) {
     const thead = document.getElementById(theadId);
@@ -4740,7 +4751,7 @@
     pl.open = true;
     pl.failed = false;
     renderPlanner();
-    document.getElementById('planner').scrollIntoView({ block: 'start' });
+    scrollToCard(document.getElementById('planner'));
     if (BUILD) return;
     try {
       const res = await fetch(`data/buildings.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`);
@@ -4749,6 +4760,7 @@
       BUILD = Object.fromEntries(buildings.map(b => [b.id, { ...b, at: Object.fromEntries(b.levels.map((r, i) => [r[0], i])) }]));
     } catch (e) { pl.failed = true; }
     renderPlanner();
+    if (pl.open) scrollToCard(document.getElementById('planner')); // the page was too short to scroll before the data came
   }
 
   function setupPlanner() {
@@ -4778,7 +4790,9 @@
       if (b.id === 'pl-back') {
         pl.open = false;
         renderPlanner();
-        document.getElementById('pl-open').focus();
+        const openButton = document.getElementById('pl-open');
+        openButton.focus({ preventScroll: true });
+        scrollToCard(openButton.closest('.card'));
       } else if (b.id === 'pl-match') {
         PL_ORDER.slice(1).forEach(id => { delete pl.levels[id]; });
         /* The Embassy limits the Command Center, so the order matters */
@@ -4791,7 +4805,7 @@
       } else if (plGo !== undefined) {
         pl.step = +plGo;
         plRefresh();
-        box.scrollIntoView({ block: 'start' });
+        scrollToCard(box);
       } else if (plMode !== undefined) {
         pl.mode = +plMode;
         plRefresh();
@@ -5550,7 +5564,7 @@
       const it = document.getElementById('turtle').getBoundingClientRect();
       const box = menu.getBoundingClientRect();
       if (it.top < box.bottom - 4 && it.left < box.right && it.right > box.left) {
-        if (menu.contains(document.activeElement)) button.focus();
+        if (menu.contains(document.activeElement)) button.focus({ preventScroll: true });
         setTimeout(open, 350, false);
       }
     });
@@ -5558,7 +5572,7 @@
     document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !button.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
-      if (menu.contains(document.activeElement)) button.focus();
+      if (menu.contains(document.activeElement)) button.focus({ preventScroll: true });
       open(false);
     });
   }
@@ -7111,7 +7125,7 @@
       petRoam();
     };
     bubble.timer = setTimeout(close, 6000);
-    if (document.activeElement === pet.btn) bye.focus();
+    if (document.activeElement === pet.btn) bye.focus({ preventScroll: true });
   }
 
   async function petGoHome() {
@@ -7385,7 +7399,7 @@
 
     document.getElementById('rfc-inputs').addEventListener('input', renderRfc);
     document.getElementById('rfc-open').addEventListener('click', () => {
-      document.getElementById('rfc-card').scrollIntoView({ block: 'start' });
+      scrollToCard(document.getElementById('rfc-card'));
       document.getElementById('rfc-done').focus({ preventScroll: true });
     });
 
