@@ -19,6 +19,7 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
    - **NEW GUIDE PAGES**: read the page and add its details (see below).
    - **CHANGED GUIDE PAGES**: compare the page's facts with ours and correct what differs. Set `checked` to today.
    - **UNREADABLE GUIDE PAGES**: keep the current details and mention it in the report.
+   - **LEFT OUT**: WoS Guru marks these "Some states" and doesn't say which, so they stay out of the guide. Mia's Fortune Hut was not in State 2931's calendar on 26 December 2026.
    - **REMOVED** dates that are still in the future: normal when an event moves. Mention it in the report.
 4. Run `python3 tools/validate_data.py`. Fix every error.
 5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It must report 0 problems.

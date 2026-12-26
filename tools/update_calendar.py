@@ -31,6 +31,8 @@ TITLE_IDS = {
     'Alliance Championship battles': 'ac-battles',
 }
 
+SKIPPED = set()  # titles of events left out because they run in some states only
+
 
 class PageError(Exception):
     pass
@@ -88,6 +90,9 @@ def bars(block):
         if not 1 <= first < end <= 8:
             raise PageError(f'calendar bar outside the week: {tag[:120]}')
         title = html.unescape(attr['title'])
+        if 'is-some' in attr['class'].split():  # runs in some states only, and the site doesn't say which
+            SKIPPED.add(title)
+            continue
         row = re.search(r'\br-([\w-]+)', attr['class'])
         event = TITLE_IDS.get(title) or (row[1] if row else attr['data-ev'])
         found.append((event, title, attr['data-ev'], first, end))
@@ -228,6 +233,7 @@ def main():
     for label, items in (('ADDED', after - before), ('REMOVED', before - after)):
         for item in sorted(items, key=lambda i: i[1]):
             print(f'  {label}: {item[0]} {item[1]} to {item[2]}')
+    print('LEFT OUT (only in some states):', sorted(SKIPPED) or 'none')
     print('NEW EVENTS (need an entry in data/events.json):', new_ids or 'none')
     print('  guide pages:', {event: guides[event] for event in new_ids} or 'none')
     print('NEW GUIDE PAGES under Today or Big dates (need details):', [link for link in due if link not in known_urls] or 'none')
