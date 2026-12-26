@@ -71,23 +71,32 @@ async function visit(browser, name, options) {
   if (await guide.evaluate(() => !!document.querySelector('.mobile-tabs').offsetHeight) !== !!options.isMobile) problems.push(`${name}: shows the wrong layout`);
   await click('close the language window', '#lang-close-btn');
   await click('open the planner', '#pl-open', true);
-  await guide.waitForSelector('.pl-steps');
-  for (const [step, selector] of [['next to step 2', '.pl-foot .btn-green'], ['choose Upgrade Building', '.pl-choice.active']]) {
+  await guide.waitForSelector('#planner .pl-steps');
+  for (const [step, selector] of [['next to step 2', '#planner .pl-foot .btn-green'], ['choose Upgrade Building', '.pl-choice.active']]) {
     await down();
     await click(step, selector, true);
   }
   await guide.selectOption('#pl-l-furnace', 'FC9');
   await outer[0].evaluate(() => { window.moved = 0; });
-  for (const [step, selector] of [['set all levels', '#pl-match'], ['show the plan', '.pl-foot .btn-green'], ['one building', '[data-pl-mode="1"]'], ['pick a building', '[data-pl-one]'],
-    ['several buildings', '[data-pl-mode="2"]'], ['tap a building', '[data-pl-many]'], ['smart', '[data-pl-mode="0"]'], ['back to step 3', '.pl-foot [data-pl-go="2"]'], ['step 1 from the top', '[data-pl-go="0"]'], ['back to the calculator', '#pl-back']]) {
+  for (const [step, selector] of [['set all levels', '#pl-match'], ['show the plan', '#planner .pl-foot .btn-green'], ['one building', '[data-pl-mode="1"]'], ['pick a building', '[data-pl-one]'],
+    ['several buildings', '[data-pl-mode="2"]'], ['tap a building', '[data-pl-many]'], ['smart', '[data-pl-mode="0"]'], ['back to step 3', '#planner .pl-foot [data-pl-go="2"]'], ['step 1 from the top', '[data-pl-go="0"]'], ['back to the calculator', '#pl-back']]) {
     await down();
     await click(step, selector, /data-pl-go|btn-green|pl-back/.test(selector));
   }
-  if (await guide.$('#rfc-open')) {
-    await click('open the Refined Fire Crystal calculator', '#rfc-open');
-    for (const id of ['rfc-fc', 'rfc-have', 'rfc-goal']) await guide.evaluate(i => { const el = document.getElementById(i); el.value = 50; el.dispatchEvent(new Event('input', { bubbles: true })); }, id);
-    await check('fill in the Refined Fire Crystal calculator');
+  await click('open the Refined Fire Crystal calculator', '#rfc-open', true);
+  const fields = [['rfc-done'], ['rfc-fc', 'rfc-have'], ['rfc-goal']];
+  for (let i = 0; i < 3; i += 1) {
+    for (const id of fields[i]) await guide.evaluate(([k, v]) => { const el = document.getElementById(k); el.focus({ preventScroll: true }); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, [id, id === 'rfc-goal' ? 500 : 22]);
+    await check(`Refined Fire Crystals, fill in step ${i + 1}`);
+    await down();
+    await click(`Refined Fire Crystals, next from step ${i + 1}`, '#rfc-foot .btn-green', true);
   }
+  if (await guide.$$eval('.rfc-pace', n => n.filter(x => x.offsetHeight).length) !== 6) problems.push(`${name}: the weeks do not show in step 4`);
+  await down();
+  await click('Refined Fire Crystals, back to step 3', '#rfc-foot [data-rfc-go="2"]', true);
+  await click('Refined Fire Crystals, step 1 from the top', '#rfc-steps [data-rfc-go="0"]', true);
+  await down();
+  await click('Refined Fire Crystals, back to the calculator', '#rfc-back', true);
   for (const tab of ['calendar', 'chat', 'resources']) {
     await click(`${tab} tab`, `[data-tab="${tab}"]`);
     await page.waitForTimeout(700); // the page glides to the top
