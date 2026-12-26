@@ -171,8 +171,8 @@ async function main() {
     await enter(page, exact);
     await page.click('#planner .pl-steps [data-pl-go="0"]');
     await page.fill('#pl-fc', fc);
-    await page.fill('#pl-meat', meat);
     await page.selectOption('[data-pl-unit="meat"]', 'M');
+    await page.fill('#pl-meat', meat);
     await page.click('#planner .pl-steps [data-pl-go="3"]');
     const { lines, points } = await read(page);
     if (lines.join() !== 'furnace|FC9|FC10' || points !== 20070000) problems.push(`${lang} "${fc}" and "${meat}": got ${lines.join()} and ${points} points`);
@@ -180,6 +180,19 @@ async function main() {
   for (const [fc, meat] of [['1,575', '800'], ['1575', '0.8B'], ['1 575', '800m'], ['1.575', '800.0']]) await typed('English', fc, meat);
   for (const [fc, meat] of [['1.575', '800,0'], ['1575', '0,8B'], ['1.575', '1.800']]) await typed('German', fc, meat);
   await page.evaluate(() => { document.getElementById('btn-lang-picker').click(); [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === 'English').click(); });
+
+  /* 1.11B typed over an M is 1,110,000,000, the same as 1,110,000 K, and leaves 310M after FC 10 */
+  const meatLeft = async (n, unit) => {
+    await page.click('.pl-steps [data-pl-go="0"]');
+    await page.selectOption('[data-pl-unit="meat"]', unit);
+    await page.fill('#pl-meat', n);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wos_svs_planner_v1')));
+    await page.click('.pl-steps [data-pl-go="3"]');
+    return `${saved.have.meat}${saved.unit.meat} ${await page.$eval('.pl-table tbody tr:nth-child(5)', row => row.innerText)}`;
+  };
+  const typedB = (await meatLeft('1.11B', 'M')).replace('1.11B', '');
+  const inFull = (await meatLeft('1110000', 'K')).replace('1110000K', '');
+  if (typedB !== inFull || !typedB.includes('310M')) problems.push(`1.11B and 1,110,000K differ: ${typedB} and ${inFull}`);
 
   /* With no speedups left to finish it, the next upgrade can still be started for its crystals */
   await enter(page, { ...exact, have: { ...exact.have, min: 100 } });
@@ -215,8 +228,11 @@ async function main() {
       for (const letters of [false, true]) {
         await page.click('.pl-steps [data-pl-go="0"]');
         for (const [k, n, unit] of [['meat', '1.11', 'B'], ['wood', '930.49', 'M'], ['coal', '203.81', 'M'], ['iron', '71480', 'K']]) {
-          await page.fill(`#pl-${k}`, letters ? n + unit : n);
-          await page.selectOption(`[data-pl-unit="${k}"]`, letters ? 'M' : unit);
+          await page.selectOption(`[data-pl-unit="${k}"]`, letters ? 'K' : unit);
+          await page.fill(`#pl-${k}`, '');
+          await page.locator(`#pl-${k}`).pressSequentially(letters ? n + (k === 'meat' ? unit : unit.toLowerCase()) : n);
+          const shown = await page.inputValue(`#pl-${k}`) + await page.inputValue(`[data-pl-unit="${k}"]`);
+          if (shown !== n + unit) problems.push(`${lang}: typed ${n}${unit}, the box and menu show ${shown}`);
         }
         await page.click('.pl-steps [data-pl-go="3"]');
         await page.click('[data-pl-mode="0"]');

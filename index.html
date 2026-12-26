@@ -4447,6 +4447,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(PLANNER_KEY)) || {};
       ['have', 'unit', 'bonus', 'levels'].forEach(k => Object.assign(pl[k], saved[k]));
+      Object.keys(pl.have).forEach(plMoveUnit);
     } catch (e) {}
   }
 
@@ -4470,6 +4471,15 @@
       s = grouped ? s.replace(/[.,]/g, '') : `${s.slice(0, at).replace(/[.,]/g, '')}.${s.slice(at + 1)}`;
     }
     return (/^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0) * (suffix ? PL_UNIT_RES[suffix] : unit || 1);
+  }
+
+  /* "1.11B" becomes 1.11 with B in the menu, so the box and the menu never disagree */
+  function plMoveUnit(k) {
+    const typed = pl.unit[k] in PL_UNIT_RES && String(pl.have[k] || '').match(/^(.*\d.*?)\s*([kmb])\s*$/i);
+    if (!typed) return false;
+    pl.have[k] = typed[1].trim();
+    pl.unit[k] = typed[2].toUpperCase();
+    return true;
   }
 
   /* 30-2 comes after 30, and FC1 after 30-4. Every level becomes one number. */
@@ -4791,7 +4801,13 @@
     document.getElementById('pl-open').addEventListener('click', openPlanner);
     box.addEventListener('input', e => {
       const { plHave, plBonus } = e.target.dataset;
-      if (plHave) pl.have[plHave] = e.target.value;
+      if (plHave) {
+        pl.have[plHave] = e.target.value;
+        if (plMoveUnit(plHave)) {
+          e.target.value = pl.have[plHave];
+          box.querySelector(`[data-pl-unit="${plHave}"]`).value = pl.unit[plHave];
+        }
+      }
       else if (plBonus) pl.bonus[plBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
       else return;
       savePlanner();
