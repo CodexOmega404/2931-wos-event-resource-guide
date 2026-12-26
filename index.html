@@ -3719,18 +3719,15 @@
     return write();
   }
 
-  /* The game's own pictures, by code. Browsers can't draw them, so the preview shows the name of the row that uses the picture alone. */
-  const iconRows = () => DATA.events.svsprep.chat.rows.filter(r => r.icon && !r.name);
-  const iconOf = id => {
-    const own = iconRows().find(r => r.row === id);
-    return own && String.fromCharCode(parseInt(own.icon, 16));
-  };
-  function withIcons(text) {
+  /* The game's own pictures, by code. Browsers can't draw them, so the preview shows the resource's name in brackets. */
+  const gameIcon = code => String.fromCharCode(parseInt(code, 16));
+  const iconOf = id => gameIcon(DATA.rows.find(r => r.id === id).gameIcon);
+  function withIcons(text, shown = text) {
     const name = c => {
-      const own = iconRows().find(r => parseInt(r.icon, 16) === c.charCodeAt(0));
-      return own ? loc(DATA.rows.find(x => x.id === own.row).short) : '»';
+      const own = DATA.rows.find(r => r.gameIcon && gameIcon(r.gameIcon) === c);
+      return own ? loc(own.short) : '»';
     };
-    const preview = text.replace(/[\uE000-\uF8FF]/g, c => `[${name(c)}]`);
+    const preview = shown.replace(/[\uE000-\uF8FF]/g, c => `[${name(c)}]`);
     return preview === text ? { text } : { text, preview, note: t('chatIcons') };
   }
 
@@ -3808,10 +3805,10 @@
       /* The alliance's own message: one resource per row. A row's marks hold no spaces, so the game's chat moves each
          row to a new line by itself. Real line breaks would run out: the game keeps only 10. */
       const plan = svs.ev.chat;
-      const write = between => {
+      const write = (between, preview) => {
         const lines = plan.rows.map(r => {
           const row = r.row && DATA.rows.find(x => x.id === r.row);
-          const label = [r.name && loc(r.name), r.icon && String.fromCharCode(parseInt(r.icon, 16))].filter(Boolean);
+          const label = [r.name && loc(r.name), r.icon && (preview && r.name && row && row.gameIcon === r.icon ? '[»]' : gameIcon(r.icon))].filter(Boolean);
           if (r.iconFirst) label.reverse();
           return `${(r.svs || row.svs).map(m => `${mark[m]}｜`).join('')}${label.join(' ')}`;
         });
@@ -3819,8 +3816,7 @@
       };
       messages.push({
         title: loc(svs.ev.name),
-        ...withIcons(write('\n')),
-        text: write(' ')
+        ...withIcons(write(' '), write('\n', true))
       });
     }
     return messages;

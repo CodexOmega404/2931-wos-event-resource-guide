@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
 const TYPES = { '.html': 'text/html', '.json': 'application/json' };
 const DAY = 86400000;
-const GAME_ICONS = '\uE010\uE013\uE014\uE015\uE016\uE017'; // the game's own pictures, tested in its chat
+const GAME_ICONS = '\uE010\uE013\uE014\uE015\uE016\uE017\uE019'; // the game's own pictures, tested in its chat
 const GAME_EMOJIS = GAME_ICONS + fs.readFileSync(path.join(__dirname, 'in_game_emojis.txt'), 'utf8').replace(/\s/g, '');
 const problems = [];
 

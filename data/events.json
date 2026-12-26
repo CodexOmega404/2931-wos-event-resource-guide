@@ -1068,32 +1068,79 @@
      },
      {
       "row": "shard",
+      "icon": "E019",
+      "iconFirst": true,
       "name": {
        "en": "Hero Shard",
        "ko": "영웅 조각",
        "zh": "英雄碎片",
        "ja": "英雄の欠片",
-       "es": "Frag. Héroe",
-       "pt": "Frag. Herói",
-       "tr": "Kahr. Parça",
-       "ar": "شظايا البطل",
+       "es": "Fr. Héroe",
+       "pt": "Fr. Herói",
+       "tr": "Kah. Parça",
+       "ar": "شظايا بطل",
        "id": "Shard Hero",
-       "de": "Heldensplit.",
-       "fr": "Éclat Héros",
-       "it": "Framm. Eroe"
+       "de": "Heldenspl.",
+       "fr": "Écl. Héros",
+       "it": "Fr. Eroe"
       }
      },
      {
       "row": "build",
-      "icon": "E013"
+      "icon": "E013",
+      "iconFirst": true,
+      "name": {
+       "en": "Build",
+       "ko": "건설",
+       "zh": "建造",
+       "ja": "建造",
+       "es": "Construir",
+       "pt": "Construir",
+       "tr": "İnşaat",
+       "ar": "البناء",
+       "id": "Bangun",
+       "de": "Bauen",
+       "fr": "Bâtir",
+       "it": "Costruire"
+      }
      },
      {
       "row": "train",
-      "icon": "E014"
+      "icon": "E014",
+      "iconFirst": true,
+      "name": {
+       "en": "Train",
+       "ko": "훈련",
+       "zh": "训练",
+       "ja": "訓練",
+       "es": "Entrenar",
+       "pt": "Treinar",
+       "tr": "Eğitim",
+       "ar": "التدريب",
+       "id": "Latih",
+       "de": "Ausbilden",
+       "fr": "Entraîner",
+       "it": "Addestra"
+      }
      },
      {
       "row": "research",
-      "icon": "E015"
+      "icon": "E015",
+      "iconFirst": true,
+      "name": {
+       "en": "Research",
+       "ko": "연구",
+       "zh": "科研",
+       "ja": "研究",
+       "es": "Investigar",
+       "pt": "Pesquisar",
+       "tr": "Araştırma",
+       "ar": "البحث",
+       "id": "Riset",
+       "de": "Forschen",
+       "fr": "Recherche",
+       "it": "Ricerca"
+      }
      },
      {
       "name": {
@@ -1274,6 +1321,8 @@
      },
      {
       "row": "mithril",
+      "icon": "E016",
+      "iconFirst": true,
       "name": {
        "en": "Mithril",
        "ko": "미스릴",
@@ -1288,10 +1337,6 @@
        "fr": "Mithril",
        "it": "Mithril"
       }
-     },
-     {
-      "row": "essence",
-      "icon": "E016"
      }
     ]
    }
@@ -4133,6 +4178,7 @@
  "rows": [
   {
    "id": "fc",
+   "gameIcon": "E010",
    "icon": "🔥",
    "name": {
     "en": "Fire Crystal",
@@ -4236,6 +4282,7 @@
   },
   {
    "id": "train",
+   "gameIcon": "E014",
    "icon": "⚔️",
    "name": {
     "en": "Troop Training Speedup",
@@ -4275,6 +4322,7 @@
   },
   {
    "id": "build",
+   "gameIcon": "E013",
    "icon": "🏗️",
    "name": {
     "en": "Construction Speedup",
@@ -4314,6 +4362,7 @@
   },
   {
    "id": "research",
+   "gameIcon": "E015",
    "icon": "🔬",
    "name": {
     "en": "Research Speedup",
@@ -4720,6 +4769,7 @@
   },
   {
    "id": "shard",
+   "gameIcon": "E019",
    "icon": "🧩",
    "name": {
     "en": "Hero - Shard",
@@ -4837,6 +4887,7 @@
   },
   {
    "id": "essence",
+   "gameIcon": "E016",
    "icon": "💠",
    "name": {
     "en": "Hero - Essence Stones",
