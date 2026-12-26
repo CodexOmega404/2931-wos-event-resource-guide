@@ -1053,7 +1053,7 @@
     --hand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226%22 fill=%22%23F6B73C%22 stroke=%22%231F1D1A%22 stroke-width=%222.4%22/%3E%3C/svg%3E") 12 12, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC7ElEQVR4AexSXUiTYRQ+tihzpnOaVuiFLiicXqyC8iYlihwRulFsetOPRmqKpdVFWiFmaM5ZWlrkRRFERP5tQ4elLbtp09SIQEGY2U16sS1Nl3O63vPKJ+v7UW+6CBzvOe/znuc55/n2ft8G+Me/dYNVL3hNV+Tz+cLcbneKyWS4bTS2lxOcjLVVpxPBigZkSKDZ3NGqSjvhSJTveXcxN6ckPy+3lGCLWpXm6OoyN6OGzBFcggakUXH/nn6MDE0fHByA+fn55SGIBz71Q17OBfWD+jo70cqXSRbgNSAN4saGh121+poor9cLO6QiKFZLoT43ikaRSgqREhE11VVXbX/U2GAhPZtYs+mR16C/v6+pVq+LQEXqfjGYymIgO1UCRxRiGueVEugsj4Gje4NQAvqa6gibzVpHD6zEMSBPEtjS/PqUx+OB6AgRVJzeBkGbOTJaqzwbSf8dao2G9izSu4U1H7idAAdt1o8iFGqTQ+ggxHyBxppDIZSyWa0bCThA4q/FMRgfH1OOjo5S0a6dvNdKOSbtjl7SjIwMg91uP8zUmZ1jMD39K5ghFxcZJLz7a9zuWTFbyTGQyxM+SCRhVPf1m4fuK6UvY3OUDg8Ph/h4+Rt68EscA8INxcuXPuvnPS6YmlkgJf6F3AvLT0omJCTiPoTJPzgGAQEBwxqN1oKiqVkfXH86CbNz3LvCGnKoQa02M7Ob9P5A7B8cAyTT0lXq/IJCJ+Luz25Q3vgOTWYXdA/NwNvBGXjS6aI15FBTeKnIqVQeP4mYHbwG5EmcV65eU1ZV67whoaEw6VqAmhYH5DdMQEHjBOhbHbSGXOVd3cLlouJjpMfFHo5nXgMkSINVo8nYajB2PDuXlQ1xcTIs00CMtbZ202OtNiOYaPsowZMEDVBLGn/HxsaeuXmrTNpj6U1++aq5tM1gLCE4BWsymSwHNagVihUNmCYyxEmiNykpqUKh2HeH4Pck6DtiNEL7mgyEmtdS//8N/gAAAP//opMKRgAAAAZJREFUAwAVsRZAf32sowAAAABJRU5ErkJggg==") 12 12, pointer;
   }
   html.has-mate :is(a, button, select) { cursor: var(--hand); }
-  .mascot.mate { position: fixed; z-index: 100; transition: opacity 0.16s; }
+  .mascot.mate { position: fixed; z-index: 100; width: 44px; height: 44px; transition: opacity 0.16s; }
   .mate-pose, .mate .mascot-face { display: block; width: 100%; height: 100%; }
   .mate-pose { transform-origin: 50% 97%; }
   .mate svg { filter: drop-shadow(1.1px 0 #FFF) drop-shadow(-1.1px 0 #FFF) drop-shadow(0 1.1px #FFF) drop-shadow(0 -1.1px #FFF) drop-shadow(0 1px 1.5px rgba(31, 29, 26, 0.3)); }
@@ -4747,6 +4747,7 @@
      While a mouse is over the page, this visit's mascot stops roaming and follows the pointer, so it is never on
      screen twice. The dot at the exact click spot is a normal CSS cursor. Touch screens never see any of this. */
   const MATE_KEY = 'wos_mascot_pointer_v1';
+  const MATE_SIZE = 44; // a little smaller than when it roams, to cover less of the page
   const MATE_LIGHT_EYES = ['raccoon', 'raven', 'blackcat']; // closed eyes need a light line on these dark faces
   const mate = {
     on: false, who: null, el: null, pose: null, mood: '', frame: 0, last: 0,
@@ -4803,9 +4804,9 @@
   /* Its feet stay just above the dot, so it never covers the line being pointed at. At the top edge it hangs below. */
   function matePlace() {
     const { x, y } = mate.mouse;
-    const room = MASCOT_SIZE + 6;
+    const room = MATE_SIZE + 6;
     const side = x < room ? 1 : x > document.documentElement.clientWidth - room ? -1 : mate.side;
-    return { side, x: x + side * 25 - MASCOT_SIZE / 2, y: y < room + 6 ? y + 14 : y - MASCOT_SIZE - 3 };
+    return { side, x: x + side * 22 - MATE_SIZE / 2, y: y < room + 6 ? y + 14 : y - MATE_SIZE - 3 };
   }
 
   function mateDraw() {
