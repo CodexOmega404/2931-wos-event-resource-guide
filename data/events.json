@@ -1397,7 +1397,7 @@
   },
   "transfer-open": {
    "name": {
-    "en": "Transfer Opens",
+    "en": "Open Transfer",
     "ko": "이전 개방",
     "zh": "转移开放",
     "ja": "転送開放",
@@ -3269,13 +3269,13 @@
    "summary": [
     {
      "en": "Scout and defeat 25 mercenaries in three days. The cheapest way is 5 alliance Help Requests and 20 solo attacks, for 575 Chief Stamina in total.",
-     "ko": "3일 안에 용병 25명을 정찰하고 처치하세요. 연맹 도움 요청 5회와 단독 공격 20회가 가장 저렴하며, 영주 체력은 총 575가 듭니다.",
+     "ko": "3일 안에 용병 25명을 정찰하고 처치하세요. 연맹 도움 요청 5회와 단독 공격 20회가 가장 저렴하며, 영주 스태미나는 총 575가 듭니다.",
      "zh": "三天内侦察并击败25名雇佣兵。最省的方法是5次联盟求助加20次单人攻击，共需575点领主体力。",
-     "ja": "3日間で傭兵25体を偵察して倒します。同盟への支援要請5回と単独攻撃20回が最も安く、領主スタミナは合計575です。",
-     "es": "Explora y derrota a 25 mercenarios en tres días. Lo más barato son 5 solicitudes de ayuda a la alianza y 20 ataques en solitario: 575 de energía en total.",
+     "ja": "3日間で傭兵25体を偵察して倒します。同盟への支援要請5回と単独攻撃20回が最も安く、領主体力は合計575です。",
+     "es": "Explora y derrota a 25 mercenarios en tres días. Lo más barato son 5 solicitudes de ayuda a la alianza y 20 ataques en solitario: 575 de vigor en total.",
      "pt": "Explore e derrote 25 mercenários em três dias. O mais barato são 5 pedidos de ajuda à aliança e 20 ataques solo: 575 de vigor no total.",
      "tr": "Üç günde 25 paralı askeri keşfedip yenin. En ucuz yol 5 ittifak yardım isteği ve 20 tekli saldırıdır: toplam 575 Şef dayanıklılığı.",
-     "ar": "استكشف 25 مرتزقًا واهزمهم خلال ثلاثة أيام. الطريقة الأرخص هي 5 طلبات مساعدة من التحالف و20 هجومًا فرديًا، بإجمالي 575 من طاقة الزعيم.",
+     "ar": "استكشف 25 مرتزقًا واهزمهم خلال ثلاثة أيام. الطريقة الأرخص هي 5 طلبات مساعدة من التحالف و20 هجومًا فرديًا، بإجمالي 575 من طاقة الحاكم.",
      "id": "Intai dan kalahkan 25 tentara bayaran dalam tiga hari. Cara termurah adalah 5 permintaan bantuan aliansi dan 20 serangan solo, total 575 stamina.",
      "de": "Erkunde und besiege in drei Tagen 25 Söldner. Am günstigsten sind 5 Hilfsanfragen an die Allianz und 20 Soloangriffe: insgesamt 575 Ausdauer.",
      "fr": "Repérez et battez 25 mercenaires en trois jours. Le moins cher : 5 demandes d’aide à l’alliance et 20 attaques en solo, soit 575 d’endurance au total.",
@@ -3283,10 +3283,10 @@
     },
     {
      "en": "Attack alone first. If you lose, the stamina for that attack comes back when your march returns.",
-     "ko": "먼저 단독으로 공격하세요. 패배하면 행군이 돌아올 때 그 공격에 쓴 체력을 돌려받습니다.",
+     "ko": "먼저 단독으로 공격하세요. 패배하면 행군이 돌아올 때 그 공격에 쓴 스태미나를 돌려받습니다.",
      "zh": "先单人攻击。如果失败，行军返回时会退还这次攻击的体力。",
-     "ja": "まず単独で攻撃しましょう。負けても、行軍が戻るとその攻撃のスタミナが返ってきます。",
-     "es": "Ataca primero en solitario. Si pierdes, recuperas la energía de ese ataque cuando vuelve tu marcha.",
+     "ja": "まず単独で攻撃しましょう。負けても、行軍が戻るとその攻撃の体力が返ってきます。",
+     "es": "Ataca primero en solitario. Si pierdes, recuperas el vigor de ese ataque cuando vuelve tu marcha.",
      "pt": "Ataque primeiro sozinho. Se perder, o vigor desse ataque volta quando a marcha retorna.",
      "tr": "Önce tek başınıza saldırın. Kaybederseniz o saldırının dayanıklılığı, birliğiniz dönünce geri gelir.",
      "ar": "هاجم منفردًا أولًا. إذا خسرت، تُعاد طاقة ذلك الهجوم عند عودة قواتك.",
@@ -4495,20 +4495,20 @@
   },
   {
    "id": "beast",
-   "icon": "🐺",
+   "icon": "🔋",
    "name": {
-    "en": "Beast - Hunt",
-    "ko": "야수 사냥",
-    "zh": "狩猎野兽",
-    "ja": "野獣討伐",
-    "es": "Caza de Bestias",
-    "pt": "Caça às Feras",
-    "tr": "Canavar Avı",
-    "ar": "صيد الوحوش",
-    "id": "Berburu Monster",
-    "de": "Bestienjagd",
-    "fr": "Chasse aux Bêtes",
-    "it": "Caccia alle Bestie"
+    "en": "Chief Stamina (Beast / Polar Terror)",
+    "ko": "영주 스태미나 (야수 / 빙원 괴수)",
+    "zh": "领主体力（野兽 / 冰原巨兽）",
+    "ja": "領主体力（野獣 / 氷原の巨獣）",
+    "es": "Vigor del Jefe (Bestia / Terror Polar)",
+    "pt": "Vigor do Chefe (Fera / Terror Polar)",
+    "tr": "Şef Dayanıklılığı (Canavar / Kutup Dehşeti)",
+    "ar": "طاقة الحاكم (الوحوش / الوحش القطبي)",
+    "id": "Stamina Chief (Monster / Polar Terror)",
+    "de": "Gouverneur-Ausdauer (Bestie / Polar-Terror)",
+    "fr": "Endurance du Chef (Bête / Terreur Polaire)",
+    "it": "Vigore del Capo (Bestia / Terrore Polare)"
    },
    "svs": [
     "hold",
@@ -4517,19 +4517,34 @@
     "hold",
     "hold"
    ],
+   "regular": true,
+   "tip": {
+    "en": "Your normal stamina and the two free refills a day cover regular hunts. Save Chief Stamina items for Day 3, when beasts and Polar Terrors score.",
+    "ko": "평소 사냥은 기본 스태미나와 하루 두 번의 무료 스태미나로 충분합니다. 영주 스태미나 아이템은 야수와 빙원 괴수가 점수를 주는 3일차까지 아끼세요.",
+    "zh": "日常狩猎用自然恢复的体力和每天两次免费体力就够了。领主体力道具请留到第3天，那天击败野兽和冰原巨兽可得分。",
+    "ja": "普段の討伐は、自然回復の体力と1日2回の無料体力で足ります。領主体力アイテムは、野獣と氷原の巨獣がポイントになる3日目まで取っておきましょう。",
+    "es": "Tu vigor normal y las dos recargas gratis al día cubren la caza habitual. Guarda los objetos de Vigor del Jefe para el Día 3, cuando puntúan las bestias y los Terrores Polares.",
+    "pt": "Seu vigor normal e as duas recargas grátis por dia cobrem a caça comum. Guarde os itens de Vigor do Chefe para o Dia 3, quando feras e Terrores Polares pontuam.",
+    "tr": "Normal dayanıklılığınız ve günde iki ücretsiz yenileme olağan avlara yeter. Şef Dayanıklılığı eşyalarını canavarların ve Kutup Dehşetlerinin puan verdiği 3. güne saklayın.",
+    "ar": "طاقتك العادية والتعبئتان المجانيتان يوميًا تكفي للصيد المعتاد. احتفظ بعناصر طاقة الحاكم لليوم 3 حين تمنح الوحوش والوحوش القطبية نقاطًا.",
+    "id": "Stamina biasa dan dua isi ulang gratis per hari cukup untuk berburu rutin. Simpan item Stamina Chief untuk Hari 3, saat monster dan Polar Terror memberi poin.",
+    "de": "Deine normale Ausdauer und die zwei kostenlosen Auffüllungen pro Tag reichen für die übliche Jagd. Spare Ausdauer-Items für Tag 3, wenn Bestien und Polar-Terror punkten.",
+    "fr": "Votre endurance normale et les deux recharges gratuites par jour suffisent pour la chasse courante. Gardez les objets d'Endurance du Chef pour le Jour 3, quand les bêtes et les Terreurs Polaires rapportent des points.",
+    "it": "Il tuo vigore normale e le due ricariche gratuite al giorno bastano per la caccia abituale. Conserva gli oggetti di Vigore del Capo per il Giorno 3, quando bestie e Terrori Polari danno punti."
+   },
    "short": {
-    "en": "Beasts",
-    "ko": "야수",
-    "zh": "野兽",
-    "ja": "野獣",
-    "es": "Bestias",
-    "pt": "Feras",
-    "tr": "Canavarlar",
-    "ar": "الوحوش",
-    "id": "Beast",
-    "de": "Bestien",
-    "fr": "Bêtes",
-    "it": "Bestie"
+    "en": "Stamina",
+    "ko": "스태미나",
+    "zh": "体力",
+    "ja": "体力",
+    "es": "Vigor",
+    "pt": "Vigor",
+    "tr": "Dayanıklılık",
+    "ar": "الطاقة",
+    "id": "Stamina",
+    "de": "Ausdauer",
+    "fr": "Endurance",
+    "it": "Vigore"
    }
   },
   {
@@ -5101,6 +5116,20 @@
     "de": "10 Bestien besiegen",
     "fr": "Vaincre 10 Bêtes",
     "it": "Sconfiggi 10 Bestie"
+   },
+   "tip": {
+    "en": "Normal stamina is enough. Save your stamina items.",
+    "ko": "기본 스태미나로 충분합니다. 스태미나 아이템은 아끼세요.",
+    "zh": "正常体力就够了，体力道具请留着。",
+    "ja": "通常の体力で足ります。体力アイテムは温存しましょう。",
+    "es": "Basta con el vigor normal. Guarda los objetos de vigor.",
+    "pt": "O vigor normal é suficiente. Guarde os itens de vigor.",
+    "tr": "Normal dayanıklılık yeterlidir. Dayanıklılık eşyalarını saklayın.",
+    "ar": "الطاقة العادية تكفي. احتفظ بعناصر الطاقة.",
+    "id": "Stamina biasa sudah cukup. Simpan item stamina.",
+    "de": "Normale Ausdauer reicht. Spare deine Ausdauer-Items.",
+    "fr": "L'endurance normale suffit. Gardez vos objets d'endurance.",
+    "it": "Il vigore normale basta. Conserva gli oggetti di vigore."
    }
   }
  ]
