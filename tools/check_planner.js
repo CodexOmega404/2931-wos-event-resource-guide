@@ -203,6 +203,7 @@ async function main() {
   }
 
   /* Wording and layout in every language, on a phone and a small phone */
+  await enter(page, exact);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     for (const lang of LANGS) {
@@ -210,6 +211,18 @@ async function main() {
         document.getElementById('btn-lang-picker').click();
         [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === n).click();
       }, { en: 'English', ko: 'Korean', zh: 'Chinese', ja: 'Japanese', es: 'Spanish', pt: 'Portuguese', tr: 'Turkish', ar: 'Arabic', id: 'Indonesian', de: 'German', fr: 'French', it: 'Italian' }[lang]);
+      /* The game's Backpack summary shows 1.11B, 930.49M and so on: typed with the menu, or with the letter */
+      for (const letters of [false, true]) {
+        await page.click('.pl-steps [data-pl-go="0"]');
+        for (const [k, n, unit] of [['meat', '1.11', 'B'], ['wood', '930.49', 'M'], ['coal', '203.81', 'M'], ['iron', '71480', 'K']]) {
+          await page.fill(`#pl-${k}`, letters ? n + unit : n);
+          await page.selectOption(`[data-pl-unit="${k}"]`, letters ? 'M' : unit);
+        }
+        await page.click('.pl-steps [data-pl-go="3"]');
+        await page.click('[data-pl-mode="0"]');
+        const left = await page.$$eval('.pl-table tbody tr', rows => rows.slice(4).map(r => r.lastElementChild.innerText.replace(/[,٫]/, '.')).join(' '));
+        if (left !== '310M 130M 38.8M 29.4M') problems.push(`${lang}, numbers as the game shows them${letters ? ' with letters' : ''}: ${left} left`);
+      }
       for (const view of ['0', '1', '2', '3', 'm1', 'm2', 'm0']) {
         await page.click(view[0] === 'm' ? `[data-pl-mode="${view[1]}"]` : `.pl-steps [data-pl-go="${view}"]`);
         const bad = await page.evaluate(() => {
