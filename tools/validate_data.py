@@ -84,6 +84,8 @@ def main():
             errors.append(f'row {name}: needs either svs or event')
         if 'svs' in row and (len(row['svs']) != 5 or set(row['svs']) - {'best', 'ok', 'hold'}):
             errors.append(f'row {name}: bad svs list')
+        if 'chat' in row:
+            check_text(f'row {name} chat name', row['chat'], compare_numbers=True)
         if 'event' in row and row['event'] not in events:
             errors.append(f'row {name}: unknown event {row["event"]}')
     for mission in data['dailyMissions']:
