@@ -66,6 +66,10 @@ Rules for the data:
 - The State-versus-State chat message is a grid with one resource per row. A name beside the marks must stay within 13 characters (Chinese, Japanese and Korean characters count double), or the game wraps it.
 - The chat messages use seven of the game's own pictures: E010 Fire Crystal, E013 building speedup, E014 training speedup, E015 research speedup, E016 Essence Stone, E017 plain speedup, E019 Hero Shard. An icon takes 3 of the 13 characters. Never add another code unless the alliance has confirmed its picture in the game.
 
+## Refined Fire Crystal rates
+
+The Refined Fire Crystal calculator's costs and odds are `RFC_STEPS` in `index.html`. They come from the game's Player Guides page (alliance's recording, 26 December 2026), and WoSTools shows the same numbers. The daily update never changes them. Change them only when the game's own odds window shows other numbers.
+
 ## The update message
 
 The "AVG Event Guide Update" box in the Alliance Chat tab tells the alliance what is new. It is pasted into the game's Alliance Inbox, not its chat, so it has its own limits (alliance, 26 December 2026): 512 characters, 11 line breaks and no emojis or game pictures, with one update per line after a "•". `tools/check_page.js` checks them in every language.
