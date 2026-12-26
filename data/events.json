@@ -1068,44 +1068,91 @@
      },
      {
       "row": "shard",
+      "icon": "E019",
+      "iconFirst": true,
       "name": {
        "en": "Hero Shard",
        "ko": "영웅 조각",
        "zh": "英雄碎片",
        "ja": "英雄の欠片",
-       "es": "Frag. Héroe",
-       "pt": "Frag. Herói",
-       "tr": "Kahr. Parça",
-       "ar": "شظايا البطل",
+       "es": "Fr. Héroe",
+       "pt": "Fr. Herói",
+       "tr": "Kah. Parça",
+       "ar": "شظايا بطل",
        "id": "Shard Hero",
-       "de": "Heldensplit.",
-       "fr": "Éclat Héros",
-       "it": "Framm. Eroe"
+       "de": "Heldenspl.",
+       "fr": "Écl. Héros",
+       "it": "Fr. Eroe"
       }
      },
      {
       "row": "build",
-      "icon": "E013"
+      "icon": "E013",
+      "iconFirst": true,
+      "name": {
+       "en": "Build",
+       "ko": "건설",
+       "zh": "建造",
+       "ja": "建造",
+       "es": "Construir",
+       "pt": "Construir",
+       "tr": "İnşaat",
+       "ar": "البناء",
+       "id": "Bangun",
+       "de": "Bauen",
+       "fr": "Bâtir",
+       "it": "Costruire"
+      }
      },
      {
       "row": "train",
-      "icon": "E014"
+      "icon": "E014",
+      "iconFirst": true,
+      "name": {
+       "en": "Train",
+       "ko": "훈련",
+       "zh": "训练",
+       "ja": "訓練",
+       "es": "Entrenar",
+       "pt": "Treinar",
+       "tr": "Eğitim",
+       "ar": "التدريب",
+       "id": "Latih",
+       "de": "Ausbilden",
+       "fr": "Entraîner",
+       "it": "Addestra"
+      }
      },
      {
       "row": "research",
-      "icon": "E015"
+      "icon": "E015",
+      "iconFirst": true,
+      "name": {
+       "en": "Research",
+       "ko": "연구",
+       "zh": "科研",
+       "ja": "研究",
+       "es": "Investigar",
+       "pt": "Pesquisar",
+       "tr": "Araştırma",
+       "ar": "البحث",
+       "id": "Riset",
+       "de": "Forschen",
+       "fr": "Recherche",
+       "it": "Ricerca"
+      }
      },
      {
       "name": {
-       "en": "Wheel",
-       "ko": "룰렛",
-       "zh": "转盘",
+       "en": "Lucky Wheel",
+       "ko": "행운의 룰렛",
+       "zh": "幸运转盘",
        "ja": "ルーレット",
        "es": "Ruleta",
-       "pt": "Roda",
+       "pt": "Roda da Sorte",
        "tr": "Şans Çarkı",
-       "ar": "العجلة",
-       "id": "Wheel",
+       "ar": "عجلة الحظ",
+       "id": "Lucky Wheel",
        "de": "Glücksrad",
        "fr": "Roue",
        "it": "Ruota"
@@ -1190,18 +1237,18 @@
      {
       "row": "beast",
       "name": {
-       "en": "Chief Stamina",
-       "ko": "영주 스태미나",
-       "zh": "领主体力",
-       "ja": "領主体力",
-       "es": "Vigor Jefe",
-       "pt": "Vigor Chefe",
+       "en": "Stamina/Beast",
+       "ko": "스태미나/야수",
+       "zh": "体力/野兽",
+       "ja": "体力/野獣",
+       "es": "Vigor/Bestias",
+       "pt": "Vigor/Feras",
        "tr": "Dayanıklılık",
-       "ar": "طاقة الحاكم",
-       "id": "Stamina Chief",
-       "de": "Ausdauer",
-       "fr": "Endurance",
-       "it": "Vigore Capo"
+       "ar": "طاقة/وحوش",
+       "id": "Stamina/Beast",
+       "de": "Ausd./Bestien",
+       "fr": "Endur./Bêtes",
+       "it": "Vigore/Bestie"
       }
      },
      {
@@ -1258,7 +1305,7 @@
      {
       "row": "widget",
       "name": {
-       "en": "Widget Gear",
+       "en": "Hero Widget",
        "ko": "전용 장비",
        "zh": "专属装备",
        "ja": "専用装備",
@@ -1274,24 +1321,22 @@
      },
      {
       "row": "mithril",
+      "icon": "E016",
+      "iconFirst": true,
       "name": {
-       "en": "Mithril",
-       "ko": "미스릴",
-       "zh": "秘银",
-       "ja": "ミスリル",
-       "es": "Mithril",
-       "pt": "Mithril",
-       "tr": "Mitril",
-       "ar": "ميثريل",
-       "id": "Mithril",
-       "de": "Mithril",
-       "fr": "Mithril",
-       "it": "Mithril"
+       "en": "/ Mithril",
+       "ko": "/ 미스릴",
+       "zh": "/ 秘银",
+       "ja": "/ ミスリル",
+       "es": "/ Mithril",
+       "pt": "/ Mithril",
+       "tr": "/ Mitril",
+       "ar": "/ ميثريل",
+       "id": "/ Mithril",
+       "de": "/ Mithril",
+       "fr": "/ Mithril",
+       "it": "/ Mithril"
       }
-     },
-     {
-      "row": "essence",
-      "icon": "E016"
      }
     ]
    }
@@ -3843,7 +3888,7 @@
   "widget": {
    "row": "widget",
    "name": {
-    "en": "Exclusive Gear Widget",
+    "en": "Hero Widget",
     "ko": "전용 장비 부속품",
     "zh": "专属装备零件",
     "ja": "専用装備パーツ",
@@ -4133,6 +4178,7 @@
  "rows": [
   {
    "id": "fc",
+   "gameIcon": "E010",
    "icon": "🔥",
    "name": {
     "en": "Fire Crystal",
@@ -4236,6 +4282,7 @@
   },
   {
    "id": "train",
+   "gameIcon": "E014",
    "icon": "⚔️",
    "name": {
     "en": "Troop Training Speedup",
@@ -4275,6 +4322,7 @@
   },
   {
    "id": "build",
+   "gameIcon": "E013",
    "icon": "🏗️",
    "name": {
     "en": "Construction Speedup",
@@ -4314,6 +4362,7 @@
   },
   {
    "id": "research",
+   "gameIcon": "E015",
    "icon": "🔬",
    "name": {
     "en": "Research Speedup",
@@ -4720,6 +4769,7 @@
   },
   {
    "id": "shard",
+   "gameIcon": "E019",
    "icon": "🧩",
    "name": {
     "en": "Hero - Shard",
@@ -4761,7 +4811,7 @@
    "id": "widget",
    "icon": "⚙️",
    "name": {
-    "en": "Hero - Widget Gear",
+    "en": "Hero Widget",
     "ko": "전용 장비 부속품",
     "zh": "专属装备零件",
     "ja": "専用装備パーツ",
@@ -4782,7 +4832,7 @@
     "best"
    ],
    "short": {
-    "en": "Widget",
+    "en": "Hero Widget",
     "ko": "전용 장비",
     "zh": "专属装备",
     "ja": "専用装備",
@@ -4837,6 +4887,7 @@
   },
   {
    "id": "essence",
+   "gameIcon": "E016",
    "icon": "💠",
    "name": {
     "en": "Hero - Essence Stones",

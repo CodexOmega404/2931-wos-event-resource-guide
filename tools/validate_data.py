@@ -36,11 +36,11 @@ def check_text(where, value, compare_numbers=False):
             errors.append(f'{where}: numbers differ in {lang}: {numbers(words)} vs {numbers(value["en"])}')
 
 
-def check_short(where, value):
+def check_short(where, value, icon=False):
     """A name that has to fit beside the five day marks in the game's chat."""
     check_text(where, value)
     for lang, words in value.items():
-        width = sum(2 if ord(c) > 0x2E80 else 1 for c in words)
+        width = sum(2 if ord(c) > 0x2E80 else 1 for c in words) + (3 if icon else 0)
         if width > 13:
             errors.append(f'{where}: {lang} is too wide for the chat ({width} of 13)')
 
@@ -111,7 +111,7 @@ def main():
             check_text(f'event {name} stage {i + 1}', stage)
         for i, line in enumerate(event.get('chat', {}).get('rows', [])):
             if 'name' in line:
-                check_short(f'event {name} chat row {i + 1}', line['name'])
+                check_short(f'event {name} chat row {i + 1}', line['name'], 'icon' in line)
             if 'svs' not in line and 'svs' not in rows.get(line.get('row'), {}):
                 errors.append(f'event {name} chat row {i + 1}: no day marks')
             if 'name' not in line and 'icon' not in line:
