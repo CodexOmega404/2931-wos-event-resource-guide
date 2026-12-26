@@ -12,7 +12,8 @@ const ROOT = path.resolve(__dirname, '..');
 const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
 const TYPES = { '.html': 'text/html', '.json': 'application/json' };
 const DAY = 86400000;
-const GAME_EMOJIS = fs.readFileSync(path.join(__dirname, 'in_game_emojis.txt'), 'utf8').replace(/\s/g, '');
+const GAME_ICONS = '\uE010\uE013\uE014\uE015\uE016\uE017'; // the game's own pictures, tested in its chat
+const GAME_EMOJIS = GAME_ICONS + fs.readFileSync(path.join(__dirname, 'in_game_emojis.txt'), 'utf8').replace(/\s/g, '');
 const problems = [];
 
 const server = http.createServer((req, res) => {
@@ -94,7 +95,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
         if (tab === 'chat') {
           document.querySelectorAll('.chat-pre').forEach((pre, n) => {
             const text = pre.dataset.copy; // what the Copy button puts in the clipboard
-            const symbols = text.match(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u2190-\u21FF\u2300-\u2BFF\uFE0F\u200D\u{1F000}-\u{1FAFF}]/gu) || [];
+            const symbols = text.match(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u2190-\u21FF\u2300-\u2BFF\uFE0F\u200D\uE000-\uF8FF\u{1F000}-\u{1FAFF}]/gu) || [];
             const refused = [...new Set(symbols.filter(c => !allowed.has(c)))];
             if (refused.length) bad.push(`${lang} chat ${n}: not in the game's emoji set: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
             if (text.length > 500) bad.push(`${lang} chat ${n}: ${text.length} characters`);

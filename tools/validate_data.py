@@ -107,8 +107,13 @@ def main():
         stages = event.get('stages', [])
         for i, stage in enumerate(stages):
             check_text(f'event {name} stage {i + 1}', stage)
-        for i, extra in enumerate(event.get('chat', {}).get('extra', [])):
-            check_short(f'event {name} chat row {i + 1}', extra['short'])
+        for i, line in enumerate(event.get('chat', {}).get('rows', [])):
+            if 'name' in line:
+                check_short(f'event {name} chat row {i + 1}', line['name'])
+            if 'svs' not in line and 'svs' not in rows.get(line.get('row'), {}):
+                errors.append(f'event {name} chat row {i + 1}: no day marks')
+            if 'name' not in line and 'icon' not in line:
+                errors.append(f'event {name} chat row {i + 1}: needs a name or an icon')
         for score in event.get('scoring', []):
             if score['action'] not in actions:
                 errors.append(f'event {name}: unknown action {score["action"]}')
