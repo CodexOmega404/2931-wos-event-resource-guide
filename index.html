@@ -4105,29 +4105,81 @@
      One roams the page on each visit. Every drawing is 100 x 100, faces right and stands on y = 97. "gait" is how it gets
      around. A leg has its hip, the x its foot rests on, half its length, its width, and "at", its turn in the step. */
   const MASCOTS = [
-    { id: 'frog', gait: 'hop', travel: 'leap', line: '#2C5A2E', stride: 46, bob: 17, svg: `
-      <g data-g="foot" data-p="18 94"><path d="M12 92 Q8 97 14 97 H40 Q42 91 34 91Z" fill="#8ED06A"/></g>
-      <g data-g="thigh" data-p="36 74"><path d="M30 70 Q8 74 14 92 H38 Q44 80 40 70Z" fill="#67AC49"/></g>
+    { id: 'frog', gait: 'hop', hop: { time: 1.15, ground: 0.6 }, travel: 'leap', line: '#2C5A2E', stride: 72, bob: 13, svg: `
+      <g fill="#5E9E42"><path data-s="footFar"/></g><path data-s="shinFar" fill="none" stroke-width="13"/><path data-s="shinFar" fill="none" stroke="#5E9E42" stroke-width="7"/><path data-s="thighFar" fill="none" stroke-width="19"/><path data-s="thighFar" fill="none" stroke="#5E9E42" stroke-width="13"/>
+      <path data-s="armFar" fill="none" stroke-width="14"/><path data-s="armFar" fill="none" stroke="#7CC25B" stroke-width="8"/>
       <g data-g="body" data-p="50 95"><path d="M22 78 Q22 52 52 52 Q82 52 82 76 Q82 95 52 95 Q22 95 22 78Z" fill="#7CC25B"/>
-      <path d="M40 80 Q40 66 58 66 Q74 66 74 80 Q74 93 58 93 Q40 93 40 80Z" fill="#E4F3B8" stroke="none"/></g>
-      <g data-g="arms" data-p="60 80"><path d="M38 82 Q34 97 40 97 H54 Q56 91 48 90 L48 82Z M70 82 L70 90 Q62 91 64 97 H80 Q84 91 79 82Z" fill="#8ED06A"/></g>
-      <g data-g="head" data-p="52 60"><circle cx="39" cy="22" r="12" fill="#7CC25B"/><circle cx="73" cy="22" r="12" fill="#7CC25B"/>
+      <path d="M46 80 Q46 66 62 66 Q77 66 77 79 Q76 92 62 92 Q46 92 46 80Z" fill="#E4F3B8" stroke="none"/></g>
+      <path data-s="armNear" fill="none" stroke-width="14"/><path data-s="armNear" fill="none" stroke="#8ED06A" stroke-width="8"/>
+      <path data-s="footNear" fill="#8ED06A"/><path data-s="shinNear" fill="none" stroke-width="13"/><path data-s="shinNear" fill="none" stroke="#67AC49" stroke-width="7"/><path data-s="thighNear" fill="none" stroke-width="21"/><path data-s="thighNear" fill="none" stroke="#67AC49" stroke-width="15"/>
+      <g data-g="head" data-p="52 60"><g data-g="throat" data-p="60 54"><ellipse cx="60" cy="58" rx="17" ry="9" fill="#D3EC9E"/></g><circle cx="39" cy="22" r="12" fill="#7CC25B"/><circle cx="73" cy="22" r="12" fill="#7CC25B"/>
         <path d="M24 42 Q24 22 56 22 Q88 22 88 42 Q88 62 56 62 Q24 62 24 42Z" fill="#7CC25B"/>
         <g class="m-ey" data-g="eyes" data-p="60 21" stroke="none"><circle cx="40" cy="21" r="7.5" fill="#FFF"/><circle cx="74" cy="21" r="7.5" fill="#FFF"/><circle cx="42" cy="21" r="4.4" fill="#1F1D1A"/><circle cx="76" cy="21" r="4.4" fill="#1F1D1A"/></g>
         <path d="M36 42 Q57 58 80 42" fill="none"/>
         <g fill="#F2A08F" stroke="none"><ellipse cx="33" cy="47" rx="4.5" ry="3"/><ellipse cx="82" cy="47" rx="4" ry="3"/></g>
         <g data-g="tongue" data-p="77 45"><path d="M76 45 Q90 46 97 34" fill="none" stroke="#E4637A" stroke-width="5"/><path d="M97 26V38M91 29L103 35M103 29L91 35" stroke="#4AA8DB" stroke-width="2.2"/></g></g>
-      <g data-g="body" data-p="50 95"><path d="M28 59 Q56 74 84 58 L85 67 Q56 83 27 68Z" fill="#D8443C" stroke="#7E1F1A"/><g data-g="scarf" data-p="40 70"><path d="M36 69 L30 88 L41 90 L47 72Z" fill="#D8443C" stroke="#7E1F1A"/></g></g>`,
+      <g data-g="neck" data-p="56 64"><path d="M28 59 Q56 74 84 58 L85 67 Q56 83 27 68Z" fill="#D8443C" stroke="#7E1F1A"/><g data-g="scarf" data-p="40 70"><path d="M36 69 L30 88 L41 90 L47 72Z" fill="#D8443C" stroke="#7E1F1A"/></g></g>`,
       pose(s, part) {
-        const up = Math.max(s.up || 0, s.air);
-        const ankle = turn([18, 92], [36, 74], 30 * up);
-        Object.assign(part('foot'), { x: ankle[0] - 18 + 3 * up, y: ankle[1] - 92, r: 142 * up, sx: 1 - 0.25 * up });
-        part('thigh').r = 30 * up;
-        Object.assign(part('arms'), { r: -26 * up, y: -3 * up });
-        part('scarf').r = 30 * up + 3 * wave(s.t, 2);
+        /* A frog's hop: a rest, a crouch, a push from the back legs, a long low flight with the legs trailing, then
+           down on the front feet while the back legs fold in again. */
+        const p = s.step % 1;
+        const ground = this.hop.ground;
+        const q = p < ground ? 0 : (p - ground) / (1 - ground);
+        const w = s.walk;
+        const drop = Math.max(0, -s.rise) * s.air;
+        const crouch = glide((p - 0.3) / 0.17) * (1 - glide((p - 0.5) / 0.09)) * w;
+        const landed = bump(p, 0.02, 0.24) * w;
+        const long = Math.max(glide((p - 0.5) / 0.14) * (1 - glide((q - 0.5) / 0.48)) * w, s.air * (1 - 0.7 * drop));
+        const front = Math.max((q ? glide((q - 0.35) / 0.4) : 1 - glide(p / 0.14)) * w * (s.step ? 1 : 0), drop);
+        const root = part('root');
+        root.y -= 2.5 * front * w;
+        const body = part('body');
+        const head = part('head');
+        root.y -= 4 * this.bob * q * (1 - q) * w;
+        root.r += (q ? mix(-13, 6, glide(q)) : -13 * glide((p - 0.5) / 0.1) + (s.step ? 6 * (1 - glide(p / 0.14)) : 0)) * w;
+        body.sx *= 1 + 0.12 * long + 0.06 * crouch + 0.05 * landed;
+        body.sy *= 1 - 0.24 * long - 0.14 * crouch - 0.1 * landed;
+        body.y -= 5 * long;
+        head.x += 13 * long + 3 * crouch + 3 * front;
+        head.y += 11 * long + 8 * crouch + 5 * landed;
+        head.r += 7 * long - 5 * front;
+        Object.assign(part('neck'), { x: head.x - 1.5 * long, y: head.y, r: head.r * 0.6 });
+        part('scarf').r = 44 * long + 3 * wave(s.t, 2) - 14 * landed;
+        const calmly = (1 - w) * (1 - s.air) * (1 - s.act);
+        const puff = Math.max(Math.pow(Math.max(0, wave(s.t, 1.9)), 2) * calmly, bump(p, 0.12, 0.34) * w);
+        Object.assign(part('throat'), { sx: 0.7 + 0.3 * puff, sy: 0.3 + 0.75 * puff });
         const lick = Math.max(bump(s.trick, 0.35, 0.95), bump(s.trick, 1.25, 1.85));
         Object.assign(part('tongue'), { sx: Math.max(0.01, lick), sy: Math.max(0.01, lick), o: lick > 0.02 ? 1 : 0 });
-        part('head').r -= 5 * lick;
+        head.r -= 5 * lick;
+
+        const onBody = (x, y) => [50 + (x - 50) * body.sx + body.x, 95 + (y - 95) * body.sy + body.y];
+        const shape = {};
+        const line = (a, b) => `M${num(a[0])} ${num(a[1])}L${num(b[0])} ${num(b[1])}`;
+        [['Near', 0, 0], ['Far', 7, -4]].forEach(([n, dx, dy]) => {
+          const hip = onBody(33 + dx, 83 + dy / 2);
+          const ankle = [mix(17 + dx, hip[0] - 33, long), mix(91, hip[1] + 5 + dy, long) - 15 * Math.sin(Math.PI * long)];
+          const ax = ankle[0] - hip[0];
+          const ay = ankle[1] - hip[1];
+          const far = Math.min(35.5, Math.hypot(ax, ay));
+          const out = Math.sqrt(18 * 18 - far * far / 4);
+          const knee = [hip[0] + ax / 2 + ay / Math.hypot(ax, ay) * out * -1 * Math.sign(ax), hip[1] + ay / 2 - Math.abs(ax) / Math.hypot(ax, ay) * out];
+          shape[`thigh${n}`] = line(hip, knee);
+          shape[`shin${n}`] = line(knee, ankle);
+          /* The webbed foot lies flat, then trails behind with its toes spread */
+          const deg = 178 * long;
+          const wide = mix(3.2, 7, long);
+          const at = (x, y) => turn([ankle[0] + x, ankle[1] + 2.5 * (1 - long) + y], ankle, deg).map(num).join(' ');
+          shape[`foot${n}`] = `M${at(-4, -3)}L${at(17, -wide)}Q${at(15, -wide / 2)} ${at(21, 0)}Q${at(15, wide / 2)} ${at(17, wide)}L${at(-4, 3)}Z`;
+        });
+        /* Front legs: tucked back in flight, then reaching out for the landing */
+        [['Near', 44], ['Far', 74]].forEach(([n, x]) => {
+          const top = onBody(x + 4, 78);
+          const tuck = long * (1 - front);
+          const hand = [x + 3 * front + mix(0, n === 'Near' ? 2 : -6, tuck), 93.5 - 9 * tuck - 3 * front * long + 1.5 * front * (q ? 1 : 0)];
+          const bend = [(top[0] + hand[0]) / 2 - 4 - 3 * crouch, (top[1] + hand[1]) / 2 + 1];
+          shape[`arm${n}`] = `M${num(top[0])} ${num(top[1])}Q${num(bend[0])} ${num(bend[1])} ${num(hand[0])} ${num(hand[1])}L${num(hand[0] + 7 - 2 * tuck)} ${num(hand[1] + 3 * tuck)}`;
+        });
+        return shape;
       } },
     { id: 'penguin', gait: 'waddle', travel: 'leap', line: '#1E2F3A', stride: 9, lift: 5, bob: 1.6, stay: 0.55, feet: { footA: { at: 0 }, footB: { at: 0.5 } }, svg: `
       <g data-g="feet" data-p="50 90"><g data-g="footA" data-p="40 90"><path d="M32 88 Q26 97 32 97 H49 Q51 91 45 87Z" fill="#F2A33C" stroke="#8A5208" stroke-width="2.4"/></g><g data-g="footB" data-p="64 90"><path d="M57 87 Q53 97 57 97 H75 Q77 90 69 88Z" fill="#F2A33C" stroke="#8A5208" stroke-width="2.4"/></g></g>
@@ -4535,24 +4587,22 @@
         const fall = (s.trick * 1.4) % 1;
         Object.assign(part('crumbs'), { o: eat * bump(fall, 0, 1), y: 16 * fall * fall - 4 });
       } },
-    { id: 'ghostbees', trickFor: 4.4, gait: 'float', travel: 'fly', line: '#5B4B8A', stride: 60, bob: 0, svg: `
+    { id: 'ghostbees', trickFor: 4.4, gait: 'float', travel: 'fly', line: '#3A3048', stride: 60, bob: 0, svg: `
       <g transform="translate(-6 0)"><g data-g="beeOne" data-p="56 50">
-      <g data-g="tailOne" data-p="44 62"><path d="M14 74 L0 80 L12 84Z" fill="#3A3048"/><path d="M52 54 C38 46 17 56 12 72 C10 84 22 90 34 86 C46 82 56 72 56 62Z" fill="#F7BC3F" stroke="#3A3048"/><path d="M36 53 C28 60 26 74 31 86 M22 61 C16 68 16 78 20 86" fill="none" stroke="#3A3048" stroke-width="7"/></g>
-      <g data-g="wingsOne" data-p="42 42"><path d="M44 42 C34 22 14 16 8 26 C4 36 22 46 44 46Z M42 46 C26 42 8 46 9 55 C12 63 32 58 44 50Z" fill="#D5F1F7" stroke="#5C93A8"/></g>
-      <g data-g="feelOne" data-p="66 16"><path d="M56 15 C54 4 46 0 40 3 M72 14 C74 3 83 -1 89 3" fill="none"/><circle cx="39" cy="4" r="4" fill="#F7BC3F"/><circle cx="90" cy="4" r="4" fill="#F7BC3F"/></g>
-      <path data-s="sheetOne" fill="#EDE6FB"/><path data-s="hemOne" fill="none" stroke="#B79BE8" stroke-width="3.4"/>
-      <g class="m-ey" data-g="eyesOne" data-p="69 40" stroke="none"><ellipse cx="59" cy="40" rx="5.4" ry="7" fill="#2A2140"/><ellipse cx="79" cy="40" rx="5.4" ry="7" fill="#2A2140"/><circle cx="61" cy="37.4" r="2" fill="#FFF"/><circle cx="81" cy="37.4" r="2" fill="#FFF"/></g>
-      <g data-g="mouthOne" data-p="69 54"><ellipse cx="69" cy="54" rx="3" ry="3.4" fill="#6B2C4B" stroke="none"/></g><g fill="#F3A6B8" stroke="none"><ellipse cx="51" cy="50" rx="4" ry="2.6"/><ellipse cx="86" cy="50" rx="3.6" ry="2.6"/></g>
-      <g data-g="armAOne" data-p="40 62"><path d="M39 55 C32 53 27 46 22 49 C18 54 27 65 38 69" fill="#EDE6FB"/></g><g data-g="armBOne" data-p="86 62"><path d="M88 55 C95 53 98 45 103 48 C107 53 100 65 90 69" fill="#EDE6FB"/></g>
-      <g data-g="booOne" data-p="66 8"><path d="M66 -6 V-19 M46 -2 L37 -13 M86 -2 L95 -13" fill="none" stroke="#8D74C9" stroke-width="5"/></g></g></g><g transform="translate(-6 0)"><g data-g="beeTwo" data-p="56 50">
-      <g data-g="tailTwo" data-p="44 62"><path d="M14 74 L0 80 L12 84Z" fill="#3A3048"/><path d="M52 54 C38 46 17 56 12 72 C10 84 22 90 34 86 C46 82 56 72 56 62Z" fill="#F7BC3F" stroke="#3A3048"/><path d="M36 53 C28 60 26 74 31 86 M22 61 C16 68 16 78 20 86" fill="none" stroke="#3A3048" stroke-width="7"/></g>
-      <g data-g="wingsTwo" data-p="42 42"><path d="M44 42 C34 22 14 16 8 26 C4 36 22 46 44 46Z M42 46 C26 42 8 46 9 55 C12 63 32 58 44 50Z" fill="#D5F1F7" stroke="#5C93A8"/></g>
-      <g data-g="feelTwo" data-p="66 16"><path d="M56 15 C54 4 46 0 40 3 M72 14 C74 3 83 -1 89 3" fill="none"/><circle cx="39" cy="4" r="4" fill="#F7BC3F"/><circle cx="90" cy="4" r="4" fill="#F7BC3F"/></g>
-      <path data-s="sheetTwo" fill="#E2F5EC"/><path data-s="hemTwo" fill="none" stroke="#7CC7A5" stroke-width="3.4"/>
-      <g class="m-ey" data-g="eyesTwo" data-p="69 40" stroke="none"><ellipse cx="59" cy="40" rx="5.4" ry="7" fill="#2A2140"/><ellipse cx="79" cy="40" rx="5.4" ry="7" fill="#2A2140"/><circle cx="61" cy="37.4" r="2" fill="#FFF"/><circle cx="81" cy="37.4" r="2" fill="#FFF"/></g>
-      <g data-g="mouthTwo" data-p="69 54"><ellipse cx="69" cy="54" rx="3" ry="3.4" fill="#6B2C4B" stroke="none"/></g><g fill="#F3A6B8" stroke="none"><ellipse cx="51" cy="50" rx="4" ry="2.6"/><ellipse cx="86" cy="50" rx="3.6" ry="2.6"/></g>
-      <g data-g="armATwo" data-p="40 62"><path d="M39 55 C32 53 27 46 22 49 C18 54 27 65 38 69" fill="#E2F5EC"/></g><g data-g="armBTwo" data-p="86 62"><path d="M88 55 C95 53 98 45 103 48 C107 53 100 65 90 69" fill="#E2F5EC"/></g>
-      <g data-g="booTwo" data-p="66 8"><path d="M66 -6 V-19 M46 -2 L37 -13 M86 -2 L95 -13" fill="none" stroke="#8D74C9" stroke-width="5"/></g></g></g>`,
+      <g data-g="tailOne" data-p="56 50"><path d="M50 88 L56 103 L62 88Z" fill="#3A3048"/><ellipse cx="56" cy="65" rx="27" ry="26" fill="#F9BC35"/><path d="M29.4 69 Q56 79 82.6 69 L79.7 77.5 Q56 88 32.3 77.5Z M39 85.2 Q56 91 73 85.2 A27 26 0 0 1 39 85.2Z" fill="#3A3048" stroke="none"/></g>
+      <g data-g="feelOne" data-p="56 16"><path d="M48 14 C48 3 41 -3 33 0 M64 14 C64 3 71 -3 79 0" fill="none" stroke-width="4"/><circle cx="32.5" cy="1.5" r="3" fill="#3A3048"/><circle cx="79.5" cy="1.5" r="3" fill="#3A3048"/></g>
+      <g data-g="armAOne" data-p="34 48"><path d="M36 41 C27 40 25 27 16 25 C7 24 5 34 12 37 C17 39 18 52 35 54" fill="#FFF"/></g><g data-g="armBOne" data-p="78 48"><path d="M76 41 C85 40 87 27 96 25 C105 24 107 34 100 37 C95 39 94 52 77 54" fill="#FFF"/></g>
+      <path data-s="clothOne" fill="#FFF"/><path d="M33 49 Q31 54 28 58 M79 49 Q81 54 84 58" fill="none" stroke="#CFC8DC" stroke-width="2.4"/>
+      <g class="m-ey" data-g="eyesOne" data-p="57 33" stroke="none"><ellipse cx="48" cy="33" rx="6" ry="7.4" fill="#2A2233"/><ellipse cx="67" cy="33" rx="6" ry="7.4" fill="#2A2233"/><circle cx="49.4" cy="30" r="2.2" fill="#FFF"/><circle cx="68.4" cy="30" r="2.2" fill="#FFF"/></g>
+      <g data-g="mouthOne" data-p="57.5 46"><ellipse cx="57.5" cy="46" rx="3.2" ry="4" fill="#2A2233" stroke="none"/></g><g fill="#F7B3BF" stroke="none"><ellipse cx="40" cy="43" rx="3.6" ry="2.4"/><ellipse cx="75" cy="43" rx="3.6" ry="2.4"/></g>
+      <g data-g="booOne" data-p="56 4"><path d="M56 -8 V-20 M38 -8 L30 -18 M74 -8 L82 -18" fill="none" stroke="#E0912B" stroke-width="5"/></g></g></g><g transform="translate(-6 0)"><g data-g="beeTwo" data-p="56 50">
+      <g data-g="tailTwo" data-p="56 50"><path d="M50 88 L56 103 L62 88Z" fill="#3A3048"/><ellipse cx="56" cy="65" rx="27" ry="26" fill="#F9BC35"/><path d="M29.4 69 Q56 79 82.6 69 L79.7 77.5 Q56 88 32.3 77.5Z M39 85.2 Q56 91 73 85.2 A27 26 0 0 1 39 85.2Z" fill="#3A3048" stroke="none"/></g>
+      <g data-g="feelTwo" data-p="56 16"><path d="M48 14 C48 3 41 -3 33 0 M64 14 C64 3 71 -3 79 0" fill="none" stroke-width="4"/><circle cx="32.5" cy="1.5" r="3" fill="#3A3048"/><circle cx="79.5" cy="1.5" r="3" fill="#3A3048"/></g>
+      <g data-g="armATwo" data-p="34 48"><path d="M36 41 C27 40 25 27 16 25 C7 24 5 34 12 37 C17 39 18 52 35 54" fill="#FFF"/></g><g data-g="armBTwo" data-p="78 48"><path d="M76 41 C85 40 87 27 96 25 C105 24 107 34 100 37 C95 39 94 52 77 54" fill="#FFF"/></g>
+      <path data-s="clothTwo" fill="#FFF"/><path d="M33 49 Q31 54 28 58 M79 49 Q81 54 84 58" fill="none" stroke="#CFC8DC" stroke-width="2.4"/>
+      <g class="m-ey" data-g="eyesTwo" data-p="55 33" stroke="none"><ellipse cx="46" cy="33" rx="6" ry="7.4" fill="#2A2233"/><ellipse cx="65" cy="33" rx="6" ry="7.4" fill="#2A2233"/><circle cx="47.8" cy="30" r="2.2" fill="#FFF"/><circle cx="66.8" cy="30" r="2.2" fill="#FFF"/></g>
+      <g data-g="mouthTwo" data-p="55.5 46"><ellipse cx="55.5" cy="46" rx="3.2" ry="4" fill="#2A2233" stroke="none"/></g><g fill="#F7B3BF" stroke="none"><ellipse cx="38" cy="43" rx="3.6" ry="2.4"/><ellipse cx="73" cy="43" rx="3.6" ry="2.4"/></g>
+      <g data-g="booTwo" data-p="56 4"><path d="M56 -8 V-20 M38 -8 L30 -18 M74 -8 L82 -18" fill="none" stroke="#E0912B" stroke-width="5"/></g></g></g>`,
       pose(s, part) {
         /* Two friends circling each other, bobbing out of step. The trick: they scare each other. One sneaks up behind
            the other and pops out, the other jumps, and then they swap. */
@@ -4570,12 +4620,11 @@
           const own = `bee${n}`;
           Object.assign(part(own), {
             x: mix(23 * Math.cos(at), side * (21 - 9 * sneak - 5 * pop + 5 * jump), s.act),
-            y: mix(16 * Math.sin(at), 2 + 11 * sneak - 5 * pop - 17 * jump, s.act) + 2.2 * wave(s.t, 3.1, i * 1.9) * (1 - 0.6 * s.act),
+            y: mix(20 * Math.sin(at), 2 + 11 * sneak - 5 * pop - 17 * jump, s.act) + 2.2 * wave(s.t, 3.1, i * 1.9) * (1 - 0.6 * s.act),
             r: 5 * wave(s.t, 2.2, i * 1.4) + 6 * s.walk + 5 * jump * wave(s.t, 38),
-            sx: 0.56 * (1 - 0.14 * sneak + 0.2 * pop - 0.06 * jump) * (1 - 2 * left),
-            sy: 0.56 * (1 - 0.14 * sneak + 0.2 * pop + 0.12 * jump)
+            sx: 0.55 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop - 0.06 * jump) * (left > 0.5 ? -1 : 1) * (0.35 + 0.65 * Math.abs(1 - 2 * left)),
+            sy: 0.55 * (i ? 0.92 : 1) * (1 - 0.14 * sneak + 0.2 * pop + 0.12 * jump)
           });
-          part(`wings${n}`).sy = 0.72 + 0.28 * wave(s.t, 34, i);
           part(`feel${n}`).r = 6 * wave(s.t, 2.6, i * 1.3 - 0.8) - 6 * s.walk - 14 * jump;
           part(`tail${n}`).r = 5 * wave(s.t, 2.3, i - 1) + 5 * s.walk;
           Object.assign(part(`mouth${n}`), { sx: 1 + 0.7 * pop + 0.35 * jump, sy: 1 + 1.3 * pop + 0.8 * jump });
@@ -4584,10 +4633,9 @@
           part(`armA${n}`).r = arms;
           part(`armB${n}`).r = -arms;
           Object.assign(part(`boo${n}`), { o: pop, sx: 0.6 + 0.5 * pop, sy: 0.6 + 0.5 * pop });
-          const h = k => num(76 + 3.2 * wave(s.t, 3.4, k * 1.25 + i * 1.6));
-          const hem = `${h(4)} Q90 ${h(4) + 9} 83 ${h(3.6)} Q76 ${h(3) + 11} 68 ${h(2.6)} Q60 ${h(2) + 11} 52 ${h(1.6)} Q44 ${h(1) + 10} 37 ${h(0.6)} Q31 ${h(0) + 6} 26 ${h(0)}`;
-          shape[`sheet${n}`] = `M34 48 C34 22 48 12 63 12 C80 12 91 25 91 45 C91 56 93 65 96 ${hem} C32 66 34 58 34 48Z`;
-          shape[`hem${n}`] = `M96 ${hem}`;
+          /* The hem of the cloth ripples */
+          const h = k => num(58 + 2.6 * wave(s.t, 3.4, k * 1.25 + i * 1.6));
+          shape[`cloth${n}`] = `M32 38 C32 20 42 11 56 11 C70 11 80 20 80 38 C80 47 86 53 93 ${h(4)} Q87 ${h(4) + 7} 80 ${h(3.5)} Q74 ${h(3) + 11} 65 ${h(2.6)} Q56 ${h(2) + 11} 47 ${h(1.6)} Q38 ${h(1) + 11} 32 ${h(0.7)} Q25 ${h(0) + 7} 19 ${h(0)} C26 53 32 47 32 38Z`;
         });
         return shape;
       } }
@@ -4707,7 +4755,7 @@
       body.r += sway * Math.sin(c + 0.35) * w;
       head.r += -0.55 * sway * Math.sin(c - 0.1) * w;
       head.y += -0.5 * m.bob * Math.abs(Math.sin(c - 0.4)) * w;
-    } else if (m.gait === 'hop') {
+    } else if (m.gait === 'hop' && !m.hop) {
       const p = s.step % 1;
       const root = part('root');
       const up = p < HOP_GROUND ? 0 : (p - HOP_GROUND) / (1 - HOP_GROUND);
@@ -4797,6 +4845,7 @@
   }
 
   const HOP_GROUND = 0.36; // the part of a hop spent on the ground
+  const hopOf = m => m.hop || { time: 0.6, ground: HOP_GROUND };
 
   /* Where a foot is in the step: x from its resting place, and how far up. Without kept feet (a still picture) it comes
      from the step alone. */
@@ -4813,7 +4862,7 @@
   function stepFeet(m, s, moved, dt) {
     const down = m.stay || 0.6;
     if (!s.feet) s.feet = {};
-    if (moved && !s.going) s.step = m.gait === 'four' ? 0.25 : 0.1; // the first step starts with one foot only
+    if (moved && !s.going && m.gait !== 'hop') s.step = m.gait === 'four' ? 0.25 : 0.1; // the first step starts with one foot only
     s.going = moved > 0;
     Object.entries(m.legs || m.feet || {}).forEach(([name, l]) => {
       const f = s.feet[name] || (s.feet[name] = { x: 0, up: 0, from: 0, fromUp: 0, swing: false, home: 0 });
@@ -4967,9 +5016,10 @@
     easeMascot(who, s, want, dt, want.air ? 0 : Math.abs(pet.x - from) * 100 / MASCOT_SIZE);
     pet.turnSpeed += (196 * (pet.facing - pet.turn) - 28 * pet.turnSpeed) * dt;
     pet.turn += pet.turnSpeed * dt;
-    /* Turns round with a small hop, and never gets thin as paper halfway */
+    /* Turns round with a small hop where there is room above, and never gets thin as paper halfway */
+    const lift = pet.spot && pet.spot.rise === MASCOT_SIZE ? 5 : 0;
     const side = Math.min(1, Math.abs(pet.turn));
-    pet.btn.firstChild.style.transform = `translateY(${num(-5 * (1 - side * side))}px) scaleX(${num((pet.turn < 0 ? -1 : 1) * (0.35 + 0.65 * side))})`;
+    pet.btn.firstChild.style.transform = `translateY(${num(-lift * (1 - side * side))}px) scaleX(${num((pet.turn < 0 ? -1 : 1) * (0.35 + 0.65 * side))})`;
     pet.rig.pose(s);
   }
   const petWake = () => { if (!pet.frame && !calm.matches) { pet.last = 0; pet.frame = requestAnimationFrame(petFrame); } };
@@ -4999,8 +5049,9 @@
     if (who.gait === 'hop') {
       if (!go.hops) { go.hops = Math.max(1, Math.round(left / size)); go.hop = left / go.hops; s.step = 0; }
       const before = s.step;
-      s.step += dt / 0.6;
-      const up = p => Math.floor(p) + Math.max(0, (p % 1) - HOP_GROUND) / (1 - HOP_GROUND);
+      const { time, ground } = hopOf(who);
+      s.step += dt / time;
+      const up = p => Math.floor(p) + Math.max(0, (p % 1) - ground) / (1 - ground);
       pet.x += way * Math.min(left, go.hop * (up(s.step) - up(before)));
       if (s.step >= go.hops) { s.step = 0; pet.x = go.toX; s.speed.squash = 20; finish(true); }
     } else {
