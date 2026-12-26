@@ -795,21 +795,15 @@
   .rfc-tier { margin: 12px 0; font-size: 13px; }
   .rfc-tier small { display: block; font-size: 12px; color: var(--ink-muted); }
   .rfc-msg { margin: 0 0 14px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg); font-size: 13px; }
-  .rfc-pace { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); padding: 12px; margin-bottom: 10px; }
-  .rfc-pace h3 { margin: 0; font-size: 15px; }
-  .rfc-pace h3 small { font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-inline-start: 6px; }
-  .rfc-pace p { margin: 8px 0 0; font-size: 12.5px; }
-  .rfc-pace p.rfc-wait { color: var(--ink-muted); }
-  .rfc-luck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
-  .rfc-luck > div { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 8px; overflow-wrap: break-word; }
-  .rfc-luck.one { grid-template-columns: 1fr; }
-  .rfc-pace p.rfc-pay { padding: 8px 10px; border-radius: var(--radius-sm); font-weight: 700; background: var(--accent-amber-soft); color: #7C2D12; }
-  .rfc-pace p.rfc-pay.enough { background: var(--accent-green-soft); color: var(--accent-green); }
-  .rfc-luck > div.mid { background: var(--accent-green-soft); border-color: #86EFAC; }
-  .rfc-luck dt { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
-  .rfc-luck .mid dt { color: var(--accent-green); }
-  .rfc-luck dd { margin: 0; font-size: 11.5px; color: var(--ink-muted); }
-  .rfc-luck dd.weeks { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .rfc-table { overflow-x: auto; margin: 12px 0; }
+  .rfc-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rfc-table th, .rfc-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+  .rfc-table thead th { font-size: 11px; color: var(--ink-muted); vertical-align: bottom; }
+  .rfc-table small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+  .rfc-table small.yes { color: var(--accent-green); }
+  .rfc-table small.no { color: var(--accent-amber); }
+  .rfc-table .num { white-space: nowrap; }
+  .rfc-table tr.pick > * { background: var(--accent-green-soft); }
   .rfc-rates { margin: 14px 0 0; font-size: 13px; }
   .rfc-rates summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
   .rfc-rates table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -818,7 +812,6 @@
   .rfc-rates tr.now td { background: var(--accent-amber-soft); }
   .rfc-rates .odds span { display: inline-block; white-space: nowrap; margin-inline-end: 9px; }
   #rfc-rates { overflow-x: auto; }
-  @media (max-width: 385px) { .rfc-luck { grid-template-columns: 1fr; } }
   .rfc-fine { margin: 10px 0 0; font-size: 12px; color: var(--ink-muted); }
   [data-rfc-step].hidden { display: none; }
 
@@ -3097,12 +3090,12 @@
       tier: "You are in Tier {n} of 5.", tierInfo: "The next conversion costs {c} Fire Crystals and gives {a} to {b} Refined Fire Crystals.", full: "You have made all 100 conversions for this week.", reset: "The weekly count resets on {d} (00:00 UTC).",
       noGoal: "Enter your target to see how many weeks each weekly pace takes.", reached: "You already have enough Refined Fire Crystals for this target.", tooFar: "This calculator covers up to {n} more Refined Fire Crystals. Enter a smaller target.",
       need: "You need {n} more Refined Fire Crystals.", paces: "Minimum|Standard|Spender|Big Spender|Whale|Max", pace: "{n} conversions a week",
-      best: "Luckiest possible", mid: "Realistic", worst: "Unluckiest possible", midNote: "9 out of 10 times", anyLuck: "Luck can't change the week you finish.", chance: "Chance: {o}", by: "by {d}",
-      total: "To your target: {r} Fire Crystals.", week: "A full week: {a} Fire Crystals for {r} Refined Fire Crystals.",
-      enough: "You have enough Fire Crystals for this pace.", maybe: "The Fire Crystals you have are enough {p} of the time. To be safe, get about {n} more.", short: "You are about {n} Fire Crystals short. What you have gives {r} of the {m} Refined Fire Crystals you need.", ifMore: "Once you have the missing Fire Crystals:",
-      answer: "With the Fire Crystals you have, the fastest pace is {p}: {w}, by {d}.", noAnswer: "The Fire Crystals you have don't reach this target yet. The cheapest pace, {p}, needs about {n} more.", same: "{p}: same result. You reach the target this week before the extra conversions.", wait: "You have already made this many conversions this week, so this pace starts next Monday.",
-      oneIn: "1 in {n}", never: "below 1 in 1 trillion", rates: "Cost and odds of each tier", colTier: "Tier and conversions", colCost: "Fire Crystals each", colOdds: "Refined Fire Crystals: chance", colMean: "Average",
-      fine: "Weeks include this one and end on Sunday (UTC). Realistic is the range that 9 out of 10 results fall in. Luckiest and unluckiest mean the top or the smallest prize on every single conversion. The plan uses the daily half-price conversion: most conversions on Monday, then one a day. If you have already converted this week, today's half price counts as used. Fire Crystals you earn later are not counted.",
+      by: "by {d}", cols: "Weekly pace|You finish|Have ready",
+      enough: "enough", likely: "{p} likely enough", short: "{n} short", faster: "{p} would finish {w} sooner, but you need {n} more Fire Crystals.",
+      maybe: "The Fire Crystals you have are enough {p} of the time. To be safe, get about {n} more.",
+      answer: "With the Fire Crystals you have, the fastest pace is {p}: {w}, by {d}.", noAnswer: "The Fire Crystals you have don't reach this target yet. The cheapest pace, {p}, needs about {n} more.", same: "{p}: same result. You reach the target this week before the extra conversions.",
+      rates: "Cost and odds of each tier", colTier: "Tier and conversions", colCost: "Fire Crystals each", colOdds: "Refined Fire Crystals: chance", colMean: "Average",
+      fine: "Weeks include this one and end on Sunday (UTC). At least 9 out of 10 players finish within these weeks and need no more Fire Crystals than shown under Have ready. The plan uses the daily half-price conversion: most conversions on Monday, then one a day. If you have already converted this week, today's half price counts as used. Fire Crystals you earn later are not counted.",
       source: "Rates: the game's Player Guides page, written by a player. WoSTools lists the same rates."
     },
     ko: {
@@ -3112,12 +3105,12 @@
       tier: "현재 5단계 중 {n}단계입니다.", tierInfo: "다음 변환에는 불의 수정 {c}개가 들고, 제련된 불의 수정 {a}~{b}개를 얻습니다.", full: "이번 주 변환 100회를 모두 마쳤습니다.", reset: "주간 횟수는 {d}에 초기화됩니다 (00:00 UTC).",
       noGoal: "목표를 입력하면 주간 변환 횟수별로 몇 주가 걸리는지 볼 수 있습니다.", reached: "이 목표에 필요한 제련된 불의 수정을 이미 가지고 있습니다.", tooFar: "이 계산기는 추가로 필요한 제련된 불의 수정 {n}개까지 계산합니다. 더 작은 목표를 입력하세요.",
       need: "제련된 불의 수정이 {n}개 더 필요합니다.", paces: "최소|표준|과금|고과금|초고과금|최대", pace: "주 {n}회 변환",
-      best: "최고의 운", mid: "현실적", worst: "최악의 운", midNote: "10번 중 9번", anyLuck: "운과 상관없이 끝나는 주는 같습니다.", chance: "확률: {o}", by: "{d}까지",
-      total: "목표까지: 불의 수정 {r}개.", week: "한 주 전체: 불의 수정 {a}개로 제련된 불의 수정 {r}개.",
-      enough: "이 속도에 필요한 불의 수정이 충분합니다.", maybe: "보유한 불의 수정으로 충분할 확률은 {p}입니다. 안전하게 하려면 약 {n}개를 더 모으세요.", short: "불의 수정이 약 {n}개 부족합니다. 지금 보유량으로는 필요한 제련된 불의 수정 {m}개 중 {r}개를 얻습니다.", ifMore: "부족한 불의 수정을 모으면:",
-      answer: "보유한 불의 수정으로 가장 빠른 속도는 {p}입니다: {w}, {d}까지.", noAnswer: "보유한 불의 수정으로는 아직 이 목표에 도달할 수 없습니다. 가장 저렴한 {p}도 약 {n}개가 더 필요합니다.", same: "{p}: 결과가 같습니다. 추가 변환 전에 이번 주에 목표에 도달합니다.", wait: "이번 주에 이미 이만큼 변환했으므로 다음 주 월요일부터 시작합니다.",
-      oneIn: "{n}분의 1", never: "1조분의 1 미만", rates: "단계별 비용과 확률", colTier: "단계와 변환 횟수", colCost: "1회당 불의 수정", colOdds: "제련된 불의 수정: 확률", colMean: "평균",
-      fine: "주 수에는 이번 주가 포함되며, 한 주는 일요일(UTC)에 끝납니다. 현실적은 10번 중 9번이 속하는 범위입니다. 최고와 최악의 운은 모든 변환에서 가장 많이 또는 가장 적게 얻는 경우입니다. 매일 첫 변환의 반값 할인을 쓰며, 대부분은 월요일에, 나머지는 하루에 한 번씩 변환합니다. 이번 주에 이미 변환했다면 오늘의 반값은 사용한 것으로 계산합니다. 앞으로 얻을 불의 수정은 포함하지 않습니다.",
+      by: "{d}까지", cols: "주간 속도|완료|준비할 양",
+      enough: "충분", likely: "{p} 확률로 충분", short: "{n}개 부족", faster: "{p}: {w} 더 빠르지만 불의 수정이 {n}개 더 필요합니다.",
+      maybe: "보유한 불의 수정으로 충분할 확률은 {p}입니다. 안전하게 하려면 약 {n}개를 더 모으세요.",
+      answer: "보유한 불의 수정으로 가장 빠른 속도는 {p}입니다: {w}, {d}까지.", noAnswer: "보유한 불의 수정으로는 아직 이 목표에 도달할 수 없습니다. 가장 저렴한 {p}도 약 {n}개가 더 필요합니다.", same: "{p}: 결과가 같습니다. 추가 변환 전에 이번 주에 목표에 도달합니다.",
+      rates: "단계별 비용과 확률", colTier: "단계와 변환 횟수", colCost: "1회당 불의 수정", colOdds: "제련된 불의 수정: 확률", colMean: "평균",
+      fine: "주 수에는 이번 주가 포함되며, 한 주는 일요일(UTC)에 끝납니다. 10명 중 9명 이상은 이 기간 안에 끝나고, 준비할 양보다 더 많은 불의 수정이 필요하지 않습니다. 매일 첫 변환의 반값 할인을 쓰며, 대부분은 월요일에, 나머지는 하루에 한 번씩 변환합니다. 이번 주에 이미 변환했다면 오늘의 반값은 사용한 것으로 계산합니다. 앞으로 얻을 불의 수정은 포함하지 않습니다.",
       source: "확률과 비용: 플레이어가 작성한 게임 내 플레이어 가이드. WoSTools의 수치도 같습니다."
     },
     zh: {
@@ -3127,12 +3120,12 @@
       tier: "你目前在第 {n} 档（共 5 档）。", tierInfo: "下一次转换消耗 {c} 火晶，获得 {a} 到 {b} 个精炼火晶。", full: "本周 100 次转换已全部用完。", reset: "每周次数于 {d} 重置（00:00 UTC）。",
       noGoal: "输入目标，即可查看每种每周次数需要几周。", reached: "你的精炼火晶已经够达到这个目标。", tooFar: "本计算器最多计算还需 {n} 个精炼火晶。请输入较小的目标。",
       need: "你还需要 {n} 个精炼火晶。", paces: "最低|标准|小氪|大氪|巨氪|上限", pace: "每周 {n} 次转换",
-      best: "运气最好", mid: "实际情况", worst: "运气最差", midNote: "10 次中有 9 次", anyLuck: "运气不影响完成的那一周。", chance: "概率：{o}", by: "{d} 前",
-      total: "达到目标：{r} 火晶。", week: "完整一周：{a} 火晶换 {r} 个精炼火晶。",
-      enough: "你的火晶足够使用这个节奏。", maybe: "你现有的火晶有 {p} 的概率足够。稳妥起见，再准备约 {n} 火晶。", short: "你还差约 {n} 火晶。现有火晶能换到所需 {m} 个精炼火晶中的 {r} 个。", ifMore: "补足缺少的火晶后：",
-      answer: "用你现有的火晶，最快的节奏是{p}：{w}，{d} 前完成。", noAnswer: "你现有的火晶还达不到这个目标。最省的节奏“{p}”还需要约 {n} 火晶。", same: "{p}：结果相同。你在用到更多次数之前，本周就能达到目标。", wait: "你本周的转换已达到这个次数，所以从下周一开始计算。",
-      oneIn: "{n} 分之 1", never: "低于 1 万亿分之 1", rates: "各档消耗与概率", colTier: "档位和次数", colCost: "每次火晶", colOdds: "精炼火晶：概率", colMean: "平均",
-      fine: "周数包含本周，每周在周日（UTC）结束。实际情况是 10 次中有 9 次会落入的范围。运气最好和最差指每一次转换都拿最高或最低奖励。计算使用每日首次半价：大部分在周一转换，之后每天一次。如果本周已经转换过，则视为今天的半价已用掉。以后获得的火晶不计算在内。",
+      by: "{d} 前", cols: "每周节奏|完成|需备好",
+      enough: "足够", likely: "{p} 概率足够", short: "还差 {n}", faster: "{p}可提前 {w}完成，但还需要 {n} 火晶。",
+      maybe: "你现有的火晶有 {p} 的概率足够。稳妥起见，再准备约 {n} 火晶。",
+      answer: "用你现有的火晶，最快的节奏是{p}：{w}，{d} 前完成。", noAnswer: "你现有的火晶还达不到这个目标。最省的节奏“{p}”还需要约 {n} 火晶。", same: "{p}：结果相同。你在用到更多次数之前，本周就能达到目标。",
+      rates: "各档消耗与概率", colTier: "档位和次数", colCost: "每次火晶", colOdds: "精炼火晶：概率", colMean: "平均",
+      fine: "周数包含本周，每周在周日（UTC）结束。10 位玩家中至少有 9 位能在这些周数内完成，所需火晶不超过“需备好”的数量。计算使用每日首次半价：大部分在周一转换，之后每天一次。如果本周已经转换过，则视为今天的半价已用掉。以后获得的火晶不计算在内。",
       source: "数据来源：游戏内的玩家攻略页面，由玩家撰写。WoSTools 列出的数据相同。"
     },
     ja: {
@@ -3142,12 +3135,12 @@
       tier: "現在は全5段階中の第{n}段階です。", tierInfo: "次の変換は火晶{c}個で、精錬火晶が{a}〜{b}個手に入ります。", full: "今週の変換100回をすべて終えています。", reset: "週の回数は{d}にリセットされます（00:00 UTC）。",
       noGoal: "目標を入力すると、週の変換回数ごとに何週間かかるかを表示します。", reached: "この目標に必要な精錬火晶はすでにそろっています。", tooFar: "この計算機で扱えるのは、あと{n}個までの精錬火晶です。目標を小さくしてください。",
       need: "精錬火晶があと{n}個必要です。", paces: "最低限|標準|課金|重課金|超重課金|上限", pace: "週{n}回変換",
-      best: "最高の運", mid: "現実的", worst: "最悪の運", midNote: "10回中9回", anyLuck: "運で終わる週は変わりません。", chance: "確率：{o}", by: "{d}まで",
-      total: "目標まで：火晶{r}個。", week: "1週間分：火晶{a}個で精錬火晶{r}個。",
-      enough: "このペースに必要な火晶は足りています。", maybe: "手持ちの火晶で足りる確率は{p}です。念のため、あと約{n}個用意しましょう。", short: "火晶が約{n}個足りません。手持ちで得られるのは、必要な精錬火晶{m}個のうち{r}個です。", ifMore: "足りない火晶がそろった場合：",
-      answer: "手持ちの火晶で最も速いペースは「{p}」です：{w}、{d}まで。", noAnswer: "手持ちの火晶ではまだこの目標に届きません。最も安いペース「{p}」でも、あと約{n}個必要です。", same: "{p}：結果は同じです。追加の変換をする前に、今週中に目標に届きます。", wait: "今週はすでにこの回数を変換済みなので、来週の月曜日から始まります。",
-      oneIn: "{n}分の1", never: "1兆分の1未満", rates: "段階ごとの費用と確率", colTier: "段階と回数", colCost: "1回の火晶", colOdds: "精錬火晶：確率", colMean: "平均",
-      fine: "週数には今週を含み、週は日曜日（UTC）に終わります。現実的は、10回中9回の結果が入る範囲です。最高の運と最悪の運は、すべての変換で最大または最小の報酬が出た場合です。毎日最初の半額変換を使い、ほとんどを月曜日に、残りを1日1回ずつ変換します。今週すでに変換している場合、今日の半額は使用済みとして計算します。今後手に入る火晶は含みません。",
+      by: "{d}まで", cols: "週のペース|完了|用意する数",
+      enough: "足りる", likely: "{p}で足りる", short: "{n}不足", faster: "{p}なら{w}早く終わりますが、火晶があと{n}個必要です。",
+      maybe: "手持ちの火晶で足りる確率は{p}です。念のため、あと約{n}個用意しましょう。",
+      answer: "手持ちの火晶で最も速いペースは「{p}」です：{w}、{d}まで。", noAnswer: "手持ちの火晶ではまだこの目標に届きません。最も安いペース「{p}」でも、あと約{n}個必要です。", same: "{p}：結果は同じです。追加の変換をする前に、今週中に目標に届きます。",
+      rates: "段階ごとの費用と確率", colTier: "段階と回数", colCost: "1回の火晶", colOdds: "精錬火晶：確率", colMean: "平均",
+      fine: "週数には今週を含み、週は日曜日（UTC）に終わります。10人中9人以上がこの週数で終わり、必要な火晶は「用意する数」以内です。毎日最初の半額変換を使い、ほとんどを月曜日に、残りを1日1回ずつ変換します。今週すでに変換している場合、今日の半額は使用済みとして計算します。今後手に入る火晶は含みません。",
       source: "数値：プレイヤーが書いたゲーム内のプレイヤーガイド。WoSToolsの数値も同じです。"
     },
     es: {
@@ -3157,12 +3150,12 @@
       tier: "Estás en el nivel {n} de 5.", tierInfo: "La próxima conversión cuesta {c} Cristales de Fuego y da de {a} a {b} Cristales de Fuego Refinados.", full: "Ya hiciste las 100 conversiones de esta semana.", reset: "La cuenta semanal se reinicia el {d} (00:00 UTC).",
       noGoal: "Escribe tu meta para ver cuántas semanas tarda cada ritmo semanal.", reached: "Ya tienes suficientes Cristales de Fuego Refinados para esta meta.", tooFar: "Esta calculadora cubre hasta {n} Cristales de Fuego Refinados más. Escribe una meta menor.",
       need: "Te faltan {n} Cristales de Fuego Refinados.", paces: "Mínimo|Estándar|Gastador|Gran gastador|Ballena|Máximo", pace: "{n} conversiones por semana",
-      best: "La mayor suerte", mid: "Realista", worst: "La peor suerte", midNote: "9 de cada 10 veces", anyLuck: "La suerte no cambia la semana en que terminas.", chance: "Probabilidad: {o}", by: "hasta el {d}",
-      total: "Hasta tu meta: {r} Cristales de Fuego.", week: "Una semana completa: {a} Cristales de Fuego por {r} Cristales de Fuego Refinados.",
-      enough: "Tienes suficientes Cristales de Fuego para este ritmo.", maybe: "Tus Cristales de Fuego alcanzan el {p} de las veces. Para ir a lo seguro, consigue unos {n} más.", short: "Te faltan unos {n} Cristales de Fuego. Con lo que tienes consigues {r} de los {m} Cristales de Fuego Refinados que necesitas.", ifMore: "Cuando tengas los Cristales de Fuego que faltan:",
-      answer: "Con los Cristales de Fuego que tienes, el ritmo más rápido es {p}: {w}, hasta el {d}.", noAnswer: "Tus Cristales de Fuego aún no alcanzan para esta meta. El ritmo más barato, {p}, necesita unos {n} más.", same: "{p}: el mismo resultado. Llegas a la meta esta semana antes de las conversiones extra.", wait: "Ya hiciste esta cantidad de conversiones esta semana, así que este ritmo empieza el próximo lunes.",
-      oneIn: "1 entre {n}", never: "menos de 1 entre 1 billón", rates: "Costo y probabilidades de cada nivel", colTier: "Nivel y conversiones", colCost: "Cristales de Fuego por conversión", colOdds: "Cristales Refinados: probabilidad", colMean: "Media",
-      fine: "Las semanas incluyen la actual y terminan el domingo (UTC). Realista es el rango en el que caen 9 de cada 10 resultados. La mayor y la peor suerte significan el premio mayor o el menor en todas las conversiones. El plan usa la conversión diaria a mitad de precio: la mayoría el lunes y luego una al día. Si ya convertiste esta semana, el descuento de hoy se cuenta como usado. No se cuentan los Cristales de Fuego que consigas después.",
+      by: "hasta el {d}", cols: "Ritmo|Terminas|Ten listos",
+      enough: "suficiente", likely: "{p} de que alcance", short: "faltan {n}", faster: "{p} terminaría {w} antes, pero necesitas {n} Cristales de Fuego más.",
+      maybe: "Tus Cristales de Fuego alcanzan el {p} de las veces. Para ir a lo seguro, consigue unos {n} más.",
+      answer: "Con los Cristales de Fuego que tienes, el ritmo más rápido es {p}: {w}, hasta el {d}.", noAnswer: "Tus Cristales de Fuego aún no alcanzan para esta meta. El ritmo más barato, {p}, necesita unos {n} más.", same: "{p}: el mismo resultado. Llegas a la meta esta semana antes de las conversiones extra.",
+      rates: "Costo y probabilidades de cada nivel", colTier: "Nivel y conversiones", colCost: "Cristales de Fuego por conversión", colOdds: "Cristales Refinados: probabilidad", colMean: "Media",
+      fine: "Las semanas incluyen la actual y terminan el domingo (UTC). Al menos 9 de cada 10 jugadores terminan en estas semanas y no necesitan más Cristales de Fuego que los de “Ten listos”. El plan usa la conversión diaria a mitad de precio: la mayoría el lunes y luego una al día. Si ya convertiste esta semana, el descuento de hoy se cuenta como usado. No se cuentan los Cristales de Fuego que consigas después.",
       source: "Datos: la página de guías de jugadores del juego, escrita por un jugador. WoSTools muestra los mismos datos."
     },
     pt: {
@@ -3172,12 +3165,12 @@
       tier: "Você está no nível {n} de 5.", tierInfo: "A próxima conversão custa {c} Cristais de Fogo e dá de {a} a {b} Cristais de Fogo Refinados.", full: "Você já fez as 100 conversões desta semana.", reset: "A contagem semanal reinicia em {d} (00:00 UTC).",
       noGoal: "Digite sua meta para ver quantas semanas leva cada ritmo semanal.", reached: "Você já tem Cristais de Fogo Refinados suficientes para esta meta.", tooFar: "Esta calculadora cobre até mais {n} Cristais de Fogo Refinados. Digite uma meta menor.",
       need: "Faltam {n} Cristais de Fogo Refinados.", paces: "Mínimo|Padrão|Gastador|Grande gastador|Baleia|Máximo", pace: "{n} conversões por semana",
-      best: "A maior sorte", mid: "Realista", worst: "A pior sorte", midNote: "9 em cada 10 vezes", anyLuck: "A sorte não muda a semana em que você termina.", chance: "Chance: {o}", by: "até {d}",
-      total: "Até sua meta: {r} Cristais de Fogo.", week: "Uma semana completa: {a} Cristais de Fogo por {r} Cristais de Fogo Refinados.",
-      enough: "Você tem Cristais de Fogo suficientes para este ritmo.", maybe: "Seus Cristais de Fogo bastam em {p} das vezes. Para garantir, consiga cerca de {n} a mais.", short: "Faltam cerca de {n} Cristais de Fogo. O que você tem rende {r} dos {m} Cristais de Fogo Refinados de que precisa.", ifMore: "Quando tiver os Cristais de Fogo que faltam:",
-      answer: "Com os Cristais de Fogo que você tem, o ritmo mais rápido é {p}: {w}, até {d}.", noAnswer: "Seus Cristais de Fogo ainda não chegam a esta meta. O ritmo mais barato, {p}, precisa de cerca de {n} a mais.", same: "{p}: mesmo resultado. Você chega à meta nesta semana antes das conversões extras.", wait: "Você já fez essa quantidade de conversões nesta semana, então este ritmo começa na próxima segunda-feira.",
-      oneIn: "1 em {n}", never: "menos de 1 em 1 trilhão", rates: "Custo e chances de cada nível", colTier: "Nível e conversões", colCost: "Cristais de Fogo por conversão", colOdds: "Cristais Refinados: chance", colMean: "Média",
-      fine: "As semanas incluem a atual e terminam no domingo (UTC). Realista é a faixa em que caem 9 de cada 10 resultados. A maior e a pior sorte significam o prêmio maior ou o menor em todas as conversões. O plano usa a conversão diária pela metade do preço: a maioria na segunda-feira e depois uma por dia. Se você já converteu nesta semana, o desconto de hoje conta como usado. Cristais de Fogo que você ganhar depois não entram na conta.",
+      by: "até {d}", cols: "Ritmo|Você termina|Tenha prontos",
+      enough: "suficiente", likely: "{p} de bastar", short: "faltam {n}", faster: "{p} terminaria {w} antes, mas você precisa de mais {n} Cristais de Fogo.",
+      maybe: "Seus Cristais de Fogo bastam em {p} das vezes. Para garantir, consiga cerca de {n} a mais.",
+      answer: "Com os Cristais de Fogo que você tem, o ritmo mais rápido é {p}: {w}, até {d}.", noAnswer: "Seus Cristais de Fogo ainda não chegam a esta meta. O ritmo mais barato, {p}, precisa de cerca de {n} a mais.", same: "{p}: mesmo resultado. Você chega à meta nesta semana antes das conversões extras.",
+      rates: "Custo e chances de cada nível", colTier: "Nível e conversões", colCost: "Cristais de Fogo por conversão", colOdds: "Cristais Refinados: chance", colMean: "Média",
+      fine: "As semanas incluem a atual e terminam no domingo (UTC). Pelo menos 9 em cada 10 jogadores terminam nestas semanas e não precisam de mais Cristais de Fogo do que o valor em “Tenha prontos”. O plano usa a conversão diária pela metade do preço: a maioria na segunda-feira e depois uma por dia. Se você já converteu nesta semana, o desconto de hoje conta como usado. Cristais de Fogo que você ganhar depois não entram na conta.",
       source: "Dados: a página de guias de jogadores do jogo, escrita por um jogador. O WoSTools mostra os mesmos dados."
     },
     tr: {
@@ -3187,12 +3180,12 @@
       tier: "5 kademeden {n}. kademedesiniz.", tierInfo: "Sonraki dönüştürme {c} Ateş Kristali harcar ve {a} ile {b} arası Rafine Ateş Kristali verir.", full: "Bu haftaki 100 dönüştürmenin hepsini yaptınız.", reset: "Haftalık sayaç {d} günü sıfırlanır (00:00 UTC).",
       noGoal: "Her haftalık temponun kaç hafta sürdüğünü görmek için hedefinizi girin.", reached: "Bu hedef için yeterli Rafine Ateş Kristaliniz zaten var.", tooFar: "Bu hesaplayıcı en fazla {n} ek Rafine Ateş Kristalini hesaplar. Daha küçük bir hedef girin.",
       need: "{n} Rafine Ateş Kristali daha gerekiyor.", paces: "Asgari|Standart|Harcayan|Çok harcayan|Balina|Azami", pace: "haftada {n} dönüştürme",
-      best: "En iyi şans", mid: "Gerçekçi", worst: "En kötü şans", midNote: "10 seferin 9'unda", anyLuck: "Şans, bitirdiğiniz haftayı değiştirmez.", chance: "İhtimal: {o}", by: "son gün {d}",
-      total: "Hedefe kadar: {r} Ateş Kristali.", week: "Tam bir hafta: {a} Ateş Kristali ile {r} Rafine Ateş Kristali.",
-      enough: "Bu tempo için yeterli Ateş Kristaliniz var.", maybe: "Elinizdeki Ateş Kristallerinin yetme ihtimali {p}. Garanti için yaklaşık {n} tane daha edinin.", short: "Yaklaşık {n} Ateş Kristali eksiğiniz var. Elinizdekiler, gereken {m} Rafine Ateş Kristalinin {r} kadarını verir.", ifMore: "Eksik Ateş Kristallerini tamamlayınca:",
-      answer: "Elinizdeki Ateş Kristalleriyle en hızlı tempo {p}: {w}, son gün {d}.", noAnswer: "Elinizdeki Ateş Kristalleri bu hedefe henüz yetmiyor. En ucuz tempo olan {p} için yaklaşık {n} tane daha gerekiyor.", same: "{p}: sonuç aynı. Ek dönüştürmelere gerek kalmadan bu hafta hedefe ulaşırsınız.", wait: "Bu hafta zaten bu kadar dönüştürme yaptınız, bu yüzden bu tempo gelecek pazartesi başlar.",
-      oneIn: "{n} içinde 1", never: "1 trilyonda 1'den az", rates: "Her kademenin maliyeti ve ihtimalleri", colTier: "Kademe ve dönüştürme", colCost: "Dönüştürme başına Ateş Kristali", colOdds: "Rafine Ateş Kristali: ihtimal", colMean: "Ortalama",
-      fine: "Haftalara bu hafta dahildir ve haftalar pazar günü (UTC) biter. Gerçekçi, 10 sonuçtan 9'unun düştüğü aralıktır. En iyi ve en kötü şans, her dönüştürmede en büyük veya en küçük ödül demektir. Plan günlük yarı fiyatlı dönüştürmeyi kullanır: çoğu pazartesi, sonra günde bir tane. Bu hafta dönüştürme yaptıysanız bugünün indirimi kullanılmış sayılır. Sonradan kazanacağınız Ateş Kristalleri hesaba katılmaz.",
+      by: "son gün {d}", cols: "Tempo|Bitiş|Hazır olsun",
+      enough: "yeterli", likely: "yetme ihtimali {p}", short: "{n} eksik", faster: "{p} ile {w} daha erken biter, ama {n} Ateş Kristali daha gerekir.",
+      maybe: "Elinizdeki Ateş Kristallerinin yetme ihtimali {p}. Garanti için yaklaşık {n} tane daha edinin.",
+      answer: "Elinizdeki Ateş Kristalleriyle en hızlı tempo {p}: {w}, son gün {d}.", noAnswer: "Elinizdeki Ateş Kristalleri bu hedefe henüz yetmiyor. En ucuz tempo olan {p} için yaklaşık {n} tane daha gerekiyor.", same: "{p}: sonuç aynı. Ek dönüştürmelere gerek kalmadan bu hafta hedefe ulaşırsınız.",
+      rates: "Her kademenin maliyeti ve ihtimalleri", colTier: "Kademe ve dönüştürme", colCost: "Dönüştürme başına Ateş Kristali", colOdds: "Rafine Ateş Kristali: ihtimal", colMean: "Ortalama",
+      fine: "Haftalara bu hafta dahildir ve haftalar pazar günü (UTC) biter. 10 oyuncudan en az 9'u bu haftalarda bitirir ve “Hazır olsun” sütunundakinden fazla Ateş Kristaline ihtiyaç duymaz. Plan günlük yarı fiyatlı dönüştürmeyi kullanır: çoğu pazartesi, sonra günde bir tane. Bu hafta dönüştürme yaptıysanız bugünün indirimi kullanılmış sayılır. Sonradan kazanacağınız Ateş Kristalleri hesaba katılmaz.",
       source: "Oranlar: oyundaki oyuncu rehberleri sayfası, bir oyuncu tarafından yazıldı. WoSTools aynı oranları gösteriyor."
     },
     ar: {
@@ -3202,12 +3195,12 @@
       tier: "أنت في المستوى {n} من 5.", tierInfo: "التحويل التالي يكلف {c} من الكريستال الناري ويعطي من {a} إلى {b} من الكريستال الناري المكرر.", full: "أجريت كل التحويلات الـ 100 لهذا الأسبوع.", reset: "يُعاد ضبط العدد الأسبوعي في {d} (00:00 UTC).",
       noGoal: "أدخل هدفك لترى كم أسبوعًا يستغرق كل معدل أسبوعي.", reached: "لديك بالفعل ما يكفي من الكريستال الناري المكرر لهذا الهدف.", tooFar: "تغطي هذه الحاسبة حتى {n} إضافية من الكريستال الناري المكرر. أدخل هدفًا أصغر.",
       need: "تحتاج إلى {n} إضافية من الكريستال الناري المكرر.", paces: "الحد الأدنى|عادي|منفق|منفق كبير|حوت|الحد الأقصى", pace: "عدد التحويلات أسبوعيًا: {n}",
-      best: "أفضل حظ ممكن", mid: "الواقعي", worst: "أسوأ حظ ممكن", midNote: "9 من كل 10 مرات", anyLuck: "الحظ لا يغير الأسبوع الذي تنتهي فيه.", chance: "الاحتمال: {o}", by: "حتى {d}",
-      total: "حتى هدفك: {r} من الكريستال الناري.", week: "أسبوع كامل: {a} من الكريستال الناري مقابل {r} من الكريستال الناري المكرر.",
-      enough: "لديك ما يكفي من الكريستال الناري لهذا المعدل.", maybe: "ما لديك من الكريستال الناري يكفي بنسبة {p}. لتكون في أمان، اجمع نحو {n} إضافية.", short: "ينقصك نحو {n} من الكريستال الناري. ما لديك يعطيك {r} من أصل {m} تحتاجها من الكريستال الناري المكرر.", ifMore: "بعد أن تجمع الكريستال الناري الناقص:",
-      answer: "بما لديك من الكريستال الناري، أسرع معدل هو {p}: {w}، حتى {d}.", noAnswer: "ما لديك من الكريستال الناري لا يكفي لهذا الهدف بعد. أرخص معدل، {p}، يحتاج إلى نحو {n} إضافية.", same: "{p}: النتيجة نفسها. تصل إلى هدفك هذا الأسبوع قبل التحويلات الإضافية.", wait: "أجريت هذا العدد من التحويلات هذا الأسبوع، لذلك يبدأ هذا المعدل يوم الاثنين القادم.",
-      oneIn: "1 من {n}", never: "أقل من 1 من تريليون", rates: "تكلفة كل مستوى واحتمالاته", colTier: "المستوى والتحويلات", colCost: "الكريستال الناري لكل تحويل", colOdds: "الكريستال المكرر: الاحتمال", colMean: "المتوسط",
-      fine: "تشمل الأسابيع الأسبوع الحالي، وينتهي كل أسبوع يوم الأحد (UTC). الواقعي هو النطاق الذي تقع فيه 9 من كل 10 نتائج. أفضل حظ وأسوأ حظ يعنيان أكبر جائزة أو أصغر جائزة في كل تحويل. تستخدم الخطة التحويل اليومي بنصف السعر: معظم التحويلات يوم الاثنين ثم تحويل واحد يوميًا. إذا أجريت تحويلات هذا الأسبوع، يُعد خصم اليوم مستخدمًا. لا يُحسب الكريستال الناري الذي ستكسبه لاحقًا.",
+      by: "حتى {d}", cols: "المعدل|تنتهي|جهّز",
+      enough: "يكفي", likely: "احتمال الكفاية {p}", short: "ينقصك {n}", faster: "{p} أسرع، والوقت الذي توفره: {w}، لكنك تحتاج إلى {n} إضافية من الكريستال الناري.",
+      maybe: "ما لديك من الكريستال الناري يكفي بنسبة {p}. لتكون في أمان، اجمع نحو {n} إضافية.",
+      answer: "بما لديك من الكريستال الناري، أسرع معدل هو {p}: {w}، حتى {d}.", noAnswer: "ما لديك من الكريستال الناري لا يكفي لهذا الهدف بعد. أرخص معدل، {p}، يحتاج إلى نحو {n} إضافية.", same: "{p}: النتيجة نفسها. تصل إلى هدفك هذا الأسبوع قبل التحويلات الإضافية.",
+      rates: "تكلفة كل مستوى واحتمالاته", colTier: "المستوى والتحويلات", colCost: "الكريستال الناري لكل تحويل", colOdds: "الكريستال المكرر: الاحتمال", colMean: "المتوسط",
+      fine: "تشمل الأسابيع الأسبوع الحالي، وينتهي كل أسبوع يوم الأحد (UTC). ينتهي 9 من كل 10 لاعبين على الأقل خلال هذه الأسابيع، ولا يحتاجون إلى كريستال ناري أكثر من المذكور تحت «جهّز». تستخدم الخطة التحويل اليومي بنصف السعر: معظم التحويلات يوم الاثنين ثم تحويل واحد يوميًا. إذا أجريت تحويلات هذا الأسبوع، يُعد خصم اليوم مستخدمًا. لا يُحسب الكريستال الناري الذي ستكسبه لاحقًا.",
       source: "الأرقام: صفحة أدلة اللاعبين داخل اللعبة، كتبها أحد اللاعبين. يعرض WoSTools الأرقام نفسها."
     },
     id: {
@@ -3217,12 +3210,12 @@
       tier: "Kamu di Tier {n} dari 5.", tierInfo: "Konversi berikutnya memakai {c} Kristal Api dan memberi {a} sampai {b} Kristal Api Murni.", full: "Semua 100 konversi minggu ini sudah dipakai.", reset: "Hitungan mingguan direset pada {d} (00:00 UTC).",
       noGoal: "Masukkan target untuk melihat berapa minggu yang dibutuhkan tiap laju mingguan.", reached: "Kristal Api Murni kamu sudah cukup untuk target ini.", tooFar: "Kalkulator ini menghitung sampai {n} Kristal Api Murni lagi. Masukkan target yang lebih kecil.",
       need: "Kamu butuh {n} Kristal Api Murni lagi.", paces: "Minimum|Standar|Spender|Spender Besar|Sultan|Maksimum", pace: "{n} konversi per minggu",
-      best: "Paling beruntung", mid: "Realistis", worst: "Paling sial", midNote: "9 dari 10 kali", anyLuck: "Keberuntungan tidak mengubah minggu selesainya.", chance: "Peluang: {o}", by: "sampai {d}",
-      total: "Sampai target: {r} Kristal Api.", week: "Seminggu penuh: {a} Kristal Api untuk {r} Kristal Api Murni.",
-      enough: "Kristal Api kamu cukup untuk laju ini.", maybe: "Peluang Kristal Api kamu cukup adalah {p}. Agar aman, kumpulkan sekitar {n} lagi.", short: "Kamu kurang sekitar {n} Kristal Api. Yang kamu punya memberi {r} dari {m} Kristal Api Murni yang dibutuhkan.", ifMore: "Setelah Kristal Api yang kurang terkumpul:",
-      answer: "Dengan Kristal Api yang kamu punya, laju tercepat adalah {p}: {w}, sampai {d}.", noAnswer: "Kristal Api kamu belum cukup untuk target ini. Laju termurah, {p}, butuh sekitar {n} lagi.", same: "{p}: hasilnya sama. Kamu mencapai target minggu ini sebelum konversi tambahan.", wait: "Konversi minggu ini sudah mencapai jumlah ini, jadi laju ini mulai Senin depan.",
-      oneIn: "1 dari {n}", never: "di bawah 1 dari 1 triliun", rates: "Biaya dan peluang tiap tier", colTier: "Tier dan konversi", colCost: "Kristal Api per konversi", colOdds: "Kristal Api Murni: peluang", colMean: "Rata-rata",
-      fine: "Jumlah minggu termasuk minggu ini dan berakhir hari Minggu (UTC). Realistis adalah rentang tempat 9 dari 10 hasil berada. Paling beruntung dan paling sial berarti hadiah terbesar atau terkecil di setiap konversi. Rencana ini memakai konversi harian setengah harga: sebagian besar pada hari Senin, lalu satu per hari. Jika kamu sudah mengonversi minggu ini, diskon hari ini dihitung sudah terpakai. Kristal Api yang didapat nanti tidak dihitung.",
+      by: "sampai {d}", cols: "Laju|Selesai|Siapkan",
+      enough: "cukup", likely: "{p} mungkin cukup", short: "kurang {n}", faster: "{p} selesai {w} lebih cepat, tetapi kamu butuh {n} Kristal Api lagi.",
+      maybe: "Peluang Kristal Api kamu cukup adalah {p}. Agar aman, kumpulkan sekitar {n} lagi.",
+      answer: "Dengan Kristal Api yang kamu punya, laju tercepat adalah {p}: {w}, sampai {d}.", noAnswer: "Kristal Api kamu belum cukup untuk target ini. Laju termurah, {p}, butuh sekitar {n} lagi.", same: "{p}: hasilnya sama. Kamu mencapai target minggu ini sebelum konversi tambahan.",
+      rates: "Biaya dan peluang tiap tier", colTier: "Tier dan konversi", colCost: "Kristal Api per konversi", colOdds: "Kristal Api Murni: peluang", colMean: "Rata-rata",
+      fine: "Jumlah minggu termasuk minggu ini dan berakhir hari Minggu (UTC). Setidaknya 9 dari 10 pemain selesai dalam minggu ini dan tidak butuh Kristal Api lebih dari angka di kolom Siapkan. Rencana ini memakai konversi harian setengah harga: sebagian besar pada hari Senin, lalu satu per hari. Jika kamu sudah mengonversi minggu ini, diskon hari ini dihitung sudah terpakai. Kristal Api yang didapat nanti tidak dihitung.",
       source: "Angka: halaman panduan pemain di dalam game, ditulis oleh seorang pemain. WoSTools mencantumkan angka yang sama."
     },
     de: {
@@ -3232,12 +3225,12 @@
       tier: "Du bist in Stufe {n} von 5.", tierInfo: "Die nächste Umwandlung kostet {c} Feuerkristalle und bringt {a} bis {b} Veredelte Feuerkristalle.", full: "Du hast alle 100 Umwandlungen dieser Woche gemacht.", reset: "Der Wochenzähler startet neu am {d} (00:00 UTC).",
       noGoal: "Gib dein Ziel ein, um zu sehen, wie viele Wochen jedes Wochentempo braucht.", reached: "Du hast schon genug Veredelte Feuerkristalle für dieses Ziel.", tooFar: "Dieser Rechner reicht bis zu {n} weiteren Veredelten Feuerkristallen. Gib ein kleineres Ziel ein.",
       need: "Dir fehlen noch {n} Veredelte Feuerkristalle.", paces: "Minimum|Standard|Spender|Großer Spender|Wal|Maximum", pace: "{n} Umwandlungen pro Woche",
-      best: "Größtes Glück", mid: "Realistisch", worst: "Größtes Pech", midNote: "In 9 von 10 Fällen", anyLuck: "Glück ändert nichts an der Woche, in der du fertig bist.", chance: "Chance: {o}", by: "bis {d}",
-      total: "Bis zum Ziel: {r} Feuerkristalle.", week: "Eine volle Woche: {a} Feuerkristalle für {r} Veredelte Feuerkristalle.",
-      enough: "Du hast genug Feuerkristalle für dieses Tempo.", maybe: "Deine Feuerkristalle reichen mit einer Chance von {p}. Zur Sicherheit besorge etwa {n} mehr.", short: "Dir fehlen etwa {n} Feuerkristalle. Dein Vorrat bringt {r} der {m} Veredelten Feuerkristalle, die du brauchst.", ifMore: "Sobald du die fehlenden Feuerkristalle hast:",
-      answer: "Mit deinen Feuerkristallen ist {p} das schnellste Tempo: {w}, bis {d}.", noAnswer: "Deine Feuerkristalle reichen noch nicht für dieses Ziel. Das günstigste Tempo, {p}, braucht etwa {n} mehr.", same: "{p}: gleiches Ergebnis. Du erreichst das Ziel diese Woche vor den zusätzlichen Umwandlungen.", wait: "Du hast diese Woche schon so viele Umwandlungen gemacht, daher beginnt dieses Tempo nächsten Montag.",
-      oneIn: "1 zu {n}", never: "unter 1 zu 1 Billion", rates: "Kosten und Chancen jeder Stufe", colTier: "Stufe und Umwandlungen", colCost: "Feuerkristalle pro Umwandlung", colOdds: "Veredelte Feuerkristalle: Chance", colMean: "Schnitt",
-      fine: "Die Wochen zählen diese mit und enden am Sonntag (UTC). Realistisch ist der Bereich, in dem 9 von 10 Ergebnissen liegen. Größtes Glück und größtes Pech heißen: bei jeder einzelnen Umwandlung der höchste oder der kleinste Gewinn. Der Plan nutzt die tägliche Umwandlung zum halben Preis: die meisten am Montag, danach eine pro Tag. Wenn du diese Woche schon umgewandelt hast, gilt der heutige halbe Preis als verbraucht. Feuerkristalle, die du später bekommst, sind nicht eingerechnet.",
+      by: "bis {d}", cols: "Tempo|Fertig|Bereithalten",
+      enough: "genug", likely: "reicht zu {p}", short: "{n} fehlen", faster: "{p} wäre {w} früher fertig, aber du brauchst {n} Feuerkristalle mehr.",
+      maybe: "Deine Feuerkristalle reichen mit einer Chance von {p}. Zur Sicherheit besorge etwa {n} mehr.",
+      answer: "Mit deinen Feuerkristallen ist {p} das schnellste Tempo: {w}, bis {d}.", noAnswer: "Deine Feuerkristalle reichen noch nicht für dieses Ziel. Das günstigste Tempo, {p}, braucht etwa {n} mehr.", same: "{p}: gleiches Ergebnis. Du erreichst das Ziel diese Woche vor den zusätzlichen Umwandlungen.",
+      rates: "Kosten und Chancen jeder Stufe", colTier: "Stufe und Umwandlungen", colCost: "Feuerkristalle pro Umwandlung", colOdds: "Veredelte Feuerkristalle: Chance", colMean: "Schnitt",
+      fine: "Die Wochen zählen diese mit und enden am Sonntag (UTC). Mindestens 9 von 10 Spielern sind in diesen Wochen fertig und brauchen nicht mehr Feuerkristalle als unter „Bereithalten“. Der Plan nutzt die tägliche Umwandlung zum halben Preis: die meisten am Montag, danach eine pro Tag. Wenn du diese Woche schon umgewandelt hast, gilt der heutige halbe Preis als verbraucht. Feuerkristalle, die du später bekommst, sind nicht eingerechnet.",
       source: "Werte: die Seite mit Spieler-Guides im Spiel, geschrieben von einem Spieler. WoSTools nennt dieselben Werte."
     },
     fr: {
@@ -3247,12 +3240,12 @@
       tier: "Vous êtes au palier {n} sur 5.", tierInfo: "La prochaine conversion coûte {c} Cristaux Ardents et donne de {a} à {b} Cristaux Ardents Raffinés.", full: "Vous avez fait les 100 conversions de cette semaine.", reset: "Le compteur hebdomadaire est remis à zéro le {d} (00:00 UTC).",
       noGoal: "Saisissez votre objectif pour voir combien de semaines demande chaque rythme.", reached: "Vous avez déjà assez de Cristaux Ardents Raffinés pour cet objectif.", tooFar: "Ce calculateur va jusqu’à {n} Cristaux Ardents Raffinés de plus. Saisissez un objectif plus petit.",
       need: "Il vous manque {n} Cristaux Ardents Raffinés.", paces: "Minimum|Standard|Dépensier|Gros dépensier|Baleine|Maximum", pace: "{n} conversions par semaine",
-      best: "Chance maximale", mid: "Réaliste", worst: "Malchance maximale", midNote: "9 fois sur 10", anyLuck: "La chance ne change pas la semaine où vous finissez.", chance: "Probabilité : {o}", by: "d’ici le {d}",
-      total: "Jusqu’à votre objectif : {r} Cristaux Ardents.", week: "Une semaine complète : {a} Cristaux Ardents pour {r} Cristaux Ardents Raffinés.",
-      enough: "Vous avez assez de Cristaux Ardents pour ce rythme.", maybe: "Vos Cristaux Ardents suffisent dans {p} des cas. Par sécurité, prévoyez-en environ {n} de plus.", short: "Il vous manque environ {n} Cristaux Ardents. Vos réserves donnent {r} des {m} Cristaux Ardents Raffinés nécessaires.", ifMore: "Une fois les Cristaux Ardents manquants obtenus :",
-      answer: "Avec vos Cristaux Ardents, le rythme le plus rapide est {p} : {w}, d’ici le {d}.", noAnswer: "Vos Cristaux Ardents ne suffisent pas encore pour cet objectif. Le rythme le moins cher, {p}, en demande environ {n} de plus.", same: "{p} : même résultat. Vous atteignez l’objectif cette semaine avant les conversions supplémentaires.", wait: "Vous avez déjà fait autant de conversions cette semaine, ce rythme commence donc lundi prochain.",
-      oneIn: "1 sur {n}", never: "moins de 1 sur 1 billion", rates: "Coût et probabilités de chaque palier", colTier: "Palier et conversions", colCost: "Cristaux Ardents par conversion", colOdds: "Cristaux Raffinés : probabilité", colMean: "Moyenne",
-      fine: "Les semaines comptent celle-ci et se terminent le dimanche (UTC). Réaliste est la plage où tombent 9 résultats sur 10. Chance et malchance maximales : le plus gros ou le plus petit gain à chaque conversion. Le plan utilise la conversion quotidienne à moitié prix : la plupart le lundi, puis une par jour. Si vous avez déjà converti cette semaine, le demi-tarif du jour compte comme utilisé. Les Cristaux Ardents que vous gagnerez plus tard ne sont pas comptés.",
+      by: "d’ici le {d}", cols: "Rythme|Vous finissez|À prévoir",
+      enough: "suffisant", likely: "suffit à {p}", short: "il manque {n}", faster: "{p} finirait {w} plus tôt, mais il vous faut {n} Cristaux Ardents de plus.",
+      maybe: "Vos Cristaux Ardents suffisent dans {p} des cas. Par sécurité, prévoyez-en environ {n} de plus.",
+      answer: "Avec vos Cristaux Ardents, le rythme le plus rapide est {p} : {w}, d’ici le {d}.", noAnswer: "Vos Cristaux Ardents ne suffisent pas encore pour cet objectif. Le rythme le moins cher, {p}, en demande environ {n} de plus.", same: "{p} : même résultat. Vous atteignez l’objectif cette semaine avant les conversions supplémentaires.",
+      rates: "Coût et probabilités de chaque palier", colTier: "Palier et conversions", colCost: "Cristaux Ardents par conversion", colOdds: "Cristaux Raffinés : probabilité", colMean: "Moyenne",
+      fine: "Les semaines comptent celle-ci et se terminent le dimanche (UTC). Au moins 9 joueurs sur 10 finissent dans ces semaines et n’ont pas besoin de plus de Cristaux Ardents que sous « À prévoir ». Le plan utilise la conversion quotidienne à moitié prix : la plupart le lundi, puis une par jour. Si vous avez déjà converti cette semaine, le demi-tarif du jour compte comme utilisé. Les Cristaux Ardents que vous gagnerez plus tard ne sont pas comptés.",
       source: "Chiffres : la page des guides de joueurs du jeu, écrite par un joueur. WoSTools donne les mêmes chiffres."
     },
     it: {
@@ -3262,12 +3255,12 @@
       tier: "Sei al livello {n} di 5.", tierInfo: "La prossima conversione costa {c} Cristalli di Fuoco e dà da {a} a {b} Cristalli di Fuoco Raffinati.", full: "Hai fatto tutte le 100 conversioni di questa settimana.", reset: "Il conteggio settimanale si azzera il {d} (00:00 UTC).",
       noGoal: "Inserisci l’obiettivo per vedere quante settimane richiede ogni ritmo settimanale.", reached: "Hai già abbastanza Cristalli di Fuoco Raffinati per questo obiettivo.", tooFar: "Questo calcolatore arriva fino ad altri {n} Cristalli di Fuoco Raffinati. Inserisci un obiettivo più piccolo.",
       need: "Ti mancano {n} Cristalli di Fuoco Raffinati.", paces: "Minimo|Standard|Spendaccione|Grande spendaccione|Balena|Massimo", pace: "{n} conversioni a settimana",
-      best: "Fortuna massima", mid: "Realistico", worst: "Sfortuna massima", midNote: "9 volte su 10", anyLuck: "La fortuna non cambia la settimana in cui finisci.", chance: "Probabilità: {o}", by: "entro il {d}",
-      total: "Fino all’obiettivo: {r} Cristalli di Fuoco.", week: "Una settimana intera: {a} Cristalli di Fuoco per {r} Cristalli di Fuoco Raffinati.",
-      enough: "Hai abbastanza Cristalli di Fuoco per questo ritmo.", maybe: "I tuoi Cristalli di Fuoco bastano nel {p} dei casi. Per sicurezza, procurane circa {n} in più.", short: "Ti mancano circa {n} Cristalli di Fuoco. Quelli che hai danno {r} dei {m} Cristalli di Fuoco Raffinati che ti servono.", ifMore: "Quando avrai i Cristalli di Fuoco mancanti:",
-      answer: "Con i Cristalli di Fuoco che hai, il ritmo più veloce è {p}: {w}, entro il {d}.", noAnswer: "I tuoi Cristalli di Fuoco non bastano ancora per questo obiettivo. Il ritmo più economico, {p}, ne richiede circa {n} in più.", same: "{p}: stesso risultato. Raggiungi l’obiettivo questa settimana prima delle conversioni in più.", wait: "Hai già fatto questo numero di conversioni questa settimana, quindi questo ritmo parte lunedì prossimo.",
-      oneIn: "1 su {n}", never: "meno di 1 su 1 bilione", rates: "Costo e probabilità di ogni livello", colTier: "Livello e conversioni", colCost: "Cristalli di Fuoco per conversione", colOdds: "Cristalli Raffinati: probabilità", colMean: "Media",
-      fine: "Le settimane comprendono quella attuale e finiscono la domenica (UTC). Realistico è l’intervallo in cui cadono 9 risultati su 10. Fortuna e sfortuna massime significano il premio più alto o più basso a ogni singola conversione. Il piano usa la conversione giornaliera a metà prezzo: la maggior parte il lunedì, poi una al giorno. Se questa settimana hai già convertito, lo sconto di oggi conta come usato. I Cristalli di Fuoco che otterrai dopo non sono contati.",
+      by: "entro il {d}", cols: "Ritmo|Finisci|Tieni pronti",
+      enough: "bastano", likely: "bastano al {p}", short: "ne mancano {n}", faster: "{p} finirebbe {w} prima, ma ti servono altri {n} Cristalli di Fuoco.",
+      maybe: "I tuoi Cristalli di Fuoco bastano nel {p} dei casi. Per sicurezza, procurane circa {n} in più.",
+      answer: "Con i Cristalli di Fuoco che hai, il ritmo più veloce è {p}: {w}, entro il {d}.", noAnswer: "I tuoi Cristalli di Fuoco non bastano ancora per questo obiettivo. Il ritmo più economico, {p}, ne richiede circa {n} in più.", same: "{p}: stesso risultato. Raggiungi l’obiettivo questa settimana prima delle conversioni in più.",
+      rates: "Costo e probabilità di ogni livello", colTier: "Livello e conversioni", colCost: "Cristalli di Fuoco per conversione", colOdds: "Cristalli Raffinati: probabilità", colMean: "Media",
+      fine: "Le settimane comprendono quella attuale e finiscono la domenica (UTC). Almeno 9 giocatori su 10 finiscono in queste settimane e non hanno bisogno di più Cristalli di Fuoco di quelli in “Tieni pronti”. Il piano usa la conversione giornaliera a metà prezzo: la maggior parte il lunedì, poi una al giorno. Se questa settimana hai già convertito, lo sconto di oggi conta come usato. I Cristalli di Fuoco che otterrai dopo non sono contati.",
       source: "Dati: la pagina delle guide dei giocatori nel gioco, scritta da un giocatore. WoSTools riporta gli stessi dati."
     }
   };
@@ -5137,19 +5130,14 @@
   }
 
   /* The chances of one plan, worked out exactly, one conversion after another. Weeks count this one.
-     best and worst: the top or the smallest prize every time, with their chances. weeks and spend: the range
-     that holds 9 out of 10 results. reach: the chance that the Fire Crystals owned are enough; gives: the
-     Refined Fire Crystals they bring, 9 out of 10 times, up to what is needed. */
+     weeks and spend: the range that holds 9 out of 10 results. reach: the chance that the Fire Crystals owned
+     are enough. worst: the weeks it takes with the smallest prize every time. */
   function rfcForecast(need, pace, done, daysLeft, fc) {
     const first = rfcWeek(done, pace, daysLeft);
     const full = rfcWeek(0, pace, 7);
-    const weeksAt = prize => {
-      const sum = week => week.reduce((n, c) => n + c.step[prize], 0);
-      return 1 + Math.max(0, Math.ceil((need - sum(first)) / sum(full)));
-    };
-    const best = weeksAt('max');
-    const worst = weeksAt('min');
-    const out = { best, worst, bestOdds: 0, worstOdds: 0, weeks: [0, 0], spend: [0, 0], reach: 0, gives: [0, 0] };
+    const least = week => week.reduce((n, c) => n + c.step.min, 0);
+    const worst = 1 + Math.max(0, Math.ceil((need - least(first)) / least(full)));
+    const out = { worst, weeks: [0, 0], spend: [0, 0], reach: 0 };
     let open = new Float64Array(need); // open[n] = chance of having n so far and not being done
     let next = new Float64Array(need);
     open[0] = 1;
@@ -5158,16 +5146,7 @@
     let left = 1; // chance of not being done yet
     let reached = 0;
     let spent = 0;
-    const share = part => { // the amount that this part of the results stays at or below
-      let sum = 0;
-      for (let n = low; n <= high; n += 1) {
-        sum += open[n];
-        if (sum >= part) return n;
-      }
-      return need;
-    };
     for (let w = 1; w <= worst; w += 1) {
-      if (w === worst) out.worstOdds = left;
       (w === 1 ? first : full).forEach(({ step, cost }) => {
         if (!left) return;
         next.fill(0, low, high + step.max + 1);
@@ -5184,28 +5163,13 @@
         left = 0;
         for (let n = low; n <= high; n += 1) left += open[n];
         spent += cost;
-        if (spent <= fc) Object.assign(out, { reach: left ? reached : 1, gives: [share(0.05), share(0.95)] });
+        if (spent <= fc) out.reach = left ? reached : 1;
         [0.05, 0.95].forEach((part, i) => {
           if (!out.weeks[i] && (reached >= part || !left)) { out.weeks[i] = w; out.spend[i] = spent; }
         });
       });
-      if (w === best) out.bestOdds = Math.min(1, reached);
     }
     return out;
-  }
-
-  /* What one full week brings, 9 out of 10 times */
-  function rfcWeekGives(week) {
-    let odds = [1];
-    week.forEach(({ step }) => {
-      const sum = Array(odds.length + step.max).fill(0);
-      odds.forEach((p, n) => step.odds.forEach(([won, chance]) => { sum[n + won] += p * chance; }));
-      odds = sum;
-    });
-    return [0.05, 0.95].map(part => {
-      let sum = 0;
-      return odds.findIndex(p => { sum += p; return sum >= part; });
-    });
   }
 
   const rf = (key, vars = {}) => (RFC_I18N[currentLang] || RFC_I18N.en)[key].replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -5217,16 +5181,6 @@
     return text.includes(fmtNum(b)) ? text.replace(fmtNum(b), rfcSpan([a, b])) : `${rfcWeeks(a)} – ${text}`; // Arabic writes 2 weeks as one word
   }
   const rfcPercent = (p, digits) => new Intl.NumberFormat(tx('locale'), { style: 'percent', maximumFractionDigits: digits }).format(p);
-  function rfcOdds(p) {
-    if (p >= 1) return rfcPercent(1, 0);
-    if (p > 0.99) return `>${rfcPercent(0.99, 0)}`;
-    if (p >= 0.01) return rfcPercent(p, 0);
-    if (p < 1e-12) return rf('never');
-    const n = 1 / p;
-    const size = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
-    return rf('oneIn', { n: fmtNum(Math.round(n / size) * size) });
-  }
-
   const RFC_KEY = 'wos_rfc_calculator_v1';
   const RFC_FIELDS = ['done', 'fc', 'have', 'goal'];
   const rfcView = { open: false, step: 0 };
@@ -5318,29 +5272,29 @@
     const same = enoughAt < 0 ? [] : plans.slice(enoughAt + 1);
     if (same.length) plans = plans.slice(0, enoughAt + 1);
 
+    const canPay = plans.filter(p => p.reach >= 0.95).sort((a, b) => a.weeks[1] - b.weeks[1] || a.spend[1] - b.spend[1])[0];
     let answer = '';
-    if (hasFc) {
-      const canPay = plans.filter(p => p.reach >= 0.95).sort((a, b) => a.weeks[1] - b.weeks[1] || a.spend[1] - b.spend[1])[0];
+    if (canPay) {
+      answer = rf('answer', { p: canPay.name, w: rfcWeekSpan(canPay.weeks), d: endOf(canPay.weeks[1]) }).replace(/\.\.$/, '.'); // "17. Jan." ends in a dot already
+      const faster = plans.filter(p => p.weeks[1] < canPay.weeks[1]).sort((a, b) => a.spend[1] - b.spend[1])[0];
+      if (faster) answer += ` ${rf('faster', { p: faster.name, w: rfcWeeks(canPay.weeks[1] - faster.weeks[1]), n: fmtNum(up(faster.spend[1] - fc)) })}`;
+    } else if (hasFc) {
       const cheapest = [...plans].sort((a, b) => a.spend[1] - b.spend[1])[0];
-      const missing = fmtNum(up(cheapest.spend[1] - fc));
-      const text = canPay ? rf('answer', { p: canPay.name, w: rfcWeekSpan(canPay.weeks), d: endOf(canPay.weeks[1]) }).replace(/\.\.$/, '.') // "17. Jan." ends in a dot already
-        : cheapest.reach >= 0.05 ? `${cheapest.name}: ${rf('maybe', { p: rfcPercent(cheapest.reach, 0), n: missing })}`
-          : rf('noAnswer', { p: cheapest.name, n: missing });
-      answer = `<p class="pl-note${canPay ? ' tip' : ''}"><strong>${esc(text)}</strong></p>`;
+      const n = fmtNum(up(cheapest.spend[1] - fc));
+      answer = cheapest.reach >= 0.05 ? `${cheapest.name}: ${rf('maybe', { p: rfcPercent(cheapest.reach, 0), n })}` : rf('noAnswer', { p: cheapest.name, n });
     }
-    results.innerHTML = `<p class="rfc-tier"><strong>${esc(rf('need', { n: fmtNum(need) }))}</strong></p>${answer}${plans.map(p => {
-      const week = rfcWeek(0, p.pace, 7);
-      const missing = fmtNum(up(p.spend[1] - fc));
-      const state = !hasFc ? '' : p.reach >= 0.95 ? 'enough' : p.reach >= 0.05 ? 'maybe' : 'short';
-      const extreme = (kind, odds, rare) => `<div><dt>${esc(rf(kind))}</dt><dd class="weeks">${esc(rfcWeeks(p[kind]))}</dd><dd>${esc(rf('by', { d: endOf(p[kind]) }))}</dd>${rare ? `<dd>${esc(rf('chance', { o: rfcOdds(odds) }))}</dd>` : ''}</div>`;
-      const middle = `<div class="mid"><dt>${esc(rf('mid'))}</dt><dd class="weeks">${esc(rfcWeekSpan(p.weeks))}</dd><dd>${esc(rf('by', { d: endOf(p.weeks[1]) }))}</dd><dd>${esc(rf(p.best === p.worst ? 'anyLuck' : 'midNote'))}</dd></div>`;
-      return `<div class="rfc-pace"><h3>${esc(p.name)}<small>${esc(rf('pace', { n: p.pace }))}</small></h3>
-        ${state ? `<p class="rfc-pay ${state}">${esc(rf(state, { n: missing, p: rfcPercent(p.reach, 0), r: rfcSpan(p.gives), m: fmtNum(need) }))}</p>` : ''}
-        ${state === 'short' ? `<p><strong>${esc(rf('ifMore'))}</strong></p>` : ''}
-        <dl class="rfc-luck${p.best === p.worst ? ' one' : ''}">${p.best === p.worst ? middle : extreme('best', p.bestOdds, p.best < p.weeks[0]) + middle + extreme('worst', p.worstOdds, p.worst > p.weeks[1])}</dl>
-        <p>${esc(rf('total', { r: rfcSpan(p.spend) }))}<br>${esc(rf('week', { a: fmtNum(week.reduce((n, c) => n + c.cost, 0)), r: rfcSpan(rfcWeekGives(week)) }))}</p>
-        ${done >= p.pace ? `<p class="rfc-wait">${esc(rf('wait'))}</p>` : ''}</div>`;
-    }).join('')}${same.length ? `<p class="rfc-msg">${esc(rf('same', { p: same.map(p => p.name).join(', ') }))}</p>` : ''}`;
+    const crystals = n => `<span class="num"><img class="res-icon" src="images/fire-crystal.png" alt=""> ${fmtNum(n)}</span>`; // .num never breaks inside a number
+    const row = p => {
+      const status = !hasFc ? '' : p.reach >= 0.95 ? `<small class="yes">✓ ${esc(rf('enough'))}</small>`
+        : `<small class="no">${esc(p.reach >= 0.05 ? rf('likely', { p: rfcPercent(p.reach, 0) }) : rf('short', { n: fmtNum(up(p.spend[1] - fc)) }))}</small>`;
+      return `<tr${p === canPay ? ' class="pick"' : ''}><th scope="row">${esc(p.name)}<small>${esc(rf('pace', { n: p.pace }))}</small></th>
+        <td><strong class="num">${esc(rfcWeekSpan(p.weeks))}</strong><small class="num">${esc(rf('by', { d: endOf(p.weeks[1]) }))}</small></td>
+        <td><strong>${crystals(up(p.spend[1]))}</strong>${status}</td></tr>`;
+    };
+    results.innerHTML = `<p class="rfc-tier"><strong>${esc(rf('need', { n: fmtNum(need) }))}</strong></p>
+      ${answer ? `<p class="pl-note${canPay ? ' tip' : ''}"><strong>${esc(answer)}</strong></p>` : ''}
+      <div class="rfc-table"><table><thead><tr>${rf('cols').split('|').map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${plans.map(row).join('')}</tbody></table></div>
+      ${same.length ? `<p class="rfc-fine">${esc(rf('same', { p: same.map(p => p.name).join(', ') }))}</p>` : ''}`;
   }
 
   /* The last game day of a week. It names the year when it is most of a year away. */

@@ -99,7 +99,7 @@ async function visit(browser, name, options) {
     await down();
     await click(`Refined Fire Crystals, next from step ${i + 1}`, '#rfc-foot .btn-green', true);
   }
-  if (await guide.$$eval('.rfc-pace', n => n.filter(x => x.offsetHeight).length) !== 6) problems.push(`${name}: the weeks do not show in step 4`);
+  if (await guide.$$eval('.rfc-table tbody tr', n => n.filter(x => x.offsetHeight).length) !== 6) problems.push(`${name}: the weeks do not show in step 4`);
   await down();
   await click('Refined Fire Crystals, back to step 3', '#rfc-foot [data-rfc-go="2"]', true);
   await click('Refined Fire Crystals, step 1 from the top', '#rfc-steps [data-rfc-go="0"]', true);
