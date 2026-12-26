@@ -129,7 +129,7 @@
   }
 
   .pill-badge.clickable {
-    cursor: pointer;
+    cursor: var(--hand);
     transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
   .pill-badge.clickable:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
@@ -160,7 +160,7 @@
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--hand);
     min-height: 42px;
   }
 
@@ -197,7 +197,7 @@
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--hand);
     min-height: 48px;
   }
 
@@ -253,7 +253,7 @@
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
-    cursor: pointer;
+    cursor: var(--hand);
     min-height: 40px;
     transition: all 0.14s ease;
   }
@@ -366,7 +366,7 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--ink);
-    cursor: pointer;
+    cursor: var(--hand);
     text-align: left;
     width: 100%;
   }
@@ -416,7 +416,7 @@
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 700;
-    cursor: pointer;
+    cursor: var(--hand);
     white-space: nowrap;
     min-height: 28px;
     transition: all 0.12s ease;
@@ -522,7 +522,7 @@
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
-    cursor: pointer;
+    cursor: var(--hand);
     transition: transform 0.1s ease, box-shadow 0.12s ease;
   }
 
@@ -601,7 +601,7 @@
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--hand);
     text-align: left;
     min-height: 42px;
   }
@@ -695,7 +695,7 @@
     justify-content: center;
     font-size: 15px;
     font-weight: 700;
-    cursor: pointer;
+    cursor: var(--hand);
     color: var(--ink);
     flex: 0 0 auto;
   }
@@ -738,7 +738,7 @@
   .chip-btn {
     padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
     background: var(--bg); color: var(--ink-muted); font-family: inherit;
-    font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 36px;
+    font-size: 12.5px; font-weight: 600; cursor: var(--hand); min-height: 36px;
   }
   .chip-btn.active { background: var(--ink); color: #FBF8F1; border-color: var(--ink); }
 
@@ -801,7 +801,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
     background: var(--surface); color: var(--ink); font-family: inherit;
-    font-size: 13px; font-weight: 600; cursor: pointer; min-height: 42px;
+    font-size: 13px; font-weight: 600; cursor: var(--hand); min-height: 42px;
   }
   .btn-green { background: var(--accent-green); color: #FFFFFF; border-color: var(--accent-green); }
 
@@ -823,7 +823,7 @@
     position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 75;
     width: max-content; max-width: calc(100% - 24px); padding: 11px 18px; min-height: 44px; border: 2px solid #FFFFFF; border-radius: 999px;
     background: var(--accent-green); color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700;
-    box-shadow: 0 4px 16px rgba(31, 29, 26, 0.35); cursor: pointer;
+    box-shadow: 0 4px 16px rgba(31, 29, 26, 0.35); cursor: var(--hand);
   }
 
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -834,7 +834,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
     background: var(--surface); color: var(--ink); font-family: inherit;
-    font-size: 12px; font-weight: 700; cursor: pointer; min-height: 32px;
+    font-size: 12px; font-weight: 700; cursor: var(--hand); min-height: 32px;
     transition: all 0.15s ease;
   }
   .lang-btn:hover { background: var(--surface-alt); border-color: var(--ink); }
@@ -847,7 +847,7 @@
     padding: 9px 10px; border-radius: var(--radius-md);
     border: 1.5px solid var(--border); background: var(--bg);
     color: var(--ink); font-family: inherit; text-align: left;
-    cursor: pointer; min-height: 50px; min-width: 0; transition: all 0.15s ease;
+    cursor: var(--hand); min-height: 50px; min-width: 0; transition: all 0.15s ease;
   }
   .lang-option-card.is-recommended {
     grid-column: 1 / -1;
@@ -964,7 +964,7 @@
     text-wrap: balance;
     word-break: auto-phrase; /* keeps Japanese words whole where the browser can */
   }
-  .turtle-bye { flex: none; align-self: stretch; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+  .turtle-bye { flex: none; align-self: stretch; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: var(--hand); }
   .turtle-eyes { transform-box: fill-box; transform-origin: center; animation: turtle-blink 5s infinite; }
   .turtle.leaving .turtle-bye { visibility: hidden; }
   .turtle.leaving .turtle-walker { --exit: 105%; animation: turtle-exit 4.5s 2s ease-in forwards; }
@@ -1043,13 +1043,55 @@
   }
   .mascot-bubble button {
     flex: none; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--ink); color: #FBF8F1;
-    font: inherit; cursor: pointer;
+    font: inherit; cursor: var(--hand);
   }
   [dir="rtl"] .mascot-bubble { padding: 6px 12px 6px 6px; }
-  @media (prefers-reduced-motion: reduce) { .mascot *, .mascot-bubble { animation: none !important; } }
+  /* Mascot mouse pointer: the browser draws the dot, so it is always exact. The mascot follows it and never takes a click. */
+  :root { --hand: pointer; }
+  html.has-mate {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.199999999999999%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224.6%22 fill=%22%23fff%22 stroke=%22%231F1D1A%22 stroke-width=%222.4%22/%3E%3C/svg%3E") 12 12, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACb0lEQVR4AexTTUwTURCe5UCz7YWTwaSXEtKC1SW9e1UBCbYQ4kEtpA2oCdGDhAYltqU/CQ1NQGokVAoImpgo2FL0aDhg2qNSWoqpCSaNHIlugUu3vlmiaTdv2Xgw4UCz3+y+mW++b97bbRX859+pgeIBn6wjKpVKDQjFscsIijsggrXb29mlyMz0/v17/RlEJBLez+W+viG1s2Va1EdZA9JcRdA/Pzf7zdzeZnG7XGz03TIg3E4n2952tfPVy8Uc4dwlkNWRLZBxdE9Dk0Hn42G2UCgAxzWB1doj4gLHAc/z8HDIwU49C40DQC0B9aIa4ETJROJtcCxQjV3jE5MQi7+HEa9PxEr8AwTGgliCwOhodTKZeC0uKIFqQHhn1tY+NgmCADpdHZgtHSRVeXV1XQetVgvI+bS+fpEMRd2FnEFNenNTVDxnNIp3aWAYBozG82I6nU7hvQaDFHIGe0zVUYlMJu35u/7DEYQS5vYwSHGkIskyDLOr1xsKmE6lNoBmUiwWYePLZ6SAwdDAY4+4kASqAXKaW1oXVCoVfN/ZAb/PW2EikHfj93kgn88Dy7KAXOyhQdbAZDI5HgwM8tgUnp6C1ubLQD5ZGH40BC1XLsHM8zCWYGDQwXMc5xAXlCBrQLb8s+/2nZsjHt+hWq2GTCYN83OzsLjwArLZLdBoNODx+g/t9t4bhPuLoi2mZA2wShqj1u6euujK6pLT5Tq4ZraIn6zT7T6IxVeXb1m7dYQTQ64cjjXAJiLwg7zwTpu9Tz3xJNRI/nSNNluvur5e30Fqu8g5DooG5c1EcAtRnlN6/icDJTFa/dSAdioVud8AAAD//2fn2N0AAAAGSURBVAMA9i7eMWnZoVQAAAAASUVORK5CYII=") 12 12, auto;
+    --hand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226%22 fill=%22%23F6B73C%22 stroke=%22%231F1D1A%22 stroke-width=%222.4%22/%3E%3C/svg%3E") 12 12, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC7ElEQVR4AexSXUiTYRQ+tihzpnOaVuiFLiicXqyC8iYlihwRulFsetOPRmqKpdVFWiFmaM5ZWlrkRRFERP5tQ4elLbtp09SIQEGY2U16sS1Nl3O63vPKJ+v7UW+6CBzvOe/znuc55/n2ft8G+Me/dYNVL3hNV+Tz+cLcbneKyWS4bTS2lxOcjLVVpxPBigZkSKDZ3NGqSjvhSJTveXcxN6ckPy+3lGCLWpXm6OoyN6OGzBFcggakUXH/nn6MDE0fHByA+fn55SGIBz71Q17OBfWD+jo70cqXSRbgNSAN4saGh121+poor9cLO6QiKFZLoT43ikaRSgqREhE11VVXbX/U2GAhPZtYs+mR16C/v6+pVq+LQEXqfjGYymIgO1UCRxRiGueVEugsj4Gje4NQAvqa6gibzVpHD6zEMSBPEtjS/PqUx+OB6AgRVJzeBkGbOTJaqzwbSf8dao2G9izSu4U1H7idAAdt1o8iFGqTQ+ggxHyBxppDIZSyWa0bCThA4q/FMRgfH1OOjo5S0a6dvNdKOSbtjl7SjIwMg91uP8zUmZ1jMD39K5ghFxcZJLz7a9zuWTFbyTGQyxM+SCRhVPf1m4fuK6UvY3OUDg8Ph/h4+Rt68EscA8INxcuXPuvnPS6YmlkgJf6F3AvLT0omJCTiPoTJPzgGAQEBwxqN1oKiqVkfXH86CbNz3LvCGnKoQa02M7Ob9P5A7B8cAyTT0lXq/IJCJ+Luz25Q3vgOTWYXdA/NwNvBGXjS6aI15FBTeKnIqVQeP4mYHbwG5EmcV65eU1ZV67whoaEw6VqAmhYH5DdMQEHjBOhbHbSGXOVd3cLlouJjpMfFHo5nXgMkSINVo8nYajB2PDuXlQ1xcTIs00CMtbZ202OtNiOYaPsowZMEDVBLGn/HxsaeuXmrTNpj6U1++aq5tM1gLCE4BWsymSwHNagVihUNmCYyxEmiNykpqUKh2HeH4Pck6DtiNEL7mgyEmtdS//8N/gAAAP//opMKRgAAAAZJREFUAwAVsRZAf32sowAAAABJRU5ErkJggg==") 12 12, pointer;
+  }
+  html.has-mate :is(a, button, select) { cursor: var(--hand); }
+  .mascot.mate { position: fixed; z-index: 100; transition: opacity 0.16s; }
+  .mate-pose, .mate .mascot-face { display: block; width: 100%; height: 100%; }
+  .mate-pose { transform-origin: 50% 97%; }
+  .mate svg { filter: drop-shadow(1.1px 0 #FFF) drop-shadow(-1.1px 0 #FFF) drop-shadow(0 1.1px #FFF) drop-shadow(0 -1.1px #FFF) drop-shadow(0 1px 1.5px rgba(31, 29, 26, 0.3)); }
+  .mate.is-away { opacity: 0; }
+  .mate.is-walk .m-la, .mate.is-walk .m-lb, .mate.is-walk[data-move="walk"] .m-hd { animation-duration: 0.17s; }
+  .mate.is-walk[data-move="hop"] .mascot-step { animation-duration: 0.36s; }
+  .m-shut, .m-glad { display: none; fill: none; stroke-width: 3.2; }
+  .mate:is(.is-sleep, .is-glad) .m-ey { display: none; }
+  .is-sleep .m-shut, .is-glad .m-glad { display: inline; }
+  .mate .m-hd, .mate .mascot-step, .mate .m-la, .mate .m-lb { transition: transform 0.35s ease; }
+  .is-roll .m-hd { transform: translateY(12px) scale(0.92); }
+  .is-roll :is(.m-la, .m-lb) { transform: scaleY(0.5); }
+  .is-sleep .mascot-step { transform: scale(1.07, 0.84); }
+  .is-sleep .m-hd { transform: translateY(9px) rotate(7deg); }
+  .is-glad .m-la { animation: mascot-stride 0.13s ease-in-out infinite alternate; }
+  .is-glad .m-lb { animation: mascot-stride 0.13s ease-in-out infinite alternate-reverse; }
+  .is-glad .mascot-step { transform-origin: 50% 60%; animation: mate-giggle 0.16s ease-in-out infinite alternate; }
+  .mate-z, .mate-star { position: absolute; display: none; font: 800 13px/1 'Plus Jakarta Sans', sans-serif; color: #3F62B8; text-shadow: 0 0 2px #FFF, 0 0 2px #FFF, 0 0 2px #FFF; }
+  .is-sleep .mate-z { display: block; left: 58%; top: -2px; opacity: 0; animation: mate-doze 2.8s linear infinite; }
+  .is-sleep .mate-z + .mate-z { animation-delay: 1.4s; }
+  .is-glad .mate-star { display: block; left: 44%; top: 30%; color: #E0912B; animation: mate-toss 0.7s ease-out infinite; }
+  .mate-star:nth-of-type(2n) { --toss: 26px; animation-delay: -0.25s !important; }
+  .mate-star:nth-of-type(3n) { --toss: 2px; animation-delay: -0.45s !important; }
+  .mate-tap { position: fixed; left: 0; top: 0; z-index: 99; width: 44px; height: 44px; margin: -22px; pointer-events: none; }
+  @keyframes mate-giggle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes mate-doze { 0% { opacity: 0; transform: scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(11px, -20px) scale(1.15); } }
+  @keyframes mate-toss { from { opacity: 1; transform: scale(0.6); } to { opacity: 0; transform: translate(var(--toss, -26px), -34px) rotate(80deg); } }
+  .mate-switch { display: none; }
+  @media (any-hover: hover) and (any-pointer: fine) { .mate-switch { display: inline-flex; } }
+  .mate-knob { width: 28px; height: 16px; border-radius: 999px; background: #A39A8A; transition: background 0.15s; }
+  .mate-knob::after { content: ''; display: block; width: 12px; height: 12px; margin: 2px; border-radius: 50%; background: #FFF; transition: transform 0.15s; }
+  .mate-switch[aria-checked="true"] .mate-knob { background: var(--accent-green); }
+  .mate-switch[aria-checked="true"] .mate-knob::after { transform: translateX(12px); }
+  [dir="rtl"] .mate-switch[aria-checked="true"] .mate-knob::after { transform: translateX(-12px); }
+  @media (prefers-reduced-motion: reduce) { .mascot *, .mascot-bubble { animation: none !important; transition: none !important; } }
   .source-line { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
   .source-line a { color: inherit; }
-  .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
+  .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: var(--hand); }
   #calc-secondary-val small { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 </style>
 </head>
@@ -1064,6 +1106,10 @@
           <h1 class="title">Interactive Event Resource Guide</h1>
         </div>
         <div class="masthead-right">
+          <button type="button" class="lang-btn mate-switch" id="btn-mate" role="switch" aria-checked="false">
+            <svg width="20" height="18" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 2 L2 17 L6 13.5 L9 20 L12 18.6 L9 12.5 L14 12.5Z" fill="#FFF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="19.5" cy="19" rx="4" ry="3.3"/><circle cx="14.8" cy="15" r="1.7"/><circle cx="18" cy="12.8" r="1.7"/><circle cx="21.5" cy="12.9" r="1.7"/><circle cx="24.3" cy="15.3" r="1.6"/></g></svg>
+            <span class="mate-knob" aria-hidden="true"></span>
+          </button>
           <button type="button" class="lang-btn" id="btn-lang-picker" aria-label="Select Language">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="lang-btn-label">English</span>
@@ -1437,6 +1483,7 @@
       mascotHi: "Hi! I'm just visiting.",
       mascotBye: "Send home",
       mascotGone: "Bye for now! The mascots are back tomorrow!",
+      matePointer: "Mascot mouse pointer",
       turtleLeave: "OK, OK, I'm going… slowly. I'll be back tomorrow!",
       turtleSend: "Send the turtle away until tomorrow",
       chatEnding: "{e} Ends",
@@ -1564,6 +1611,7 @@
       mascotHi: "안녕! 잠깐 놀러 왔어요.",
       mascotBye: "집에 보내기",
       mascotGone: "잘 가요! 마스코트는 내일 다시 와요!",
+      matePointer: "마스코트 마우스 포인터",
       turtleLeave: "알았어요, 갈게요… 천천히. 내일 또 올게요!",
       turtleSend: "거북이를 내일까지 보내기",
       chatEnding: "{e} 종료",
@@ -1691,6 +1739,7 @@
       mascotHi: "嗨！我来串个门。",
       mascotBye: "送回家",
       mascotGone: "再见！吉祥物明天再来！",
+      matePointer: "吉祥物鼠标指针",
       turtleLeave: "好啦好啦，我走……慢慢走。明天我还会来！",
       turtleSend: "让乌龟离开，明天再来",
       chatEnding: "{e} 结束",
@@ -1818,6 +1867,7 @@
       mascotHi: "こんにちは！遊びに来ました。",
       mascotBye: "おうちに帰す",
       mascotGone: "またね！マスコットは明日また来ます！",
+      matePointer: "マスコットのマウスポインター",
       turtleLeave: "はいはい、帰ります…ゆっくりね。また明日来るよ！",
       turtleSend: "カメに明日まで帰ってもらう",
       chatEnding: "{e} 終了",
@@ -1945,6 +1995,7 @@
       mascotHi: "¡Hola! Estoy de visita.",
       mascotBye: "Enviar a casa",
       mascotGone: "¡Hasta luego! ¡Las mascotas vuelven mañana!",
+      matePointer: "Puntero de mascota",
       turtleLeave: "Está bien, ya me voy… despacito. ¡Mañana vuelvo!",
       turtleSend: "Despedir a la tortuga hasta mañana",
       chatEnding: "Termina: {e}",
@@ -2072,6 +2123,7 @@
       mascotHi: "Oi! Estou de visita.",
       mascotBye: "Mandar para casa",
       mascotGone: "Até logo! Os mascotes voltam amanhã!",
+      matePointer: "Ponteiro de mascote",
       turtleLeave: "Tá bom, já vou… devagarinho. Amanhã eu volto!",
       turtleSend: "Dispensar a tartaruga até amanhã",
       chatEnding: "Termina: {e}",
@@ -2199,6 +2251,7 @@
       mascotHi: "Merhaba! Ziyarete geldim.",
       mascotBye: "Eve gönder",
       mascotGone: "Hoşça kal! Maskotlar yarın geri geliyor!",
+      matePointer: "Maskot fare imleci",
       turtleLeave: "Tamam, tamam, gidiyorum… yavaş yavaş. Yarın yine gelirim!",
       turtleSend: "Kaplumbağayı yarına kadar gönder",
       chatEnding: "{e} bitiyor",
@@ -2326,6 +2379,7 @@
       mascotHi: "مرحبًا! أنا هنا في زيارة.",
       mascotBye: "إلى البيت",
       mascotGone: "إلى اللقاء! ستعود التمائم غدًا!",
+      matePointer: "مؤشر فأرة على شكل تميمة",
       turtleLeave: "حسنًا، حسنًا، سأذهب… ببطء. سأعود غدًا!",
       turtleSend: "اصرف السلحفاة حتى الغد",
       chatEnding: "ينتهي: {e}",
@@ -2453,6 +2507,7 @@
       mascotHi: "Hai! Aku sedang berkunjung.",
       mascotBye: "Suruh pulang",
       mascotGone: "Sampai jumpa! Para maskot kembali besok!",
+      matePointer: "Kursor maskot",
       turtleLeave: "Oke, oke, aku pergi… pelan-pelan. Besok aku kembali!",
       turtleSend: "Suruh kura-kura pergi sampai besok",
       chatEnding: "Berakhir: {e}",
@@ -2580,6 +2635,7 @@
       mascotHi: "Hallo! Ich bin zu Besuch.",
       mascotBye: "Nach Hause schicken",
       mascotGone: "Bis bald! Die Maskottchen sind morgen wieder da!",
+      matePointer: "Maskottchen-Mauszeiger",
       turtleLeave: "Ist ja gut, ich gehe … langsam. Morgen bin ich wieder da!",
       turtleSend: "Schildkröte bis morgen wegschicken",
       chatEnding: "Endet: {e}",
@@ -2707,6 +2763,7 @@
       mascotHi: "Salut ! Je suis de passage.",
       mascotBye: "Renvoyer à la maison",
       mascotGone: "À bientôt ! Les mascottes reviennent demain !",
+      matePointer: "Curseur mascotte",
       turtleLeave: "D'accord, je m'en vais… lentement. Je reviens demain !",
       turtleSend: "Renvoyer la tortue jusqu'à demain",
       chatEnding: "Fin : {e}",
@@ -2834,6 +2891,7 @@
       mascotHi: "Ciao! Sono in visita.",
       mascotBye: "Manda a casa",
       mascotGone: "A presto! Le mascotte tornano domani!",
+      matePointer: "Puntatore mascotte",
       turtleLeave: "Va bene, me ne vado… piano piano. Domani torno!",
       turtleSend: "Manda via la tartaruga fino a domani",
       chatEnding: "Termina: {e}",
@@ -3881,7 +3939,7 @@
     tbody.innerHTML = '';
     byEvent.forEach((runs, id) => {
       const tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
+      tr.style.cursor = 'var(--hand)';
       tr.innerHTML = `<td><button type="button" class="cal-name">${esc(loc(runs[0].ev.name))}</button></td>
         ${days.map(d => {
           const run = runs.find(r => activeOn(r, d));
@@ -4511,6 +4569,7 @@
 
   async function petRoam() {
     const run = ++pet.run;
+    if (mate.on) return; // it is out as the mouse pointer
     const mine = () => run === pet.run;
     pet.el.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSAnimation)).forEach(a => a.cancel());
     petMood('');
@@ -4634,6 +4693,7 @@
     const run = ++pet.run;
     pet.gone = true;
     try { localStorage.setItem(MASCOT_KEY, String(pet.day)); } catch (e) {}
+    mateSync();
     showToast(t('mascotGone'));
     if (!calm.matches) {
       const inner = pet.btn.firstChild;
@@ -4655,6 +4715,7 @@
   function renderMascot() {
     if (pet.day === today()) {
       if (pet.btn) pet.btn.setAttribute('aria-label', t('mascotHi'));
+      mateSync();
       return;
     }
     pet.day = today();
@@ -4665,7 +4726,7 @@
     pet.spot = null;
     pet.gone = false;
     try { pet.gone = localStorage.getItem(MASCOT_KEY) === String(pet.day); } catch (e) {}
-    if (pet.gone) return;
+    if (pet.gone) { mateSync(); return; }
     pet.who = nextMascot();
     pet.el = document.createElement('div');
     pet.el.className = 'mascot hidden';
@@ -4678,8 +4739,284 @@
     pet.btn.addEventListener('click', petGreet); // reached with the keyboard; taps arrive in setupMascot
     pet.el.append(pet.btn);
     document.body.append(pet.el);
+    mateSync();
     petRoam();
   }
+
+  /* ---------- Mascot mouse pointer ----------
+     While a mouse is over the page, this visit's mascot stops roaming and follows the pointer, so it is never on
+     screen twice. The dot at the exact click spot is a normal CSS cursor. Touch screens never see any of this. */
+  const MATE_KEY = 'wos_mascot_pointer_v1';
+  const MATE_LIGHT_EYES = ['raccoon', 'raven', 'blackcat']; // closed eyes need a light line on these dark faces
+  const mate = {
+    on: false, who: null, el: null, pose: null, mood: '', frame: 0, last: 0,
+    mouse: null, // where the mouse is, or null when it is away
+    x: 0, y: 0, vx: 0, vy: 0, side: 1, drift: 0, arriving: 0,
+    turn: 1, turnV: 0, squash: 1, squashV: 0, lean: 0, roll: 0, rollV: 0, rollTo: 0,
+    down: false, moved: 0, scrolled: 0, glad: 0, swings: [], swing: null, timers: []
+  };
+
+  function mateWanted() {
+    let saved = null;
+    try { saved = localStorage.getItem(MATE_KEY); } catch (e) {}
+    if (mate.choice !== undefined) saved = mate.choice; // also works when nothing can be saved
+    return saved === null ? !calm.matches : saved === '1';
+  }
+
+  /* Eyes for sleeping and laughing, drawn where the open eyes are */
+  function mateEyes(who) {
+    const eyes = mate.el.querySelector('.m-ey');
+    const dots = [...eyes.querySelectorAll('circle, ellipse')].map(e => [Number(e.getAttribute('cx')), Number(e.getAttribute('cy'))]);
+    const xs = dots.map(d => d[0]);
+    const middle = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const groups = Math.max(...xs) - Math.min(...xs) > 12 ? [dots.filter(d => d[0] < middle), dots.filter(d => d[0] > middle)] : [dots];
+    const mean = (list, i) => list.reduce((sum, d) => sum + d[i], 0) / list.length;
+    const lines = bend => groups.map(g => `M${mean(g, 0) - 6} ${mean(g, 1) + 1} q6 ${bend} 12 0`).join(' ');
+    const color = MATE_LIGHT_EYES.includes(who.id) ? '#F4F1EA' : who.line;
+    eyes.insertAdjacentHTML('afterend', `<path class="m-shut" stroke="${color}" d="${lines(7)}"/><path class="m-glad" stroke="${color}" d="${lines(-9)}"/>`);
+  }
+
+  function mateDress() {
+    if (mate.who === pet.who && mate.el) return;
+    if (mate.el) mate.el.remove();
+    mate.who = pet.who;
+    mate.mood = '';
+    mate.el = document.createElement('div');
+    mate.el.className = 'mascot mate is-away';
+    mate.el.setAttribute('aria-hidden', 'true');
+    Object.assign(mate.el.dataset, { mascot: mate.who.id, move: mate.who.move, travel: mate.who.travel });
+    /* Ids inside a drawing must differ from the roaming copy's, which is hidden meanwhile */
+    const drawing = mascotSvg(mate.who).replace(/(id="|url\(#)/g, '$1mate-');
+    mate.el.innerHTML = `<span class="mate-pose"><span class="mascot-face"><span class="mascot-step">${drawing}</span></span></span>`
+      + '<b class="mate-z">z</b><b class="mate-z">z</b>' + '<i class="mate-star">★</i>'.repeat(3);
+    mate.pose = mate.el.firstChild;
+    document.body.append(mate.el);
+    mateEyes(mate.who);
+  }
+
+  function mateMood(name) {
+    if (mate.mood === name) return;
+    mate.mood = name;
+    ['walk', 'air', 'act', 'roll', 'glad', 'sleep'].forEach(c => mate.el.classList.toggle(`is-${c}`, c === name));
+  }
+
+  /* Its feet stay just above the dot, so it never covers the line being pointed at. At the top edge it hangs below. */
+  function matePlace() {
+    const { x, y } = mate.mouse;
+    const room = MASCOT_SIZE + 6;
+    const side = x < room ? 1 : x > document.documentElement.clientWidth - room ? -1 : mate.side;
+    return { side, x: x + side * 25 - MASCOT_SIZE / 2, y: y < room + 6 ? y + 14 : y - MASCOT_SIZE - 3 };
+  }
+
+  function mateDraw() {
+    const r = n => Math.round(n * 100) / 100;
+    mate.el.style.transform = `translate(${r(mate.x)}px, ${r(mate.y)}px)`;
+    const curled = mate.mood === 'roll' ? 0.84 : 1;
+    const lying = mate.mood === 'glad' ? -100 * Math.sign(mate.turn || 1) : 0;
+    mate.pose.style.transformOrigin = mate.mood === 'roll' || lying ? '50% 58%' : '';
+    mate.pose.style.transform = `rotate(${r(mate.lean + mate.roll + lying)}deg) scale(${r((2 - mate.squash) * curled)}, ${r(mate.squash * curled)})`;
+    mate.pose.firstChild.style.transform = `scaleX(${r(mate.turn)})`;
+  }
+
+  /* One step of a spring: stiffness pulls to the goal, damping calms it */
+  function mateSpring(name, goal, stiffness, damping, dt) {
+    const v = name === 'x' || name === 'y' ? `v${name}` : `${name}V`;
+    mate[v] += ((goal - mate[name]) * stiffness - mate[v] * damping) * dt;
+    mate[name] += mate[v] * dt;
+  }
+
+  function mateStep(now) {
+    mate.frame = 0;
+    if (!mate.on || !mate.mouse) return;
+    const passed = Math.min(0.05, Math.max(0.001, (now - mate.last) / 1000));
+    mate.last = now;
+    const goal = matePlace();
+    const rolling = now - mate.scrolled < 180;
+    if (!rolling) mate.rollTo = Math.round(mate.rollTo / 360) * 360;
+    const [pull, calmDown] = now < mate.arriving ? [170, 22] : [900, 48];
+    const steps = Math.ceil(passed / 0.004);
+    for (let i = 0; i < steps; i += 1) {
+      const dt = passed / steps;
+      mateSpring('x', goal.x, pull, calmDown, dt);
+      mateSpring('y', goal.y, pull, calmDown, dt);
+      mateSpring('turn', -goal.side, 420, 34, dt);
+      mateSpring('squash', mate.down ? 0.72 : 1, 620, mate.down ? 40 : 15, dt);
+      mateSpring('roll', mate.rollTo, 260, 30, dt);
+    }
+    const speed = Math.hypot(mate.vx, mate.vy);
+    const lean = Math.max(-20, Math.min(20, mate.vx * 0.016)) + (mate.down ? -goal.side * 12 : 0);
+    mate.lean += (lean - mate.lean) * Math.min(1, passed * 14);
+    const spinning = Math.abs(mate.roll - mate.rollTo) > 12;
+    const idle = mate.mood === 'act' || mate.mood === 'sleep' ? mate.mood : '';
+    if (now < mate.glad) mateMood('glad');
+    else if (rolling || spinning) mateMood('roll');
+    else if (speed > 60) mateMood(mate.who.travel === 'fly' && (speed > 700 || (mate.mood === 'air' && speed > 200)) ? 'air' : 'walk');
+    else mateMood(idle);
+    mateDraw();
+    const still = speed < 2 && !rolling && !spinning && !mate.down && now >= mate.glad && now >= mate.arriving
+      && Math.abs(mate.turn + goal.side) < 0.01 && Math.abs(mate.squash - 1) + Math.abs(mate.squashV) < 0.01
+      && Math.abs(mate.lean) < 0.2 && Math.abs(mate.roll - mate.rollTo) < 0.2 && Math.hypot(goal.x - mate.x, goal.y - mate.y) < 0.3;
+    if (!still) mate.frame = requestAnimationFrame(mateStep);
+    else { mate.roll = 0; mate.rollTo = 0; mate.rollV = 0; } // nothing left to move, so stop working until the mouse does
+  }
+
+  /* Something happened: move again, and start over the wait for its trick and its nap */
+  function mateWake() {
+    if (calm.matches) {
+      const goal = matePlace();
+      Object.assign(mate, { x: goal.x, y: goal.y, turn: -goal.side, squash: 1, lean: 0, roll: 0 });
+      mateDraw();
+      return;
+    }
+    mate.timers.forEach(clearTimeout);
+    if (mate.mood === 'act' || mate.mood === 'sleep') mateMood('');
+    const rest = (name, ms) => setTimeout(() => { if (mate.on && !mate.frame) mateMood(name); }, ms);
+    mate.timers = [rest('act', 3500), rest('', 6000), rest('sleep', 9000)];
+    if (!mate.frame) {
+      mate.last = performance.now();
+      mate.frame = requestAnimationFrame(mateStep);
+    }
+  }
+
+  function mateStart() {
+    if (mate.on || !mate.mouse || !pet.who || pet.gone || !mateWanted()) return;
+    clearTimeout(mate.back);
+    mate.on = true;
+    mateDress();
+    petCloseBubble();
+    /* It leaps from the card where it was roaming, or pops up beside the pointer */
+    const from = pet.el.classList.contains('hidden') ? null : pet.el.getBoundingClientRect();
+    pet.run += 1;
+    pet.el.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSAnimation)).forEach(a => a.cancel());
+    pet.el.classList.add('hidden');
+    pet.spot = null;
+    const goal = matePlace();
+    const near = from && from.bottom > 0 && from.top < window.innerHeight;
+    Object.assign(mate, {
+      x: near ? from.left : goal.x, y: near ? from.top : goal.y, vx: 0, vy: 0, turn: -goal.side, turnV: 0, squash: near ? 1 : 0.5, squashV: 0,
+      lean: 0, roll: 0, rollV: 0, rollTo: 0, down: false, glad: 0, swings: [], swing: null, arriving: near ? performance.now() + 550 : 0
+    });
+    document.documentElement.classList.add('has-mate');
+    mate.el.classList.remove('is-away');
+    mateWake();
+  }
+
+  function mateStop() {
+    if (!mate.on) return;
+    mate.on = false;
+    cancelAnimationFrame(mate.frame);
+    mate.frame = 0;
+    mate.timers.forEach(clearTimeout);
+    document.documentElement.classList.remove('has-mate');
+    mate.el.classList.add('is-away');
+    mateMood('');
+    clearTimeout(mate.back);
+    mate.back = setTimeout(() => { if (!mate.on && pet.el && !pet.gone) petRoam(); }, 900);
+  }
+
+  /* Brings the switch and the pointer in line with the choice, the language and the mascot of this visit */
+  function mateSync() {
+    const button = document.getElementById('btn-mate');
+    const on = mateWanted() && !pet.gone;
+    button.setAttribute('aria-checked', String(on));
+    button.setAttribute('aria-label', t('matePointer'));
+    button.title = t('matePointer');
+    if (!on || (mate.on && mate.who !== pet.who)) mateStop();
+    mateStart();
+  }
+
+  function mateToggle() {
+    const on = !(mateWanted() && !pet.gone);
+    mate.choice = on ? '1' : '0';
+    try { localStorage.setItem(MATE_KEY, mate.choice); } catch (e) {}
+    if (on && pet.gone) {
+      /* Turning it on also calls back the mascots that were sent home */
+      try { localStorage.removeItem(MASCOT_KEY); } catch (e) {}
+      pet.day = 0;
+      renderMascot();
+    } else {
+      mateSync();
+    }
+  }
+
+  /* Five quick changes of direction within a second are a shake */
+  function mateShaken(x, now) {
+    const s = mate.swing || (mate.swing = { x, way: 0 });
+    const way = Math.sign(x - s.x);
+    if (way === s.way || !way) { s.x = x; return false; }
+    if (Math.abs(x - s.x) < 40) return false;
+    mate.swing = { x, way };
+    mate.swings = mate.swings.filter(at => now - at < 1000).concat(now);
+    if (mate.swings.length < 6) return false;
+    mate.swings = [];
+    return true;
+  }
+
+  function mateMove(e) {
+    if (e.pointerType !== 'mouse') return;
+    const { clientX: x, clientY: y } = e;
+    if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) { mateLeave(); return; } // dragging past the edge
+    const before = mate.mouse;
+    mate.mouse = { x, y };
+    if (!mate.on) { mateStart(); return; }
+    const now = performance.now();
+    if (before) {
+      /* It runs behind the dot, so it changes sides once the mouse clearly turns around */
+      const dx = x - before.x;
+      mate.drift = Math.sign(dx) === Math.sign(mate.drift) ? mate.drift + dx : dx;
+      if (Math.abs(mate.drift) > 36) mate.side = -Math.sign(mate.drift);
+    }
+    if (!e.buttons) mate.down = false;
+    if (!calm.matches && now > mate.glad && mateShaken(x, now)) mate.glad = now + 1900;
+    /* Typing fields keep the normal text cursor, with nothing beside it */
+    mate.el.classList.toggle('is-away', Boolean(e.target.closest && e.target.closest('input:not([type="checkbox"]):not([type="radio"]), textarea')));
+    mateWake();
+  }
+
+  function mateLeave() {
+    mate.mouse = null;
+    mateStop();
+  }
+
+  function mateTap(e) {
+    if (e.pointerType !== 'mouse') { mateLeave(); return; }
+    if (!mate.on || calm.matches || mate.el.classList.contains('is-away')) return;
+    mate.down = true;
+    mateWake();
+    const tap = document.createElement('div');
+    tap.className = 'mate-tap';
+    tap.innerHTML = '<svg viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -11 V-18 M9.5 -5.5 L15.6 -9 M9.5 5.5 L15.6 9 M0 11 V18 M-9.5 5.5 L-15.6 9 M-9.5 -5.5 L-15.6 -9" fill="none" stroke="#E0912B" stroke-width="3" stroke-linecap="round"/></svg>';
+    document.body.append(tap);
+    const at = `translate(${e.clientX}px, ${e.clientY}px)`;
+    tap.animate([{ transform: `${at} scale(0.5)`, opacity: 1 }, { transform: `${at} scale(1.1)`, opacity: 0 }], { duration: 380, easing: 'ease-out' }).onfinish = () => tap.remove();
+  }
+
+  function setupMate() {
+    const quiet = { passive: true, capture: true };
+    window.addEventListener('pointermove', mateMove, quiet);
+    window.addEventListener('pointerdown', mateTap, quiet);
+    ['pointerup', 'pointercancel'].forEach(name => window.addEventListener(name, () => {
+      if (!mate.down) return;
+      mate.down = false;
+      mateWake();
+    }, quiet));
+    window.addEventListener('wheel', e => {
+      if (!mate.on || calm.matches || e.ctrlKey) return;
+      mate.mouse = { x: e.clientX, y: e.clientY };
+      const px = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1);
+      if (!px) return;
+      mate.rollTo += Math.max(-150, Math.min(150, px * 1.3));
+      mate.scrolled = performance.now();
+      mateWake();
+    }, quiet);
+    /* The mouse left the page, or the frame that holds it */
+    document.documentElement.addEventListener('mouseleave', mateLeave);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) mateLeave(); });
+    calm.addEventListener('change', () => { mateStop(); mateSync(); });
+    document.getElementById('btn-mate').addEventListener('click', mateToggle);
+    mateSync();
+  }
+
 
   function setupMascot() {
     let down = null;
@@ -4913,6 +5250,7 @@
     }
     setupPinnedHeaders();
     setupMascot();
+    setupMate();
     loadData();
 
     /* After a refresh from the notice, go back to the tab that was open */
