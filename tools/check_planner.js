@@ -34,7 +34,8 @@ function cost(id, i, bonus) {
   const [, res, seconds] = B[id].levels[i];
   const out = {};
   RES.forEach((r, n) => { out[r] = n < 4 ? Math.ceil(res[n] * (1 - bonus.zinman * 0.03) - 1e-6) : res[n]; });
-  let minutes = seconds / 60 / (1 + bonus.speed / 100);
+  const speed = Math.max(bonus.speed, bonus.zinman * 3) + (bonus.merc ? 10 : 0) + [0, 5, 7, 9, 12, 15][bonus.pet || 0] + [0, 10, 15][bonus.vp || 0];
+  let minutes = seconds / 60 / (1 + speed / 100);
   if (bonus.double) minutes *= 0.8;
   out.min = Math.ceil(Math.max(0, minutes - [0, 2, 3, 4, 6, 8][bonus.agnes] * 60) - 1e-6);
   return out;
@@ -97,7 +98,7 @@ function randomPlayer(random) {
   });
   const size = 10 ** (random() * 2);
   const have = { fc: pick(0, 100 * size), rfc: pick(0, 15 * size), meat: pick(0, 1e8 * size), wood: pick(0, 1e8 * size), coal: pick(0, 2e7 * size), iron: pick(0, 5e6 * size), min: pick(0, 6000 * size) };
-  const bonus = { speed: pick(0, 1) * pick(0, 150), double: random() < 0.3, agnes: pick(0, 5), zinman: pick(0, 5), valeria: pick(0, 10) };
+  const bonus = { speed: pick(0, 1) * pick(0, 15000) / 100, merc: random() < 0.4, pet: pick(0, 5), vp: pick(0, 2), double: random() < 0.3, agnes: pick(0, 5), zinman: pick(0, 5), valeria: pick(0, 10) };
   return { levels, have, bonus };
 }
 
@@ -112,7 +113,7 @@ async function read(page) {
 
 /* Types the player into the form, as a visitor would */
 async function enter(page, player) {
-  await page.click('[data-pl-go="0"]');
+  await page.click('#planner .pl-steps [data-pl-go="1"]');
   await page.evaluate(({ have, bonus }) => {
     const set = (sel, value) => {
       const el = document.querySelector(sel);
@@ -155,7 +156,7 @@ async function main() {
   await page.waitForSelector('#planner .pl-steps');
 
   /* The alliance's own example: Furnace FC 9 to FC 10 with exactly what the game asks */
-  const exact = { levels: { furnace: 'FC9', embassy: 'FC9', 'marksman-camp': 'FC9' }, bonus: { speed: 0, double: false, agnes: 0, zinman: 0, valeria: 0 },
+  const exact = { levels: { furnace: 'FC9', embassy: 'FC9', 'marksman-camp': 'FC9' }, bonus: { speed: 0, merc: false, pet: 0, vp: 0, double: false, agnes: 0, zinman: 0, valeria: 0 },
     have: { min: 144000, meat: 8e8, wood: 8e8, coal: 165e6, iron: 42e6, fc: 1575, rfc: 420 } };
   await enter(page, exact);
   let r = await read(page);
@@ -169,10 +170,10 @@ async function main() {
   const typed = async (lang, fc, meat) => {
     await page.evaluate(n => { document.getElementById('btn-lang-picker').click(); [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === n).click(); }, lang);
     await enter(page, exact);
-    await page.click('#planner .pl-steps [data-pl-go="0"]');
+    await page.click('#planner .pl-steps [data-pl-go="1"]');
     await page.fill('#pl-fc', fc);
-    await page.fill('#pl-meat', meat);
     await page.selectOption('[data-pl-unit="meat"]', 'M');
+    await page.fill('#pl-meat', meat);
     await page.click('#planner .pl-steps [data-pl-go="3"]');
     const { lines, points } = await read(page);
     if (lines.join() !== 'furnace|FC9|FC10' || points !== 20070000) problems.push(`${lang} "${fc}" and "${meat}": got ${lines.join()} and ${points} points`);
@@ -181,11 +182,56 @@ async function main() {
   for (const [fc, meat] of [['1.575', '800,0'], ['1575', '0,8B'], ['1.575', '1.800']]) await typed('German', fc, meat);
   await page.evaluate(() => { document.getElementById('btn-lang-picker').click(); [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === 'English').click(); });
 
+  /* 1.11B typed over an M is 1,110,000,000, the same as 1,110,000 K, and leaves 310M after FC 10 */
+  const meatLeft = async (n, unit) => {
+    await page.click('.pl-steps [data-pl-go="1"]');
+    await page.selectOption('[data-pl-unit="meat"]', unit);
+    await page.fill('#pl-meat', n);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wos_svs_planner_v1')));
+    await page.click('.pl-steps [data-pl-go="3"]');
+    return `${saved.have.meat}${saved.unit.meat} ${await page.$eval('.pl-table tbody tr:nth-child(5)', row => row.innerText)}`;
+  };
+  const typedB = (await meatLeft('1.11B', 'M')).replace('1.11B', '');
+  const inFull = (await meatLeft('1110000', 'K')).replace('1110000K', '');
+  if (typedB !== inFull || !typedB.includes('310M')) problems.push(`1.11B and 1,110,000K differ: ${typedB} and ${inFull}`);
+
   /* With no speedups left to finish it, the next upgrade can still be started for its crystals */
   await enter(page, { ...exact, have: { ...exact.have, min: 100 } });
   r = await read(page);
   const extra = (350 * 2000 + 70 * 30000 + 100 * 30).toLocaleString('en-US');
   if (r.points !== 0 || !r.text.includes(extra)) problems.push(`starting an upgrade: expected 0 points and ${extra} extra`);
+
+  /* All seven bonuses at once, worked out by hand: 100 days / (1 + (95.80 + 10 + 15 + 15)%) x 0.8, minus 8 hours for each of the 5 builds */
+  const all = { speed: 95.8, merc: true, pet: 5, vp: 2, double: true, agnes: 5, zinman: 5, valeria: 10 };
+  await enter(page, { ...exact, bonus: all });
+  r = await read(page);
+  const perBuild = Math.ceil(28800 / 2.358 * 0.8 - 480);
+  const points = Math.floor((1575 * 2000 + 420 * 30000 + 5 * perBuild * 30) * 1.2);
+  if (r.points !== points) problems.push(`all bonuses: ${r.points} points, should be ${points}`);
+  await page.click('#planner .pl-steps [data-pl-go="1"]');
+  const effect = () => page.$eval('#pl-effect', el => el.innerText);
+  let shows = await effect();
+  for (const want of ['+135.8%', '−20%', '−8h', '−15%', '+20%', '3d 1h 26m']) if (!shows.includes(want)) problems.push(`all bonuses: the summary lacks ${want}: ${shows}`);
+  await page.uncheck('[data-pl-bonus="merc"]');
+  shows = await effect();
+  if (!shows.includes('+125.8%')) problems.push(`Mercantilism off: the summary did not follow: ${shows}`);
+  /* Zinman's own speed is in the number from the game, so it counts only when that is missing */
+  await page.fill('#pl-speed', '');
+  shows = await effect();
+  if (!shows.includes('+45%')) problems.push(`no number from the game: Zinman should count, got ${shows}`);
+  /* Entries saved before Mercantilism, Builder's Aide and Vice President had their own menus */
+  await page.evaluate(() => localStorage.setItem('wos_svs_planner_v1', JSON.stringify({ have: { meat: '1.11B', wood: '930.49', fc: '1781' }, unit: { build: 'd', general: 'h', meat: 'M', wood: 'M', coal: 'M', iron: 'M' }, bonus: { speed: '40', double: true, agnes: 5, zinman: 5, valeria: 10 }, levels: { furnace: 'FC9' } })));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#calc-mode option'));
+  await page.click('#pl-open');
+  await page.waitForSelector('#planner .pl-steps');
+  await page.click('#planner .pl-steps [data-pl-go="1"]');
+  const kept = await page.evaluate(() => ['#pl-meat', '[data-pl-unit="meat"]', '#pl-wood', '#pl-fc', '[data-pl-unit="general"]', '#pl-speed', '#pl-b-pet', '#pl-b-vp', '#pl-b-agnes', '#pl-b-zinman', '#pl-b-valeria'].map(s => document.querySelector(s).value).join(' ')
+    + [...document.querySelectorAll('#planner [type=checkbox]')].map(c => ` ${c.dataset.plBonus}:${c.checked}`).join(''));
+  if (kept !== '1.11 B 930.49 1781 h 40 0 0 5 5 10 merc:false double:true') problems.push(`saved entries: ${kept}`);
+  await page.click('#planner .pl-steps [data-pl-go="0"]');
+  await page.click('#planner .pl-choice.active');
+  if (!await page.isVisible('#pl-meat')) problems.push('Upgrade Building does not lead to What you have');
 
   let seed = 2931;
   const random = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
@@ -203,6 +249,7 @@ async function main() {
   }
 
   /* Wording and layout in every language, on a phone and a small phone */
+  await enter(page, exact);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     for (const lang of LANGS) {
@@ -210,8 +257,24 @@ async function main() {
         document.getElementById('btn-lang-picker').click();
         [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === n).click();
       }, { en: 'English', ko: 'Korean', zh: 'Chinese', ja: 'Japanese', es: 'Spanish', pt: 'Portuguese', tr: 'Turkish', ar: 'Arabic', id: 'Indonesian', de: 'German', fr: 'French', it: 'Italian' }[lang]);
+      /* The game's Backpack summary shows 1.11B, 930.49M and so on: typed with the menu, or with the letter */
+      for (const letters of [false, true]) {
+        await page.click('.pl-steps [data-pl-go="1"]');
+        for (const [k, n, unit] of [['meat', '1.11', 'B'], ['wood', '930.49', 'M'], ['coal', '203.81', 'M'], ['iron', '71480', 'K']]) {
+          await page.selectOption(`[data-pl-unit="${k}"]`, letters ? 'K' : unit);
+          await page.fill(`#pl-${k}`, '');
+          await page.locator(`#pl-${k}`).pressSequentially(letters ? n + (k === 'meat' ? unit : unit.toLowerCase()) : n);
+          const shown = await page.inputValue(`#pl-${k}`) + await page.inputValue(`[data-pl-unit="${k}"]`);
+          if (shown !== n + unit) problems.push(`${lang}: typed ${n}${unit}, the box and menu show ${shown}`);
+        }
+        await page.click('.pl-steps [data-pl-go="3"]');
+        await page.click('[data-pl-mode="0"]');
+        const left = await page.$$eval('.pl-table tbody tr', rows => rows.slice(4).map(r => r.lastElementChild.innerText.replace(/[,٫]/, '.')).join(' '));
+        if (left !== '310M 130M 38.8M 29.4M') problems.push(`${lang}, numbers as the game shows them${letters ? ' with letters' : ''}: ${left} left`);
+      }
       for (const view of ['0', '1', '2', '3', 'm1', 'm2', 'm0']) {
         await page.click(view[0] === 'm' ? `[data-pl-mode="${view[1]}"]` : `.pl-steps [data-pl-go="${view}"]`);
+        if (view === '1') await page.click('.pl-where summary');
         const bad = await page.evaluate(() => {
           const box = document.getElementById('planner');
           const hit = box.innerText.match(/undefined|\[object|NaN|Infinity|\{[a-z]\}/);

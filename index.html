@@ -848,8 +848,14 @@
   .field-box .pl-pair select { flex: none; width: auto; }
   #planner input, #planner select { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .field-box small { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-muted); }
-  .pl-bonus { margin-top: 12px; }
-  .pl-bonus summary { padding: 11px 2px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .pl-fx { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 16px; }
+  .pl-fx b, .pl-check b { color: var(--accent-green); white-space: nowrap; }
+  .pl-check small { display: block; font-weight: 400; }
+  .pl-where { margin-top: 8px; font-size: 13px; }
+  .pl-where summary { padding: 6px 0; font-weight: 700; color: var(--accent-blue); cursor: pointer; }
+  .pl-where ol { margin: 4px 0 0; padding-inline-start: 20px; }
+  .pl-where li { margin-bottom: 10px; }
+  .pl-where img { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 6px; border-radius: var(--radius-sm); }
   .pl-wide { grid-column: 1 / -1; }
   .field-box.pl-check { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .field-box.pl-check input { width: 20px; height: 20px; flex: none; }
@@ -3243,11 +3249,16 @@
   const PLANNER_I18N = {
     en: {
       btn: 'SvS Points Planner', lead: 'See what you can upgrade with what you have, and the SvS points it really earns.', back: 'Back to the calculator',
-      steps: ['What you have', 'What to do', 'Building levels', 'Your plan'], next: 'Next', prev: 'Back', show: 'Show my plan',
-      note1: 'Enter everything you have, including resource items in your backpack. Leave a box empty if you have none. Research and training speedups don’t work on buildings.',
+      steps: ['What to do', 'What you have', 'Building levels', 'Your plan'], next: 'Next', prev: 'Back', show: 'Show my plan',
+      note1: 'In the game, your Backpack has a Resource & Speedup Summary. Copy the Total Resources column here, and your speedups from the Speedup tab. Custom Resource Chests are not included. Leave a box empty if you have none.',
       general: 'General Speedup', units: ['Days', 'Hours', 'Minutes'], res: ['Meat', 'Wood', 'Coal', 'Iron'],
-      bonus: 'Construction bonuses (optional)', speed: 'Construction Speed (%)', speedHint: 'In the game: Chief Profile, Bonus Overview, City. Add your pet skill, Vice President and Mercantilism if you will use them.',
-      double: 'Double Time (20% less time)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: 'Construction bonuses (optional)', speed: 'City Growth Bonus: Construction Speed (%)', speedHint: 'Read this number while Mercantilism, Builder’s Aide and Vice President are off, then choose below the ones you will use. If one is already on, don’t choose it again.',
+      where: 'Where do I find this?', find: ['Tap your power number at the top left of the game.', 'In Bonus Overview, go to Growth and copy Construction Speed.'],
+      merc: 'President Skill: Mercantilism', double: 'Chief Order: Double Time', pet: 'Pet Skill: Builder’s Aide', vp: 'Vice President', supreme: '{v} (Supreme President)',
+      agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['Construction speed', 'Build time', 'Hours off each upgrade', 'Meat, Wood, Coal and Iron cost', 'SvS points'],
+      effect: 'With these bonuses', tenDays: 'A 10-day upgrade takes {t}.', noBonus: 'No bonuses chosen. Every upgrade takes its full time.',
+      window: 'Double Time and Builder’s Aide last 5 minutes. Start every upgrade in this plan within that time, or the later ones take longer.',
       todo: ['Upgrade Building', 'Do Research', 'Train Troops'], soon: 'Coming soon',
       note3: 'Choose your Furnace level first, then the other buildings. FC 9-2 means two steps done after FC 9. Buildings without a level stay out of the plan.',
       pick: 'Choose level', match: 'Set all to the highest my Furnace allows', max: 'Max',
@@ -3262,11 +3273,16 @@
     },
     ko: {
       btn: 'SvS 포인트 플래너', lead: '보유한 자원으로 무엇을 업그레이드할 수 있고 실제로 SvS 포인트를 얼마나 얻는지 확인하세요.', back: '계산기로 돌아가기',
-      steps: ['보유 자원', '할 일', '건물 레벨', '내 계획'], next: '다음', prev: '뒤로', show: '내 계획 보기',
-      note1: '배낭의 자원 아이템을 포함해 보유량을 모두 입력하세요. 없으면 비워 두세요. 연구 가속과 훈련 가속은 건물에 사용할 수 없습니다.',
+      steps: ['할 일', '보유 자원', '건물 레벨', '내 계획'], next: '다음', prev: '뒤로', show: '내 계획 보기',
+      note1: '게임 배낭의 자원 및 가속 요약(Resource & Speedup Summary)을 여세요. 총 자원 열의 숫자를 입력하고, 가속은 가속 탭에서 확인하세요. 자원 선택 상자는 포함되지 않습니다. 없으면 비워 두세요.',
       general: '일반 가속', units: ['일', '시간', '분'], res: ['생고기', '목재', '석탄', '철광'],
-      bonus: '건설 보너스 (선택)', speed: '건설 속도 (%)', speedHint: '게임 내: 영주 프로필, 보너스 보기, 도시. 펫 스킬, 부집행관, 중상주의를 사용할 예정이면 더해 주세요.',
-      double: '건설 가속 명령 (시간 20% 감소)', agnes: '아그네스: 엔지니어링 관리', zinman: '진먼: 건축 예술', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: '건설 보너스 (선택)', speed: '도시 성장 보너스: 건설 속도 (%)', speedHint: '중상주의, 도시 건설 조수, 부집행관이 적용되지 않을 때 이 수치를 확인한 다음, 사용할 것을 아래에서 고르세요. 이미 적용 중인 것은 다시 고르지 마세요.',
+      where: '어디에서 확인하나요?', find: ['게임 왼쪽 위의 전투력 숫자를 누르세요.', '보너스 보기의 성장 항목에서 건설 속도를 입력하세요.'],
+      merc: '집행관 스킬: 중상주의', double: '영주 명령: 건설 가속', pet: '펫 스킬: 도시 건설 조수', vp: '부집행관', supreme: '{v} (최고 집행관)',
+      agnes: '아그네스: 엔지니어링 관리', zinman: '진먼: 건축 예술', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['건설 속도', '건설 시간', '업그레이드마다 줄어드는 시간', '생고기, 목재, 석탄, 철광 비용', 'SvS 포인트'],
+      effect: '선택한 보너스 적용 시', tenDays: '10일 걸리는 업그레이드가 {t} 걸립니다.', noBonus: '선택한 보너스가 없습니다. 모든 업그레이드에 원래 시간이 걸립니다.',
+      window: '건설 가속과 도시 건설 조수는 5분 동안만 적용됩니다. 이 계획의 모든 업그레이드를 그 안에 시작하세요. 늦게 시작하면 더 오래 걸립니다.',
       todo: ['건물 업그레이드', '연구하기', '병력 훈련'], soon: '출시 예정',
       note3: '먼저 용광로 레벨을 고른 다음 다른 건물을 고르세요. FC 9-2는 FC 9 이후 두 단계를 마쳤다는 뜻입니다. 레벨을 고르지 않은 건물은 계획에서 빠집니다.',
       pick: '레벨 선택', match: '모두 용광로가 허용하는 최고 레벨로 설정', max: '최대',
@@ -3281,11 +3297,16 @@
     },
     zh: {
       btn: 'SvS 积分规划器', lead: '看看您现有的资源能升级什么，以及实际能获得多少 SvS 积分。', back: '返回计算器',
-      steps: ['现有资源', '要做什么', '建筑等级', '您的计划'], next: '下一步', prev: '返回', show: '查看我的计划',
-      note1: '请输入您拥有的全部数量，包括背包里的资源道具。没有的可以留空。研究加速和训练加速不能用于建筑。',
+      steps: ['要做什么', '现有资源', '建筑等级', '您的计划'], next: '下一步', prev: '返回', show: '查看我的计划',
+      note1: '请打开游戏背包中的资源与加速汇总（Resource & Speedup Summary），填写“总资源”一列的数字；加速请看加速标签页。自选资源宝箱不计算在内。没有的可以留空。',
       general: '通用加速', units: ['天', '小时', '分钟'], res: ['生肉', '木材', '煤块', '铁矿'],
-      bonus: '建造加成（可选）', speed: '建造速度 (%)', speedHint: '游戏内：领主档案、加成总览、城市。如果会使用宠物技能、副执政官或重商主义，请一并加上。',
-      double: '加速建造指令（时间减少 20%）', agnes: '艾格妮丝：工程管理', zinman: '津曼：建筑艺术', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: '建造加成（可选）', speed: '城市成长加成：建造速度 (%)', speedHint: '请在重商主义、建设助手和副执政官都未生效时查看该数值，再在下方选择将要使用的加成。已经生效的请不要重复选择。',
+      where: '在哪里查看？', find: ['点击游戏左上角的战力数字。', '在加成总览的“成长”中，填写建造速度。'],
+      merc: '执政官技能：重商主义', double: '领主指令：加速建造', pet: '宠物技能：建设助手', vp: '副执政官', supreme: '{v}（至高执政官）',
+      agnes: '艾格妮丝：工程管理', zinman: '津曼：建筑艺术', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['建造速度', '建造时间', '每次升级减少的小时数', '生肉、木材、煤炭和铁矿费用', 'SvS 积分'],
+      effect: '使用这些加成后', tenDays: '原本 10 天的升级需要 {t}。', noBonus: '未选择加成，每次升级都需要完整时间。',
+      window: '加速建造和建设助手只持续 5 分钟。请在此时间内开始计划中的所有升级，否则之后的升级会更久。',
       todo: ['升级建筑', '进行研究', '训练士兵'], soon: '即将推出',
       note3: '先选择熔炉等级，再选择其他建筑。FC 9-2 表示 FC 9 之后已完成两个阶段。未选择等级的建筑不会列入计划。',
       pick: '选择等级', match: '全部设为熔炉允许的最高等级', max: '最高',
@@ -3300,11 +3321,16 @@
     },
     ja: {
       btn: 'SvS ポイントプランナー', lead: '手持ちの資源で何を強化でき、実際に SvS ポイントを何点獲得できるかがわかります。', back: '計算機に戻る',
-      steps: ['手持ち', 'やること', '建物レベル', 'プラン'], next: '次へ', prev: '戻る', show: 'プランを見る',
-      note1: 'バックパックの資源アイテムも含めて、持っている数をすべて入力してください。ない場合は空欄で構いません。研究加速と訓練加速は建物に使えません。',
+      steps: ['やること', '手持ち', '建物レベル', 'プラン'], next: '次へ', prev: '戻る', show: 'プランを見る',
+      note1: 'ゲームのバックパックにある資源と加速のまとめ（Resource & Speedup Summary）を開き、「資源合計」の列の数字を入力してください。加速は加速タブで確認できます。資源の選択宝箱は含まれません。ない場合は空欄で構いません。',
       general: '汎用加速', units: ['日', '時間', '分'], res: ['生肉', '木材', '石炭', '鉄鉱'],
-      bonus: '建設ボーナス（任意）', speed: '建設速度 (%)', speedHint: 'ゲーム内：チーフプロフィール、強化一覧、都市。ペットスキル、副執政官、重商主義を使う場合は足してください。',
-      double: '建造加速の指令（時間を 20% 短縮）', agnes: 'アグネス：工程管理', zinman: 'ジンマン：建築の芸術', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: '建設ボーナス（任意）', speed: '都市の成長ボーナス：建設速度 (%)', speedHint: '重商主義、建築支援、副執政官が発動していないときの数値を入力し、使う予定のものを下で選んでください。すでに発動中のものは選ばないでください。',
+      where: 'どこで確認できますか？', find: ['ゲーム画面左上の総力の数字をタップします。', '強化一覧の「成長」にある建設速度を入力します。'],
+      merc: '執政官スキル：重商主義', double: '領主指令：建造加速', pet: 'ペットスキル：建築支援', vp: '副執政官', supreme: '{v}（至高執政官）',
+      agnes: 'アグネス：工程管理', zinman: 'ジンマン：建築の芸術', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['建設速度', '建設時間', '強化ごとに短縮する時間', '生肉・木材・石炭・鉄鉱のコスト', 'SvS ポイント'],
+      effect: '選んだボーナスの効果', tenDays: '10日かかる強化が {t} になります。', noBonus: 'ボーナス未選択です。どの強化も本来の時間がかかります。',
+      window: '建造加速と建築支援の効果は5分間です。プランの強化はすべてその間に始めてください。遅れた分は時間が長くなります。',
       todo: ['建物を強化', '研究する', '兵士を訓練'], soon: '近日公開',
       note3: 'まず大溶鉱炉のレベルを選び、次に他の建物を選んでください。FC 9-2 は FC 9 の後に 2 段階進んだ状態です。レベルを選んでいない建物はプランに入りません。',
       pick: 'レベルを選択', match: 'すべて大溶鉱炉が許す最高レベルにする', max: '最大',
@@ -3319,11 +3345,16 @@
     },
     es: {
       btn: 'Planificador de puntos SvS', lead: 'Mira qué puedes mejorar con lo que tienes y cuántos puntos SvS te da de verdad.', back: 'Volver a la calculadora',
-      steps: ['Lo que tienes', 'Qué hacer', 'Niveles', 'Tu plan'], next: 'Siguiente', prev: 'Atrás', show: 'Ver mi plan',
-      note1: 'Escribe todo lo que tienes, incluidos los recursos de tu mochila. Deja vacío lo que no tengas. Los aceleradores de investigación y entrenamiento no sirven para edificios.',
+      steps: ['Qué hacer', 'Lo que tienes', 'Niveles', 'Tu plan'], next: 'Siguiente', prev: 'Atrás', show: 'Ver mi plan',
+      note1: 'En el juego, tu mochila tiene un resumen de recursos y aceleradores (Resource & Speedup Summary). Copia la columna del total de recursos y, de la otra pestaña, tus aceleradores. No incluye los cofres de recursos a elegir. Deja vacío lo que no tengas.',
       general: 'Acelerador general', units: ['Días', 'Horas', 'Minutos'], res: ['Carne', 'Madera', 'Carbón', 'Hierro'],
-      bonus: 'Bonos de construcción (opcional)', speed: 'Velocidad de construcción (%)', speedHint: 'En el juego: Perfil del Gobernador, Resumen de bonificaciones, Ciudad. Suma la habilidad de mascota, Vicepresidente y Mercantilismo si los vas a usar.',
-      double: 'Tiempo Doble (20% menos tiempo)', agnes: 'Agnes: Gestión de Proyectos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      bonus: 'Bonos de construcción (opcional)', speed: 'Bono de crecimiento de la ciudad: velocidad de construcción (%)', speedHint: 'Mira este número cuando Mercantilismo, Ayudante de Construcción y Vicepresidente no estén activos, y elige abajo los que vas a usar. Si uno ya está activo, no lo elijas otra vez.',
+      where: '¿Dónde lo encuentro?', find: ['Toca tu número de poder, arriba a la izquierda en el juego.', 'En Resumen de bonificaciones, ve a Crecimiento y copia la velocidad de construcción.'],
+      merc: 'Habilidad de presidente: Mercantilismo', double: 'Orden del Líder: Tiempo Doble', pet: 'Habilidad de mascota: Ayudante de Construcción', vp: 'Vicepresidente', supreme: '{v} (Presidente Supremo)',
+      agnes: 'Agnes: Gestión de Proyectos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      fx: ['Velocidad de construcción', 'Tiempo de construcción', 'Horas menos en cada mejora', 'Costo de carne, madera, carbón y hierro', 'Puntos SvS'],
+      effect: 'Con estos bonos', tenDays: 'Una mejora de 10 días tarda {t}.', noBonus: 'Sin bonos elegidos. Cada mejora tarda su tiempo completo.',
+      window: 'Tiempo Doble y Ayudante de Construcción duran 5 minutos. Empieza todas las mejoras del plan en ese tiempo o las siguientes tardarán más.',
       todo: ['Mejorar edificio', 'Investigar', 'Entrenar tropas'], soon: 'Próximamente',
       note3: 'Elige primero el nivel de tu Calefactor y luego los demás edificios. FC 9-2 significa dos pasos hechos después de FC 9. Los edificios sin nivel quedan fuera del plan.',
       pick: 'Elegir nivel', match: 'Poner todos al máximo que permite mi Calefactor', max: 'Máx.',
@@ -3338,11 +3369,16 @@
     },
     pt: {
       btn: 'Planejador de pontos SvS', lead: 'Veja o que dá para melhorar com o que você tem e quantos pontos SvS isso rende de verdade.', back: 'Voltar à calculadora',
-      steps: ['O que você tem', 'O que fazer', 'Níveis', 'Seu plano'], next: 'Avançar', prev: 'Voltar', show: 'Ver meu plano',
-      note1: 'Informe tudo o que você tem, incluindo os itens de recurso da mochila. Deixe vazio o que não tiver. Aceleradores de pesquisa e de treinamento não funcionam em construções.',
+      steps: ['O que fazer', 'O que você tem', 'Níveis', 'Seu plano'], next: 'Avançar', prev: 'Voltar', show: 'Ver meu plano',
+      note1: 'No jogo, sua mochila tem um resumo de recursos e aceleradores (Resource & Speedup Summary). Copie a coluna do total de recursos e, da outra aba, seus aceleradores. Não inclui os baús de recursos à escolha. Deixe vazio o que não tiver.',
       general: 'Acelerador geral', units: ['Dias', 'Horas', 'Minutos'], res: ['Carne', 'Madeira', 'Carvão', 'Ferro'],
-      bonus: 'Bônus de construção (opcional)', speed: 'Velocidade de construção (%)', speedHint: 'No jogo: Perfil do Chefe, Visão geral de bônus, Cidade. Some a habilidade do bicho de estimação, Vice-Presidente e Mercantilismo se for usá-los.',
-      double: 'Horário Dobrado (20% menos tempo)', agnes: 'Agnes: Gerenciamento de Projetos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      bonus: 'Bônus de construção (opcional)', speed: 'Bônus de crescimento da cidade: velocidade de construção (%)', speedHint: 'Veja esse número quando Mercantilismo, Ajudante de Construtor e Vice-Presidente não estiverem ativos e escolha abaixo os que você vai usar. Se um já estiver ativo, não o escolha de novo.',
+      where: 'Onde encontro isso?', find: ['Toque no seu número de poder, no canto superior esquerdo do jogo.', 'Em Visão geral de bônus, vá a Crescimento e copie a velocidade de construção.'],
+      merc: 'Habilidade de presidente: Mercantilismo', double: 'Ordem do Chefe: Horário Dobrado', pet: 'Habilidade do bicho de estimação: Ajudante de Construtor', vp: 'Vice-Presidente', supreme: '{v} (Presidente Supremo)',
+      agnes: 'Agnes: Gerenciamento de Projetos', zinman: 'Zinman: Bastionista', valeria: 'Valeria: Well Prepared', lv: 'Nv. {n}',
+      fx: ['Velocidade de construção', 'Tempo de construção', 'Horas a menos em cada melhoria', 'Custo de carne, madeira, carvão e ferro', 'Pontos SvS'],
+      effect: 'Com esses bônus', tenDays: 'Uma melhoria de 10 dias leva {t}.', noBonus: 'Nenhum bônus escolhido. Cada melhoria leva o tempo completo.',
+      window: 'Horário Dobrado e Ajudante de Construtor duram 5 minutos. Comece todas as melhorias do plano nesse tempo, ou as seguintes vão demorar mais.',
       todo: ['Melhorar construção', 'Pesquisar', 'Treinar tropas'], soon: 'Em breve',
       note3: 'Escolha primeiro o nível da Fornalha e depois as outras construções. FC 9-2 significa duas etapas feitas depois do FC 9. Construções sem nível ficam fora do plano.',
       pick: 'Escolher nível', match: 'Colocar todas no máximo que minha Fornalha permite', max: 'Máx.',
@@ -3357,11 +3393,16 @@
     },
     tr: {
       btn: 'SvS Puan Planlayıcı', lead: 'Elindekilerle neyi yükseltebileceğini ve bunun gerçekte kaç SvS puanı getireceğini gör.', back: 'Hesaplayıcıya dön',
-      steps: ['Elindekiler', 'Ne yapılacak', 'Bina seviyeleri', 'Planın'], next: 'İleri', prev: 'Geri', show: 'Planımı göster',
-      note1: 'Çantandaki kaynak eşyaları dahil elindeki her şeyi gir. Olmayanları boş bırak. Araştırma ve eğitim hızlandırmaları binalarda kullanılamaz.',
+      steps: ['Ne yapılacak', 'Elindekiler', 'Bina seviyeleri', 'Planın'], next: 'İleri', prev: 'Geri', show: 'Planımı göster',
+      note1: 'Oyunda çantanda kaynak ve hızlandırma özeti (Resource & Speedup Summary) var. Toplam kaynak sütununu buraya yaz, hızlandırmaları diğer sekmeden al. Seçmeli kaynak sandıkları dahil değildir. Olmayanları boş bırak.',
       general: 'Genel Hızlandırma', units: ['Gün', 'Saat', 'Dakika'], res: ['Et', 'Odun', 'Kömür', 'Demir'],
-      bonus: 'İnşaat bonusları (isteğe bağlı)', speed: 'İnşaat hızı (%)', speedHint: 'Oyunda: Şef Profili, Bonus Özeti, Şehir. Kullanacaksan evcil hayvan yeteneğini, Başkan Yardımcısı ve Merkantilizm bonusunu ekle.',
-      double: 'Double Time (%20 daha az süre)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Sv. {n}',
+      bonus: 'İnşaat bonusları (isteğe bağlı)', speed: 'Şehir gelişim bonusu: inşaat hızı (%)', speedHint: 'Bu sayıya Merkantilizm, Builder’s Aide ve Başkan Yardımcısı etkin değilken bak, sonra kullanacaklarını aşağıda seç. Zaten etkin olanı tekrar seçme.',
+      where: 'Bunu nerede bulurum?', find: ['Oyunun sol üstündeki güç sayına dokun.', 'Bonus Özeti’nde Gelişim bölümündeki inşaat hızını yaz.'],
+      merc: 'Başkan yeteneği: Merkantilizm', double: 'Şef emri: Double Time', pet: 'Evcil hayvan yeteneği: Builder’s Aide', vp: 'Başkan Yardımcısı', supreme: '{v} (Yüce Başkan)',
+      agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Sv. {n}',
+      fx: ['İnşaat hızı', 'İnşaat süresi', 'Her yükseltmede azalan saat', 'Et, odun, kömür ve demir maliyeti', 'SvS puanı'],
+      effect: 'Bu bonuslarla', tenDays: '10 günlük bir yükseltme {t} sürer.', noBonus: 'Bonus seçilmedi. Her yükseltme tam süresini alır.',
+      window: 'Double Time ve Builder’s Aide 5 dakika sürer. Plandaki tüm yükseltmeleri bu süre içinde başlat, yoksa sonrakiler daha uzun sürer.',
       todo: ['Bina Yükselt', 'Araştırma Yap', 'Asker Eğit'], soon: 'Yakında',
       note3: 'Önce Fırın seviyeni, sonra diğer binaları seç. FC 9-2, FC 9’dan sonra iki adımın bittiği anlamına gelir. Seviyesi seçilmeyen binalar plana girmez.',
       pick: 'Seviye seç', match: 'Hepsini Fırınımın izin verdiği en yüksek seviyeye ayarla', max: 'Maks.',
@@ -3376,11 +3417,16 @@
     },
     ar: {
       btn: 'مخطط نقاط SvS', lead: 'اعرف ما يمكنك ترقيته بما لديك، وكم نقطة SvS ستكسب فعلاً.', back: 'العودة إلى الحاسبة',
-      steps: ['ما لديك', 'ماذا ستفعل', 'مستويات المباني', 'خطتك'], next: 'التالي', prev: 'رجوع', show: 'اعرض خطتي',
-      note1: 'أدخل كل ما لديك، بما في ذلك عناصر الموارد في حقيبتك. اترك الخانة فارغة إن لم يكن لديك شيء. تسريعات البحث والتدريب لا تعمل على المباني.',
+      steps: ['ماذا ستفعل', 'ما لديك', 'مستويات المباني', 'خطتك'], next: 'التالي', prev: 'رجوع', show: 'اعرض خطتي',
+      note1: 'في اللعبة، تجد في حقيبتك ملخص الموارد والتسريعات (Resource & Speedup Summary). انسخ عمود إجمالي الموارد، وخذ التسريعات من تبويب التسريع. لا يشمل صناديق الموارد الاختيارية. اترك الخانة فارغة إن لم يكن لديك شيء.',
       general: 'تسريع عام', units: ['أيام', 'ساعات', 'دقائق'], res: ['لحوم', 'خشب', 'فحم', 'حديد'],
-      bonus: 'مكافآت البناء (اختياري)', speed: 'سرعة البناء (%)', speedHint: 'في اللعبة: ملف الحاكم، نظرة عامة على المكافآت، المدينة. أضف مهارة الحيوان ونائب الرئيس والمذهب التجاري إن كنت ستستخدمها.',
-      double: 'أمر وقت إضافي (وقت أقل بنسبة 20%)', agnes: 'أغنيس: إدارة المشاريع', zinman: 'زينمان: المدافع', valeria: 'Valeria: Well Prepared', lv: 'مستوى {n}',
+      bonus: 'مكافآت البناء (اختياري)', speed: 'مكافأة نمو المدينة: سرعة البناء (%)', speedHint: 'اقرأ هذا الرقم عندما لا يكون المذهب التجاري ومساعد البنّاء ونائب الرئيس مفعّلة، ثم اختر أدناه ما ستستخدمه. إن كان أحدها مفعّلاً الآن فلا تختره مرة أخرى.',
+      where: 'أين أجد هذا؟', find: ['اضغط على رقم قوتك في أعلى يسار شاشة اللعبة.', 'في نظرة عامة على المكافآت، اذهب إلى قسم النمو وانسخ سرعة البناء.'],
+      merc: 'مهارة الرئيس: المذهب التجاري', double: 'أمر الحاكم: وقت إضافي', pet: 'مهارة الحيوان: مساعد البنّاء', vp: 'نائب الرئيس', supreme: '{v} (الرئيس الأعلى)',
+      agnes: 'أغنيس: إدارة المشاريع', zinman: 'زينمان: المدافع', valeria: 'Valeria: Well Prepared', lv: 'مستوى {n}',
+      fx: ['سرعة البناء', 'وقت البناء', 'ساعات أقل لكل ترقية', 'تكلفة اللحوم والخشب والفحم والحديد', 'نقاط SvS'],
+      effect: 'مع هذه المكافآت', tenDays: 'ترقية مدتها 10 أيام تستغرق {t}.', noBonus: 'لم تختر أي مكافأة. تستغرق كل ترقية وقتها الكامل.',
+      window: 'يستمر وقت إضافي ومساعد البنّاء 5 دقائق. ابدأ كل ترقيات الخطة خلال هذه المدة، وإلا ستستغرق الترقيات اللاحقة وقتاً أطول.',
       todo: ['ترقية مبنى', 'إجراء بحث', 'تدريب القوات'], soon: 'قريباً',
       note3: 'اختر مستوى حجرة الاحتراق أولاً، ثم المباني الأخرى. FC 9-2 يعني إتمام خطوتين بعد FC 9. المباني بلا مستوى تبقى خارج الخطة.',
       pick: 'اختر المستوى', match: 'اضبط الكل على أعلى مستوى تسمح به حجرة الاحتراق', max: 'الأقصى',
@@ -3395,11 +3441,16 @@
     },
     id: {
       btn: 'Perencana Poin SvS', lead: 'Lihat apa yang bisa ditingkatkan dengan milikmu dan berapa poin SvS yang benar-benar didapat.', back: 'Kembali ke kalkulator',
-      steps: ['Yang kamu punya', 'Yang dilakukan', 'Level bangunan', 'Rencanamu'], next: 'Lanjut', prev: 'Kembali', show: 'Lihat rencanaku',
-      note1: 'Masukkan semua yang kamu punya, termasuk item sumber daya di tas. Kosongkan jika tidak ada. Percepatan riset dan pelatihan tidak bisa dipakai untuk bangunan.',
+      steps: ['Yang dilakukan', 'Yang kamu punya', 'Level bangunan', 'Rencanamu'], next: 'Lanjut', prev: 'Kembali', show: 'Lihat rencanaku',
+      note1: 'Di game, tas kamu punya ringkasan sumber daya dan percepatan (Resource & Speedup Summary). Salin kolom total sumber daya ke sini, dan percepatan dari tab lainnya. Peti sumber daya pilihan tidak termasuk. Kosongkan jika tidak ada.',
       general: 'Percepatan Umum', units: ['Hari', 'Jam', 'Menit'], res: ['Daging', 'Kayu', 'Batu Bara', 'Besi'],
-      bonus: 'Bonus konstruksi (opsional)', speed: 'Kecepatan konstruksi (%)', speedHint: 'Di game: Profil Chief, Ikhtisar Bonus, Kota. Tambahkan skill pet, Wakil Presiden, dan Merkantilisme jika akan dipakai.',
-      double: 'Double Time (waktu 20% lebih singkat)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: 'Bonus konstruksi (opsional)', speed: 'Bonus pertumbuhan kota: kecepatan konstruksi (%)', speedHint: 'Lihat angka ini saat Merkantilisme, Builder’s Aide, dan Wakil Presiden tidak aktif, lalu pilih di bawah yang akan kamu pakai. Jika ada yang sudah aktif, jangan pilih lagi.',
+      where: 'Di mana saya menemukannya?', find: ['Ketuk angka kekuatanmu di kiri atas game.', 'Di Ikhtisar Bonus, buka Pertumbuhan dan salin kecepatan konstruksi.'],
+      merc: 'Skill Presiden: Merkantilisme', double: 'Perintah Chief: Double Time', pet: 'Skill pet: Builder’s Aide', vp: 'Wakil Presiden', supreme: '{v} (Presiden Agung)',
+      agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['Kecepatan konstruksi', 'Waktu konstruksi', 'Jam lebih singkat tiap peningkatan', 'Biaya daging, kayu, batu bara, dan besi', 'Poin SvS'],
+      effect: 'Dengan bonus ini', tenDays: 'Peningkatan 10 hari butuh {t}.', noBonus: 'Belum ada bonus dipilih. Setiap peningkatan butuh waktu penuh.',
+      window: 'Double Time dan Builder’s Aide berlaku 5 menit. Mulai semua peningkatan di rencana ini dalam waktu itu, atau yang berikutnya akan lebih lama.',
       todo: ['Tingkatkan Bangunan', 'Lakukan Riset', 'Latih Pasukan'], soon: 'Segera hadir',
       note3: 'Pilih level Tungku dulu, lalu bangunan lain. FC 9-2 berarti dua langkah selesai setelah FC 9. Bangunan tanpa level tidak masuk rencana.',
       pick: 'Pilih level', match: 'Atur semua ke level tertinggi yang diizinkan Tungku', max: 'Maks',
@@ -3414,11 +3465,16 @@
     },
     de: {
       btn: 'SvS-Punkteplaner', lead: 'Sieh, was du mit deinem Vorrat ausbauen kannst und wie viele SvS-Punkte das wirklich bringt.', back: 'Zurück zum Rechner',
-      steps: ['Dein Vorrat', 'Was tun', 'Stufen', 'Dein Plan'], next: 'Weiter', prev: 'Zurück', show: 'Meinen Plan zeigen',
-      note1: 'Gib alles ein, was du hast, auch die Ressourcen-Items im Rucksack. Lass leer, was du nicht hast. Forschungs- und Trainingsbeschleunigungen wirken nicht auf Gebäude.',
+      steps: ['Was tun', 'Dein Vorrat', 'Stufen', 'Dein Plan'], next: 'Weiter', prev: 'Zurück', show: 'Meinen Plan zeigen',
+      note1: 'Im Spiel hat dein Rucksack eine Übersicht über Ressourcen und Beschleunigungen (Resource & Speedup Summary). Übernimm die Spalte mit den gesamten Ressourcen und aus dem anderen Reiter deine Beschleunigungen. Auswählbare Ressourcenkisten sind nicht dabei. Lass leer, was du nicht hast.',
       general: 'Allgemeine Beschleunigung', units: ['Tage', 'Stunden', 'Minuten'], res: ['Fleisch', 'Holz', 'Kohle', 'Eisen'],
-      bonus: 'Bauboni (optional)', speed: 'Baugeschwindigkeit (%)', speedHint: 'Im Spiel: Gouverneursprofil, Bonusübersicht, Stadt. Rechne Begleittier-Fähigkeit, Vizepräsident und Merkantilismus dazu, wenn du sie nutzt.',
-      double: 'Doppeltes Tempo (20 % weniger Zeit)', agnes: 'Agnes: Projektmanagement', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      bonus: 'Bauboni (optional)', speed: 'Stadtwachstum-Bonus: Baugeschwindigkeit (%)', speedHint: 'Lies diese Zahl ab, wenn Merkantilismus, Bauhelfer und Vizepräsident nicht aktiv sind, und wähle dann unten die, die du nutzen wirst. Was schon aktiv ist, wähle nicht noch einmal.',
+      where: 'Wo finde ich das?', find: ['Tippe im Spiel oben links auf deine Machtzahl.', 'Geh in der Bonusübersicht zu Wachstum und übernimm die Baugeschwindigkeit.'],
+      merc: 'Präsidentenfähigkeit: Merkantilismus', double: 'Gouverneursbefehl: Doppeltes Tempo', pet: 'Begleittier-Fähigkeit: Bauhelfer', vp: 'Vizepräsident', supreme: '{v} (Oberster Präsident)',
+      agnes: 'Agnes: Projektmanagement', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Lv. {n}',
+      fx: ['Baugeschwindigkeit', 'Bauzeit', 'Stunden weniger pro Ausbau', 'Kosten für Fleisch, Holz, Kohle und Eisen', 'SvS-Punkte'],
+      effect: 'Mit diesen Boni', tenDays: 'Ein Ausbau von 10 Tagen dauert {t}.', noBonus: 'Keine Boni gewählt. Jeder Ausbau dauert die volle Zeit.',
+      window: 'Doppeltes Tempo und Bauhelfer gelten 5 Minuten. Starte alle Ausbauten dieses Plans in dieser Zeit, sonst dauern die späteren länger.',
       todo: ['Gebäude ausbauen', 'Forschen', 'Truppen ausbilden'], soon: 'Kommt bald',
       note3: 'Wähle zuerst die Stufe deines Ofens, dann die anderen Gebäude. FC 9-2 heißt: zwei Schritte nach FC 9 sind fertig. Gebäude ohne Stufe bleiben außen vor.',
       pick: 'Stufe wählen', match: 'Alle auf das Maximum setzen, das mein Ofen erlaubt', max: 'Max.',
@@ -3433,11 +3489,16 @@
     },
     fr: {
       btn: 'Planificateur de points SvS', lead: 'Voyez ce que vous pouvez améliorer avec vos réserves et combien de points SvS cela rapporte vraiment.', back: 'Retour au calculateur',
-      steps: ['Vos réserves', 'Que faire', 'Niveaux', 'Votre plan'], next: 'Suivant', prev: 'Retour', show: 'Voir mon plan',
-      note1: 'Indiquez tout ce que vous avez, y compris les objets de ressources du sac. Laissez vide ce que vous n’avez pas. Les accélérations de recherche et d’entraînement ne marchent pas sur les bâtiments.',
+      steps: ['Que faire', 'Vos réserves', 'Niveaux', 'Votre plan'], next: 'Suivant', prev: 'Retour', show: 'Voir mon plan',
+      note1: 'Dans le jeu, votre sac contient un résumé des ressources et accélérations (Resource & Speedup Summary). Copiez la colonne du total des ressources et, depuis l’autre onglet, vos accélérations. Les coffres de ressources au choix ne sont pas inclus. Laissez vide ce que vous n’avez pas.',
       general: 'Accélération générale', units: ['Jours', 'Heures', 'Minutes'], res: ['Viande', 'Bois', 'Charbon', 'Fer'],
-      bonus: 'Bonus de construction (facultatif)', speed: 'Vitesse de construction (%)', speedHint: 'En jeu : Profil du Chef, Aperçu des bonus, Ville. Ajoutez la compétence d’animal, Vice-président et Mercantilisme si vous comptez les utiliser.',
-      double: 'Bouchées Doubles (20 % de temps en moins)', agnes: 'Agnès : Gestion de Projet', zinman: 'Zinman : Bâtisseur', valeria: 'Valeria: Well Prepared', lv: 'Niv. {n}',
+      bonus: 'Bonus de construction (facultatif)', speed: 'Bonus de croissance de la ville : vitesse de construction (%)', speedHint: 'Relevez ce chiffre quand Mercantilisme, Aide constructeur et Vice-président ne sont pas actifs, puis choisissez ci-dessous ceux que vous utiliserez. Si l’un est déjà actif, ne le choisissez pas de nouveau.',
+      where: 'Où trouver ce chiffre ?', find: ['Touchez votre chiffre de puissance, en haut à gauche du jeu.', 'Dans Aperçu des bonus, allez à Croissance et copiez la vitesse de construction.'],
+      merc: 'Compétence de Président : Mercantilisme', double: 'Ordre du Chef : Bouchées Doubles', pet: 'Compétence d’Animal : Aide constructeur', vp: 'Vice-président', supreme: '{v} (Président suprême)',
+      agnes: 'Agnès : Gestion de Projet', zinman: 'Zinman : Bâtisseur', valeria: 'Valeria: Well Prepared', lv: 'Niv. {n}',
+      fx: ['Vitesse de construction', 'Temps de construction', 'Heures en moins par amélioration', 'Coût en viande, bois, charbon et fer', 'Points SvS'],
+      effect: 'Avec ces bonus', tenDays: 'Une amélioration de 10 jours prend {t}.', noBonus: 'Aucun bonus choisi. Chaque amélioration prend tout son temps.',
+      window: 'Bouchées Doubles et Aide constructeur durent 5 minutes. Lancez toutes les améliorations du plan pendant ce temps, sinon les suivantes seront plus longues.',
       todo: ['Améliorer un bâtiment', 'Rechercher', 'Entraîner des troupes'], soon: 'Bientôt',
       note3: 'Choisissez d’abord le niveau de votre Chaudière, puis les autres bâtiments. FC 9-2 signifie deux étapes faites après FC 9. Les bâtiments sans niveau restent hors du plan.',
       pick: 'Choisir le niveau', match: 'Tout mettre au maximum permis par ma Chaudière', max: 'Max.',
@@ -3452,11 +3513,16 @@
     },
     it: {
       btn: 'Pianificatore punti SvS', lead: 'Scopri cosa puoi potenziare con ciò che hai e quanti punti SvS ottieni davvero.', back: 'Torna al calcolatore',
-      steps: ['Cosa hai', 'Cosa fare', 'Livelli', 'Il tuo piano'], next: 'Avanti', prev: 'Indietro', show: 'Mostra il mio piano',
-      note1: 'Inserisci tutto ciò che hai, compresi gli oggetti risorsa nello zaino. Lascia vuoto ciò che non hai. Gli acceleratori di ricerca e addestramento non valgono per gli edifici.',
+      steps: ['Cosa fare', 'Cosa hai', 'Livelli', 'Il tuo piano'], next: 'Avanti', prev: 'Indietro', show: 'Mostra il mio piano',
+      note1: 'Nel gioco, il tuo zaino ha un riepilogo di risorse e acceleratori (Resource & Speedup Summary). Copia la colonna delle risorse totali e, dall’altra scheda, gli acceleratori. I forzieri di risorse a scelta non sono inclusi. Lascia vuoto ciò che non hai.',
       general: 'Acceleratore generale', units: ['Giorni', 'Ore', 'Minuti'], res: ['Carne', 'Legno', 'Carbone', 'Ferro'],
-      bonus: 'Bonus di costruzione (facoltativi)', speed: 'Velocità di costruzione (%)', speedHint: 'Nel gioco: Profilo del Capo, Riepilogo bonus, Città. Aggiungi l’abilità dell’animale, Vicepresidente e Mercantilismo se li userai.',
-      double: 'Double Time (20% di tempo in meno)', agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Liv. {n}',
+      bonus: 'Bonus di costruzione (facoltativi)', speed: 'Bonus di crescita della città: velocità di costruzione (%)', speedHint: 'Leggi questo numero quando Mercantilismo, Builder’s Aide e Vicepresidente non sono attivi, poi scegli qui sotto quelli che userai. Se uno è già attivo, non sceglierlo di nuovo.',
+      where: 'Dove lo trovo?', find: ['Tocca il tuo numero di potenza, in alto a sinistra nel gioco.', 'In Riepilogo bonus, vai a Crescita e copia la velocità di costruzione.'],
+      merc: 'Abilità del Presidente: Mercantilismo', double: 'Ordine del Capo: Double Time', pet: 'Abilità dell’animale: Builder’s Aide', vp: 'Vicepresidente', supreme: '{v} (Presidente Supremo)',
+      agnes: 'Agnes: Project Management', zinman: 'Zinman: Bastionist', valeria: 'Valeria: Well Prepared', lv: 'Liv. {n}',
+      fx: ['Velocità di costruzione', 'Tempo di costruzione', 'Ore in meno per potenziamento', 'Costo di carne, legno, carbone e ferro', 'Punti SvS'],
+      effect: 'Con questi bonus', tenDays: 'Un potenziamento di 10 giorni richiede {t}.', noBonus: 'Nessun bonus scelto. Ogni potenziamento richiede tutto il suo tempo.',
+      window: 'Double Time e Builder’s Aide durano 5 minuti. Avvia tutti i potenziamenti del piano in quel tempo, altrimenti i successivi dureranno di più.',
       todo: ['Potenzia edificio', 'Fai ricerca', 'Addestra truppe'], soon: 'In arrivo',
       note3: 'Scegli prima il livello della Fornace, poi gli altri edifici. FC 9-2 significa due passaggi completati dopo FC 9. Gli edifici senza livello restano fuori dal piano.',
       pick: 'Scegli livello', match: 'Imposta tutti al massimo consentito dalla mia Fornace', max: 'Max',
@@ -4429,14 +4495,18 @@
   const PL_GROUPS = [['furnace'], PL_CAMPS, ['embassy', 'command-center'], ['war-academy'], ['infirmary'], ['research-center'],
     ['storehouse', 'barricade', 'hunters-hut', 'sawmill', 'coal-mine', 'iron-mine']];
   const PL_ORDER = PL_GROUPS.flat();
+  /* Construction bonuses. Sources and how they add up: docs/SVS_PLANNER.md */
   const PL_AGNES = [0, 2, 3, 4, 6, 8]; // hours off every build, by skill level
+  const PL_PET = [0, 5, 7, 9, 12, 15]; // % construction speed, by skill level
+  const PL_VP = [0, 10, 15]; // % construction speed: off, Vice President, under a Supreme President
+  const PL_MERC = 10; // % construction speed
   const PL_UNIT_MIN = { d: 1440, h: 60, m: 1 };
   const PL_UNIT_RES = { K: 1e3, M: 1e6, B: 1e9 };
   let BUILD = null; // buildings by id, once loaded
   const pl = {
     open: false, step: 0, mode: 0, one: '', many: null, failed: false,
     have: {}, unit: { build: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
-    bonus: { speed: '', double: false, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
+    bonus: { speed: '', merc: false, double: false, pet: 0, vp: 0, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
   };
   const pt = (key, vars) => {
     const text = (PLANNER_I18N[currentLang] || PLANNER_I18N.en)[key];
@@ -4447,6 +4517,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(PLANNER_KEY)) || {};
       ['have', 'unit', 'bonus', 'levels'].forEach(k => Object.assign(pl[k], saved[k]));
+      Object.keys(pl.have).forEach(plMoveUnit);
     } catch (e) {}
   }
 
@@ -4470,6 +4541,15 @@
       s = grouped ? s.replace(/[.,]/g, '') : `${s.slice(0, at).replace(/[.,]/g, '')}.${s.slice(at + 1)}`;
     }
     return (/^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0) * (suffix ? PL_UNIT_RES[suffix] : unit || 1);
+  }
+
+  /* "1.11B" becomes 1.11 with B in the menu, so the box and the menu never disagree */
+  function plMoveUnit(k) {
+    const typed = pl.unit[k] in PL_UNIT_RES && String(pl.have[k] || '').match(/^(.*\d.*?)\s*([kmb])\s*$/i);
+    if (!typed) return false;
+    pl.have[k] = typed[1].trim();
+    pl.unit[k] = typed[2].toUpperCase();
+    return true;
   }
 
   /* 30-2 comes after 30, and FC1 after 30-4. Every level becomes one number. */
@@ -4515,13 +4595,18 @@
     return stock;
   }
 
+  /* All construction speed in %. The number from the game already holds Zinman's own speed (3% a level),
+     so his counts only when that box is empty or lower. */
+  const plSpeed = () => Math.max(plNumber(pl.bonus.speed), 3 * pl.bonus.zinman) + (pl.bonus.merc ? PL_MERC : 0) + PL_PET[pl.bonus.pet] + PL_VP[pl.bonus.vp];
+  /* Speed divides the time, Double Time then takes 20%, and Agnes takes whole hours off what is left */
+  const plMinutes = seconds => Math.ceil(Math.max(0, seconds / 3600 * 100 / (100 + plSpeed()) * (pl.bonus.double ? 0.8 : 1) - PL_AGNES[pl.bonus.agnes]) * 60 - 1e-6);
+
   /* What one upgrade costs after the player's bonuses */
   function plCost(id, i) {
     const [, res, seconds] = BUILD[id].levels[i];
     const cost = {};
     PL_RES.forEach((r, n) => { cost[r] = n < 4 ? Math.ceil(res[n] * (100 - 3 * pl.bonus.zinman) / 100) : res[n]; });
-    const hours = seconds / 3600 * 100 / (100 + plNumber(pl.bonus.speed)) * (pl.bonus.double ? 0.8 : 1);
-    cost.min = Math.ceil(Math.max(0, hours - PL_AGNES[pl.bonus.agnes]) * 60 - 1e-6);
+    cost.min = plMinutes(seconds);
     return cost;
   }
 
@@ -4624,26 +4709,42 @@
 
   const plOptions = (list, chosen) => list.map(([v, text]) => `<option value="${esc(v)}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(text)}</option>`).join('');
 
+  /* What the chosen bonuses do together, and what that means for a 10-day upgrade */
+  function plEffect() {
+    const { double, agnes, zinman, valeria } = pl.bonus;
+    const speed = plSpeed();
+    const on = [speed && `+${fmtNum(speed)}%`, double && '−20%', agnes && `−${PL_AGNES[agnes]}h`, zinman && `−${3 * zinman}%`, valeria && `+${2 * valeria}%`];
+    if (!on.some(Boolean)) return `<p class="pl-note">${esc(pt('noBonus'))}</p>`;
+    return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${on.map((v, i) => (v ? `<li>${esc(pt('fx')[i])} <b><bdi dir="ltr">${v}</bdi></b></li>` : '')).join('')}</ul>${on[0] || on[1] || on[2] ? esc(pt('tenDays', { t: plTime(plMinutes(864000)) })) : ''}</div>`;
+  }
+
   function plStepHave() {
     const field = (k, units) => `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label><div class="pl-pair">
       <input type="text" inputmode="decimal" autocomplete="off" id="pl-${k}" data-pl-have="${k}" value="${esc(pl.have[k] || '')}" placeholder="0">
       ${units ? `<select data-pl-unit="${k}" aria-label="${esc(plLabelOf(k))}">${plOptions(units, pl.unit[k])}</select>` : ''}</div></div>`;
     const times = ['d', 'h', 'm'].map((u, i) => [u, pt('units')[i]]);
     const sizes = Object.keys(PL_UNIT_RES).map(u => [u, u]);
-    const level = (k, top, text) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${text(n)})` : '–']), pl.bonus[k])}</select></div>`;
+    const ltr = text => `\u2066${text}\u2069`; // keeps "+10%" in order in Arabic, where a menu can't hold a <bdi>
+    const menu = (k, options, fx) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(options, pl.bonus[k])}</select><small>${esc(pt('fx')[fx])}</small></div>`;
+    const level = (k, top, text, fx) => menu(k, Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${ltr(text(n))})` : '–']), fx);
+    const toggle = (k, text, fx) => `<label class="field-box pl-check"><input type="checkbox" data-pl-bonus="${k}"${pl.bonus[k] ? ' checked' : ''}> <span>${esc(pt(k))} <b><bdi dir="ltr">${text}</bdi></b><small>${esc(pt('fx')[fx])}</small></span></label>`;
     return `<p class="card-desc">${esc(pt('note1'))}</p>
       <div class="pl-grid">${field('build', times)}${field('general', times)}${field('fc')}${field('rfc')}${['meat', 'wood', 'coal', 'iron'].map(k => field(k, sizes)).join('')}</div>
-      <details class="pl-bonus"${Object.values(pl.bonus).some(v => +v || v === true) ? ' open' : ''}><summary>${esc(pt('bonus'))}</summary>
-        <div class="pl-grid">
-          <div class="field-box pl-wide"><label for="pl-speed">${esc(pt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="pl-speed" data-pl-bonus="speed" value="${esc(pl.bonus.speed)}" placeholder="0"><small>${esc(pt('speedHint'))}</small></div>
-          <label class="field-box pl-check"><input type="checkbox" data-pl-bonus="double"${pl.bonus.double ? ' checked' : ''}> <span>${esc(pt('double'))}</span></label>
-          ${level('agnes', 5, n => `−${PL_AGNES[n]}h`)}${level('zinman', 5, n => `−${3 * n}%`)}${level('valeria', 10, n => `+${2 * n}%`)}
-        </div></details>`;
+      <h3>${esc(pt('bonus'))}</h3>
+      <div class="pl-grid">
+        <div class="field-box pl-wide"><label for="pl-speed">${esc(pt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="pl-speed" data-pl-bonus="speed" value="${esc(pl.bonus.speed)}" placeholder="0"><small>${esc(pt('speedHint'))}</small>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol>${pt('find').map((text, i) => `<li>${esc(text)}<img src="images/find-${i ? 'speed' : 'power'}.png" alt="" loading="lazy"></li>`).join('')}</ol></details></div>
+        ${toggle('merc', `+${PL_MERC}%`, 0)}${toggle('double', '−20%', 1)}
+        ${level('pet', 5, n => `+${PL_PET[n]}%`, 0)}
+        ${menu('vp', [[0, '–'], [1, ltr(`+${PL_VP[1]}%`)], [2, pt('supreme', { v: ltr(`+${PL_VP[2]}%`) })]], 0)}
+        ${level('agnes', 5, n => `−${PL_AGNES[n]}h`, 2)}${level('zinman', 5, n => `−${3 * n}%`, 3)}${level('valeria', 10, n => `+${2 * n}%`, 4)}
+      </div>
+      <div id="pl-effect" aria-live="polite">${plEffect()}</div>`;
   }
 
   function plStepDo() {
     const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="">`];
-    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i ? '' : ' active'}"${i ? ' disabled' : ' data-pl-go="2"'}>${icons[i]}<strong>${esc(name)}</strong>${i ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
+    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i ? '' : ' active'}"${i ? ' disabled' : ' data-pl-go="1"'}>${icons[i]}<strong>${esc(name)}</strong>${i ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
   }
 
   function plStepLevels() {
@@ -4704,6 +4805,8 @@
         ${used.power ? `<p>${esc(pt('power'))}: <bdi dir="ltr">+${fmtNum(used.power)}</bdi></p>` : ''}</div>
       ${plan.steps.length ? `<h3>${esc(pt('order'))}</h3><ol class="pl-list">${plLines(plan.steps)}</ol>` : `<p class="pl-note"><strong>${esc(pt('nothing'))}</strong></p>`}
       ${more}
+      ${plan.steps.length && (pl.bonus.double || pl.bonus.pet) ? `<p class="pl-note">⏱ ${esc(pt('window'))}</p>` : ''}
+      ${plEffect()}
       ${plan.steps.length ? `<table class="pl-table"><thead><tr><td></td><th>${esc(pt('use'))}</th><th>${esc(pt('left'))}</th></tr></thead><tbody>${table}</tbody></table>` : ''}`;
   }
 
@@ -4757,7 +4860,7 @@
     const last = pl.step === 3;
     box.innerHTML = `<div class="pl-head"><h2 class="card-title">${esc(pt('btn'))}</h2><button type="button" class="btn" id="pl-back"><i class="pl-arrow">‹</i> ${esc(pt('back'))}</button></div>
       <div class="pl-steps">${pt('steps').map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
-      <div class="pl-body">${[plStepHave, plStepDo, plStepLevels, plStepPlan][pl.step]()}</div>
+      <div class="pl-body">${[plStepDo, plStepHave, plStepLevels, plStepPlan][pl.step]()}</div>
       <div class="pl-foot">${pl.step ? `<button type="button" class="btn" data-pl-go="${pl.step - 1}">${esc(pt('prev'))}</button>` : '<span></span>'}
         ${last ? '' : `<button type="button" class="btn btn-green" data-pl-go="${pl.step + 1}">${esc(pt(pl.step === 2 ? 'show' : 'next'))}</button>`}</div>`;
   }
@@ -4791,8 +4894,17 @@
     document.getElementById('pl-open').addEventListener('click', openPlanner);
     box.addEventListener('input', e => {
       const { plHave, plBonus } = e.target.dataset;
-      if (plHave) pl.have[plHave] = e.target.value;
-      else if (plBonus) pl.bonus[plBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
+      if (plHave) {
+        pl.have[plHave] = e.target.value;
+        if (plMoveUnit(plHave)) {
+          e.target.value = pl.have[plHave];
+          box.querySelector(`[data-pl-unit="${plHave}"]`).value = pl.unit[plHave];
+        }
+      }
+      else if (plBonus) {
+        pl.bonus[plBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
+        document.getElementById('pl-effect').innerHTML = plEffect();
+      }
       else return;
       savePlanner();
     });
