@@ -506,8 +506,7 @@
    "daily": {
     "heal": "speedup",
     "beast": "beasts",
-    "ekey": "epic",
-    "train": "troops"
+    "ekey": "epic"
    }
   },
   "lost-loot": {
@@ -2352,8 +2351,7 @@
    "daily": {
     "heal": "speedup",
     "beast": "beasts",
-    "ekey": "epic",
-    "train": "troops"
+    "ekey": "epic"
    },
    "tip": {
     "en": "Daily missions run through Dec 31",
@@ -5072,6 +5070,20 @@
     "de": "30.000 Truppenkraft",
     "fr": "30 000 Puissance Troupes",
     "it": "30.000 Potere Truppe"
+   },
+   "tip": {
+    "en": "Normal training is enough. No speedups needed.",
+    "ko": "일반 훈련만으로 충분합니다. 가속은 필요 없습니다.",
+    "zh": "正常训练即可完成，无需使用加速。",
+    "ja": "通常の訓練だけで達成できます。加速は不要です。",
+    "es": "Basta con el entrenamiento normal. No hacen falta aceleradores.",
+    "pt": "O treino normal é suficiente. Não precisa de aceleradores.",
+    "tr": "Normal eğitim yeterlidir. Hızlandırma gerekmez.",
+    "ar": "التدريب العادي يكفي. لا حاجة إلى التسريع.",
+    "id": "Latihan biasa sudah cukup. Tidak perlu percepatan.",
+    "de": "Normale Ausbildung reicht. Keine Beschleunigung nötig.",
+    "fr": "L'entraînement normal suffit. Aucune accélération nécessaire.",
+    "it": "L'addestramento normale basta. Non servono acceleratori."
    }
   },
   {

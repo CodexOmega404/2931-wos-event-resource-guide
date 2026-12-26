@@ -581,7 +581,12 @@
   .checklist-chips {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-auto-flow: dense;
     gap: 7px;
+  }
+
+  .check-chip:has(small) {
+    grid-column: 1 / -1;
   }
 
   .check-chip {
@@ -599,6 +604,14 @@
     cursor: pointer;
     text-align: left;
     min-height: 42px;
+  }
+
+  .check-chip small {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
   }
 
   .check-chip.done {
@@ -1240,6 +1253,8 @@
       calColEvent: "Event",
       chatTitle: "Ready-to-Paste Alliance Chat Announcements",
       chatIcons: "Names in [brackets] become the game's own icons when you paste the message.",
+      safeToday: "Safest today: {r}",
+      safeHeal: "Safest today: {r} if you have wounded troops. If not, use the type you have most of.",
       chatDesc: "Formatted for Whiteout Survival Alliance Chat: zero abbreviations, bullet points, under 500 characters, within 11 line breaks.",
       charsWord: "characters",
       lineBreaksWord: "line breaks",
@@ -1360,6 +1375,8 @@
       calColEvent: "이벤트",
       chatTitle: "복사해서 바로 쓰는 연맹 채팅 공지",
       chatIcons: "[대괄호] 안의 이름은 게임에 붙여넣으면 게임 아이콘으로 표시됩니다.",
+      safeToday: "오늘 가장 안전한 선택: {r}",
+      safeHeal: "오늘 가장 안전한 선택: {r}, 부상병이 있을 때. 없으면 가장 많이 가진 가속을 쓰세요.",
       chatDesc: "화이트아웃 서바이벌 연맹 채팅에 최적화됨: 약어 없음, 글머리 기호, 500자 미만, 줄바꿈 11회 이내.",
       charsWord: "자",
       lineBreaksWord: "줄바꿈",
@@ -1480,6 +1497,8 @@
       calColEvent: "活动",
       chatTitle: "一键复制联盟聊天公告",
       chatIcons: "粘贴到游戏后，[方括号]中的名称会显示为游戏图标。",
+      safeToday: "今天最稳妥：{r}",
+      safeHeal: "今天最稳妥：{r}（有伤兵时）。没有伤兵时，用数量最多的那种加速。",
       chatDesc: "专为无尽冬日联盟聊天排版：无缩写、项目符号、500字以内、11次换行以内。",
       charsWord: "字符",
       lineBreaksWord: "换行",
@@ -1600,6 +1619,8 @@
       calColEvent: "イベント",
       chatTitle: "同盟チャット用お知らせ（ワンタップコピー）",
       chatIcons: "[角かっこ]内の名前は、ゲームに貼り付けるとゲームのアイコンになります。",
+      safeToday: "今日いちばん安全：{r}",
+      safeHeal: "今日いちばん安全：{r}（負傷兵がいる場合）。いなければ、いちばん多く持っている加速を使いましょう。",
       chatDesc: "ホワイトアウト・サバイバルの同盟チャット形式：略語なし、箇条書き、500文字未満、改行11回以内。",
       charsWord: "文字",
       lineBreaksWord: "改行",
@@ -1720,6 +1741,8 @@
       calColEvent: "Evento",
       chatTitle: "Anuncios Listos para el Chat de Alianza",
       chatIcons: "Los nombres entre [corchetes] se ven como iconos del juego al pegar el mensaje.",
+      safeToday: "Lo más seguro hoy: {r}",
+      safeHeal: "Lo más seguro hoy: {r} si tienes tropas heridas. Si no, usa el tipo que más tengas.",
       chatDesc: "Formato para el chat de Whiteout Survival: sin abreviaturas, viñetas, menos de 500 caracteres y hasta 11 saltos de línea.",
       charsWord: "caracteres",
       lineBreaksWord: "saltos de línea",
@@ -1840,6 +1863,8 @@
       calColEvent: "Evento",
       chatTitle: "Anúncios Prontos para o Chat da Aliança",
       chatIcons: "Os nomes entre [colchetes] viram ícones do jogo ao colar a mensagem.",
+      safeToday: "O mais seguro hoje: {r}",
+      safeHeal: "O mais seguro hoje: {r} se tiver tropas feridas. Se não, use o tipo que mais tiver.",
       chatDesc: "Formatado para o chat de Whiteout Survival: sem abreviações, marcadores, menos de 500 caracteres e até 11 quebras de linha.",
       charsWord: "caracteres",
       lineBreaksWord: "quebras de linha",
@@ -1960,6 +1985,8 @@
       calColEvent: "Etkinlik",
       chatTitle: "Kopyalamaya Hazır İttifak Sohbet Duyuruları",
       chatIcons: "[Köşeli parantez] içindeki adlar, mesajı oyuna yapıştırınca oyun simgesi olur.",
+      safeToday: "Bugün en güvenlisi: {r}",
+      safeHeal: "Bugün en güvenlisi: {r}, yaralı birliğiniz varsa. Yoksa en çok sahip olduğunuz türü kullanın.",
       chatDesc: "Whiteout Survival İttifak Sohbeti için hazırlandı: kısaltma yok, madde işaretli, 500 karakter ve 11 satır altı.",
       charsWord: "karakter",
       lineBreaksWord: "satır sonu",
@@ -2080,6 +2107,8 @@
       calColEvent: "الفعالية",
       chatTitle: "إعلانات جاهزة للنسخ لدردشة التحالف",
       chatIcons: "تظهر الأسماء بين [القوسين] كأيقونات اللعبة عند لصق الرسالة.",
+      safeToday: "الأكثر أمانًا اليوم: {r}",
+      safeHeal: "الأكثر أمانًا اليوم: {r} إذا كانت لديك قوات جريحة. وإلا فاستخدم النوع الذي تملك منه أكثر.",
       chatDesc: "منسقة لدردشة تحالف Whiteout Survival: بدون اختصارات، نقاط مرتبة، أقل من 500 حرف وضمن 11 سطراً.",
       charsWord: "حرف",
       lineBreaksWord: "أسطر",
@@ -2200,6 +2229,8 @@
       calColEvent: "Acara",
       chatTitle: "Pengumuman Obrolan Aliansi Siap Salin",
       chatIcons: "Nama dalam [kurung siku] menjadi ikon game saat pesan ditempel.",
+      safeToday: "Paling aman hari ini: {r}",
+      safeHeal: "Paling aman hari ini: {r} jika ada pasukan terluka. Jika tidak, pakai jenis yang paling banyak kamu punya.",
       chatDesc: "Format siap tempel untuk Obrolan Aliansi Whiteout Survival: tanpa singkatan, poin rapi, di bawah 500 karakter dan maksimal 11 baris.",
       charsWord: "karakter",
       lineBreaksWord: "baris",
@@ -2320,6 +2351,8 @@
       calColEvent: "Event",
       chatTitle: "Fertige Allianz-Chat-Ankündigungen",
       chatIcons: "Namen in [Klammern] werden beim Einfügen zu Symbolen des Spiels.",
+      safeToday: "Heute am sichersten: {r}",
+      safeHeal: "Heute am sichersten: {r}, falls du verwundete Truppen hast. Sonst die Art, von der du am meisten hast.",
       chatDesc: "Formatiert für den Whiteout Survival Allianz-Chat: keine Abkürzungen, Aufzählungspunkte, unter 500 Zeichen und max. 11 Zeilenumbrüche.",
       charsWord: "Zeichen",
       lineBreaksWord: "Zeilenumbrüche",
@@ -2440,6 +2473,8 @@
       calColEvent: "Événement",
       chatTitle: "Annonces Prêtes à Copier pour le Chat d'Alliance",
       chatIcons: "Les noms entre [crochets] deviennent des icônes du jeu une fois le message collé.",
+      safeToday: "Le plus sûr aujourd'hui : {r}",
+      safeHeal: "Le plus sûr aujourd'hui : {r} si vous avez des troupes blessées. Sinon, utilisez le type que vous avez en plus grande quantité.",
       chatDesc: "Formaté pour le chat d'alliance Whiteout Survival : sans abréviations, puces claires, moins de 500 caractères et max 11 retours à la ligne.",
       charsWord: "caractères",
       lineBreaksWord: "sauts de ligne",
@@ -2560,6 +2595,8 @@
       calColEvent: "Evento",
       chatTitle: "Annunci Pronti da Incollare in Chat Alleanza",
       chatIcons: "I nomi tra [parentesi quadre] diventano icone del gioco quando incolli il messaggio.",
+      safeToday: "La scelta più sicura oggi: {r}",
+      safeHeal: "La scelta più sicura oggi: {r} se hai truppe ferite. Altrimenti usa il tipo che hai in maggiore quantità.",
       chatDesc: "Formattati per la Chat Alleanza di Whiteout Survival: nessuna abbreviazione, elenchi puntati, sotto 500 caratteri ed entro 11 righe.",
       charsWord: "caratteri",
       lineBreaksWord: "interruzioni di riga",
@@ -3357,6 +3394,16 @@
     });
   }
 
+  /* The speedup that costs the least to use on this day: the one State-versus-State wants most, or healing when it isn't running */
+  function safestSpeedup(day) {
+    const rowOf = id => DATA.rows.find(r => r.id === id);
+    const svs = svsOn(day);
+    const rows = ['build', 'research', 'train', 'learn'].map(rowOf);
+    const cell = r => r.svs[Math.round((day - svs.start) / DAY)];
+    const pick = svs && (rows.find(r => cell(r) === 'best') || rows.find(r => cell(r) === 'ok'));
+    return fill(pick ? 'safeToday' : 'safeHeal', { r: loc((pick || rowOf('heal')).name) });
+  }
+
   function renderChecklist() {
     const wrap = document.getElementById('daily-checklist');
     const pill = document.getElementById('checklist-progress-pill');
@@ -3371,8 +3418,9 @@
       const isDone = !!state.checklist[m.id];
       const btn = document.createElement('button');
       btn.type = 'button';
+      const tip = m.id === 'speedup' ? safestSpeedup(today()) : m.tip && loc(m.tip);
       btn.className = 'check-chip' + (isDone ? ' done' : '');
-      btn.innerHTML = `<span>${isDone ? '✅' : '⬜'}</span><span>${esc(loc(m.name))}</span>`;
+      btn.innerHTML = `<span>${isDone ? '✅' : '⬜'}</span><span>${esc(loc(m.name))}${tip ? `<br><small>${esc(tip)}</small>` : ''}</span>`;
       btn.addEventListener('click', () => {
         state.checklist[m.id] = !isDone;
         saveState();
