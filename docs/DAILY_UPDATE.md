@@ -26,7 +26,7 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
 6. Commit to `main` and push.
 7. About two minutes later, confirm that `https://codexomega404.github.io/2931-wos-event-resource-guide/data/calendar.json` shows today's `checked` date.
 
-Open pages notice the new version within five minutes and offer a refresh. They compare publish times, so nothing needs a version number.
+Open pages notice the new version within five minutes and offer a refresh. They compare their own contents with the live files, so nothing needs a version number.
 
 Stop without publishing if a step fails and cannot be fixed with certainty.
 

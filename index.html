@@ -3877,8 +3877,11 @@
     /* The UTC date in the address avoids yesterday's cached copy */
     const get = name => fetch(`data/${name}.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`).then(r => {
       if (!r.ok) throw new Error(`${name}: ${r.status}`);
-      dataTime = Date.parse(r.headers.get('Last-Modified')) || Infinity;
-      return r.json();
+      dataTime = Date.parse(r.headers.get('Last-Modified')) || 0;
+      return r.text();
+    }).then(text => {
+      loaded[name] = text;
+      return JSON.parse(text);
     });
     try {
       const [cal, events] = await Promise.all([get('calendar'), get('events')]);
@@ -3893,28 +3896,43 @@
     }
   }
 
-  /* An open page can fall behind the live one. GitHub Pages gives every file the time of the last publish, daily updates
-     included, so an open page compares its times with the live one and offers a refresh. */
+  /* An open page can fall behind the live one, so it compares its own contents with the live files and offers a refresh.
+     Publish times can't show this: GitHub's servers give the same publish times that differ by a few seconds. */
   let lastCheck = 0;
-  let dataTime = Infinity; // when the data on screen was published
+  let dataTime = 0; // when the data on screen was published
+  const loaded = {}; // the data files as they were loaded
+  const pageCode = [document.currentScript, document.querySelector('style')].map(e => e.textContent);
+  const sameTags = new Set(); // server tags of copies already found to be the same
   const askedVersion = () => new URLSearchParams(location.search).get('v') || '';
-  /* document.lastModified is local time, and some browsers hide the real time zone. Zones differ by whole quarter hours,
-     so any other difference means that this copy of the page is another version. */
-  const pageDiffers = live => askedVersion() !== String(live) && (live - Date.parse(document.lastModified)) % 900000 !== 0;
+  const versionOf = texts => texts.join('').split('').reduce((sum, c) => (Math.imul(sum, 31) + c.charCodeAt(0)) | 0, 7).toString(36);
   async function checkForUpdate() {
-    if (document.hidden || Date.now() - lastCheck < 60000) return;
+    if (document.hidden || !DATA || Date.now() - lastCheck < 60000) return;
     lastCheck = Date.now();
+    const live = async (path, method) => {
+      const res = await fetch(`${path}?check=${lastCheck}`, { method, cache: 'no-store' });
+      if (!res.ok) throw new Error(path);
+      return res;
+    };
     try {
-      const res = await fetch(`${location.pathname}?check=${lastCheck}`, { method: 'HEAD', cache: 'no-store' });
-      const live = Date.parse(res.headers.get('Last-Modified'));
-      if (!res.ok || !live || !(live > dataTime || pageDiffers(live))) return;
+      const tag = (await live(location.pathname, 'HEAD')).headers.get('ETag');
+      if (tag && sameTags.has(tag)) return;
+      const files = await Promise.all([location.pathname, 'data/calendar.json', 'data/events.json'].map(path => live(path)));
+      const texts = await Promise.all(files.map(res => res.text()));
+      if (pageCode.every(code => texts[0].includes(code)) && texts[1] === loaded.calendar && texts[2] === loaded.events) {
+        if (tag) sameTags.add(tag);
+        return;
+      }
+      /* Right after a publish, a server can still send the older files */
+      if (files.some(res => Date.parse(res.headers.get('Last-Modified')) < dataTime - 60000)) return;
+      const version = versionOf(texts);
+      if (version === askedVersion()) return;
       const notice = document.getElementById('update-notice');
       const menu = [...document.querySelectorAll('nav')].find(n => n.offsetHeight);
       notice.style.top = `${(menu ? menu.offsetHeight : 0) + 12}px`;
       notice.onclick = () => {
         /* A new address, because browsers keep the old copy for 10 minutes */
         const tab = document.querySelector('[data-tab].active');
-        location.replace(`${location.pathname}?v=${live}${tab ? `&tab=${tab.dataset.tab}` : ''}`);
+        location.replace(`${location.pathname}?v=${version}${tab ? `&tab=${tab.dataset.tab}` : ''}`);
       };
       notice.classList.remove('hidden');
     } catch (e) { /* offline: try again later */ }
