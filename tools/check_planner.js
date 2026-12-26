@@ -34,7 +34,7 @@ function cost(id, i, bonus) {
   const [, res, seconds] = B[id].levels[i];
   const out = {};
   RES.forEach((r, n) => { out[r] = n < 4 ? Math.ceil(res[n] * (1 - bonus.zinman * 0.03) - 1e-6) : res[n]; });
-  const speed = Math.max(bonus.speed, bonus.zinman * 3) + (bonus.merc ? 10 : 0) + [0, 5, 7, 9, 12, 15][bonus.pet || 0] + [0, 10, 15][bonus.vp || 0];
+  const speed = Math.max(bonus.speed - (bonus.nowMerc ? 10 : 0) - [0, 5, 7, 9, 12, 15][bonus.nowPet || 0] - [0, 10, 15][bonus.nowVp || 0], bonus.zinman * 3) + (bonus.merc ? 10 : 0) + [0, 5, 7, 9, 12, 15][bonus.pet || 0] + [0, 10, 15][bonus.vp || 0];
   let minutes = seconds / 60 / (1 + speed / 100);
   if (bonus.double) minutes *= 0.8;
   out.min = Math.ceil(Math.max(0, minutes - [0, 2, 3, 4, 6, 8][bonus.agnes] * 60) - 1e-6);
@@ -98,7 +98,7 @@ function randomPlayer(random) {
   });
   const size = 10 ** (random() * 2);
   const have = { fc: pick(0, 100 * size), rfc: pick(0, 15 * size), meat: pick(0, 1e8 * size), wood: pick(0, 1e8 * size), coal: pick(0, 2e7 * size), iron: pick(0, 5e6 * size), min: pick(0, 6000 * size) };
-  const bonus = { speed: pick(0, 1) * pick(0, 15000) / 100, merc: random() < 0.4, pet: pick(0, 5), vp: pick(0, 2), double: random() < 0.3, agnes: pick(0, 5), zinman: pick(0, 5), valeria: pick(0, 10) };
+  const bonus = { speed: pick(0, 1) * pick(0, 15000) / 100, nowMerc: random() < 0.2, nowPet: pick(0, 1) * pick(0, 5), nowVp: pick(0, 2), merc: random() < 0.4, pet: pick(0, 5), vp: pick(0, 2), double: random() < 0.3, agnes: pick(0, 5), zinman: pick(0, 5), valeria: pick(0, 10) };
   return { levels, have, bonus };
 }
 
@@ -208,6 +208,19 @@ async function main() {
   const perBuild = Math.ceil(28800 / 2.358 * 0.8 - 480);
   const points = Math.floor((1575 * 2000 + 420 * 30000 + 5 * perBuild * 30) * 1.2);
   if (r.points !== points) problems.push(`all bonuses: ${r.points} points, should be ${points}`);
+  /* The alliance's own two readings: 95.80% with nothing running, 105.80% while Vice President. Same plan. */
+  const own = { ...all, vp: 1, zinman: 0 };
+  await enter(page, { ...exact, bonus: { ...own, nowMerc: false, nowPet: 0, nowVp: 0 } });
+  const off = await read(page);
+  await enter(page, { ...exact, bonus: { ...own, speed: 105.8, nowMerc: false, nowPet: 0, nowVp: 1 } });
+  const on = await read(page);
+  if (!off.points || JSON.stringify(off) !== JSON.stringify(on)) problems.push(`95.80% and 105.80% as Vice President give different plans: ${off.points} and ${on.points}`);
+  await page.click('#planner .pl-steps [data-pl-go="1"]');
+  const sum = () => page.$eval('#pl-sum', el => el.innerText.trim());
+  if ((await sum()).replace(/\s+/g, ' ') !== 'Your permanent bonus: 105.8% − 10% Vice President = 95.8%') problems.push(`the permanent bonus reads: ${await sum()}`);
+  await page.fill('#pl-speed', '5');
+  if (!(await sum()).startsWith('This number is lower')) problems.push(`a number below the running buffs gives no warning: ${await sum()}`);
+  await enter(page, { ...exact, bonus: { ...all, nowMerc: false, nowPet: 0, nowVp: 0 } });
   await page.click('#planner .pl-steps [data-pl-go="1"]');
   const effect = () => page.$eval('#pl-effect', el => el.innerText);
   let shows = await effect();
@@ -226,9 +239,9 @@ async function main() {
   await page.click('#pl-open');
   await page.waitForSelector('#planner .pl-steps');
   await page.click('#planner .pl-steps [data-pl-go="1"]');
-  const kept = await page.evaluate(() => ['#pl-meat', '[data-pl-unit="meat"]', '#pl-wood', '#pl-fc', '[data-pl-unit="general"]', '#pl-speed', '#pl-b-pet', '#pl-b-vp', '#pl-b-agnes', '#pl-b-zinman', '#pl-b-valeria'].map(s => document.querySelector(s).value).join(' ')
+  const kept = await page.evaluate(() => ['#pl-meat', '[data-pl-unit="meat"]', '#pl-wood', '#pl-fc', '[data-pl-unit="general"]', '#pl-speed', '#pl-b-nowVp', '#pl-b-nowPet', '#pl-b-pet', '#pl-b-vp', '#pl-b-agnes', '#pl-b-zinman', '#pl-b-valeria'].map(s => document.querySelector(s).value).join(' ')
     + [...document.querySelectorAll('#planner [type=checkbox]')].map(c => ` ${c.dataset.plBonus}:${c.checked}`).join(''));
-  if (kept !== '1.11 B 930.49 1781 h 40 0 0 5 5 10 merc:false double:true') problems.push(`saved entries: ${kept}`);
+  if (kept !== '1.11 B 930.49 1781 h 40 0 0 0 0 5 5 10 nowMerc:false merc:false double:true') problems.push(`saved entries: ${kept}`);
   await page.click('#planner .pl-steps [data-pl-go="0"]');
   await page.click('#planner .pl-choice.active');
   if (!await page.isVisible('#pl-meat')) problems.push('Upgrade Building does not lead to What you have');
