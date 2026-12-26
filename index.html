@@ -3714,18 +3714,24 @@
          row to a new line by itself. Real line breaks would run out: the game keeps only 10. `icon` is the code of one of the
          game's own pictures. Browsers can't draw those, so the preview shows the resource's name in brackets. */
       const plan = svs.ev.chat;
+      /* An icon is named after the row that shows it alone */
+      const iconName = code => {
+        const own = plan.rows.find(r => r.icon === code && !r.name);
+        return own ? loc(DATA.rows.find(x => x.id === own.row).short) : '»';
+      };
       const write = (between, picture) => {
         const lines = plan.rows.map(r => {
           const row = r.row && DATA.rows.find(x => x.id === r.row);
-          const label = [r.name && loc(r.name), r.icon && picture(r.icon, r.name ? '»' : loc(row.short))].filter(Boolean).join(' ');
-          return `${(r.svs || row.svs).map(m => `${mark[m]}｜`).join('')}${label}`;
+          const label = [r.name && loc(r.name), r.icon && picture(r.icon)].filter(Boolean);
+          if (r.iconFirst) label.reverse();
+          return `${(r.svs || row.svs).map(m => `${mark[m]}｜`).join('')}${label.join(' ')}`;
         });
         return `👑${loc(plan.title)}👑\n １   ２　３    ４    ５${between}${lines.join(between)}`;
       };
       messages.push({
         title: loc(svs.ev.name),
         text: write(' ', code => String.fromCharCode(parseInt(code, 16))),
-        preview: write('\n', (code, name) => `[${name}]`),
+        preview: write('\n', code => `[${iconName(code)}]`),
         note: t('chatIcons')
       });
     }

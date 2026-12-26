@@ -1050,25 +1050,27 @@
      },
      {
       "row": "fcs",
+      "icon": "E010",
+      "iconFirst": true,
       "name": {
-       "en": "Fc shards",
-       "ko": "불수정 조각",
-       "zh": "火晶微粒",
-       "ja": "火晶の欠片",
-       "es": "Frag. FC",
-       "pt": "Frag. FC",
-       "tr": "FC Parçası",
-       "ar": "شظايا FC",
-       "id": "Shard FC",
-       "de": "FC-Splitter",
-       "fr": "Éclat FC",
-       "it": "Framm. FC"
+       "en": "Shard",
+       "ko": "조각",
+       "zh": "微粒",
+       "ja": "欠片",
+       "es": "Fragmentos",
+       "pt": "Fragmentos",
+       "tr": "Parça",
+       "ar": "شظايا",
+       "id": "Shard",
+       "de": "Splitter",
+       "fr": "Éclats",
+       "it": "Frammenti"
       }
      },
      {
       "row": "shard",
       "name": {
-       "en": "Hero shard",
+       "en": "Hero Shard",
        "ko": "영웅 조각",
        "zh": "英雄碎片",
        "ja": "英雄の欠片",
@@ -1137,7 +1139,7 @@
      {
       "row": "learn",
       "name": {
-       "en": "E. skills",
+       "en": "E. Skills",
        "ko": "전문가",
        "zh": "专家",
        "ja": "専門家",
@@ -1155,7 +1157,7 @@
      {
       "row": "sigil",
       "name": {
-       "en": "Expert sigils",
+       "en": "Expert Sigils",
        "ko": "전문가 표식",
        "zh": "专家印记",
        "ja": "専門家の印",
@@ -1172,7 +1174,7 @@
      {
       "row": "book",
       "name": {
-       "en": "📘 knowledge",
+       "en": "📘 Knowledge",
        "ko": "📘",
        "zh": "📘",
        "ja": "📘",
@@ -1206,7 +1208,7 @@
      {
       "row": "pet",
       "name": {
-       "en": "Pets advance",
+       "en": "Pets Advance",
        "ko": "펫 승급",
        "zh": "宠物进阶",
        "ja": "ペット突破",
@@ -1257,7 +1259,7 @@
      {
       "row": "widget",
       "name": {
-       "en": "Widget gear",
+       "en": "Widget Gear",
        "ko": "전용 장비",
        "zh": "专属装备",
        "ja": "専用装備",
