@@ -1190,18 +1190,18 @@
      {
       "row": "beast",
       "name": {
-       "en": "Beast",
-       "ko": "야수",
-       "zh": "野兽",
-       "ja": "野獣",
-       "es": "Bestias",
-       "pt": "Feras",
-       "tr": "Canavarlar",
-       "ar": "الوحوش",
-       "id": "Beast",
-       "de": "Bestien",
-       "fr": "Bêtes",
-       "it": "Bestie"
+       "en": "Chief Stamina",
+       "ko": "영주 스태미나",
+       "zh": "领主体力",
+       "ja": "領主体力",
+       "es": "Vigor Jefe",
+       "pt": "Vigor Chefe",
+       "tr": "Dayanıklılık",
+       "ar": "طاقة الحاكم",
+       "id": "Stamina Chief",
+       "de": "Ausdauer",
+       "fr": "Endurance",
+       "it": "Vigore Capo"
       }
      },
      {
