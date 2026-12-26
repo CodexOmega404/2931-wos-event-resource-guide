@@ -51,3 +51,4 @@ Rules for the data:
 - `from` credits details that come from sites other than WoS Guru.
 - If WoS Guru answers "busy" (429), the script waits a minute and tries again. Read its pages one at a time.
 - Armament Competition has two versions that score different items. WoS Guru's Alliance Showdown page says version 1 (hero shards, Expert Sigils, Books of Knowledge, Fire Crystals, speedups, Chief Gear) starts on Showdown Day 1, and version 2 on Day 5. Our values are for version 2. When a new Armament Competition date appears, check which version it is before publishing its points.
+- Alliance Chat messages are pasted into the game. They may use only the emojis in `tools/in_game_emojis.txt`, with at most 500 characters and 11 line breaks. `tools/check_page.js` checks all three. Never add an emoji to that list unless the alliance has confirmed it in the game.

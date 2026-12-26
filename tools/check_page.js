@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
 const TYPES = { '.html': 'text/html', '.json': 'application/json' };
 const DAY = 86400000;
+const GAME_EMOJIS = fs.readFileSync(path.join(__dirname, 'in_game_emojis.txt'), 'utf8').replace(/\s/g, '');
 const problems = [];
 
 const server = http.createServer((req, res) => {
@@ -31,7 +32,8 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
   await page.addInitScript(m => localStorage.setItem('wos_resource_matrix_v3', JSON.stringify({ timeMode: m })), mode);
   await page.goto(base);
   await page.waitForSelector('#matrix-tbody tr', { state: 'attached', timeout: 10000 });
-  const found = await page.evaluate(langs => {
+  const found = await page.evaluate(([langs, gameEmojis]) => {
+    const allowed = new Set(gameEmojis);
     const bad = [];
     const broken = /undefined|\[object|NaN|Invalid Date|\{[a-z]\}/;
     const look = where => {
@@ -92,6 +94,9 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
         if (tab === 'chat') {
           document.querySelectorAll('.chat-pre').forEach((pre, n) => {
             const text = pre.textContent;
+            const symbols = text.match(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u2190-\u21FF\u2300-\u2BFF\uFE0F\u200D\u{1F000}-\u{1FAFF}]/gu) || [];
+            const refused = [...new Set(symbols.filter(c => !allowed.has(c)))];
+            if (refused.length) bad.push(`${lang} chat ${n}: not in the game's emoji set: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
             if (text.length > 500) bad.push(`${lang} chat ${n}: ${text.length} characters`);
             if ((text.match(/\n/g) || []).length > 11) bad.push(`${lang} chat ${n}: too many line breaks`);
           });
@@ -100,7 +105,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
     });
     langs.forEach(l => { if (!native[l]) bad.push(`language ${l} did not load`); });
     return bad;
-  }, LANGS);
+  }, [LANGS, GAME_EMOJIS]);
   found.forEach(f => problems.push(`${label}: ${f}`));
   await context.close();
 }
