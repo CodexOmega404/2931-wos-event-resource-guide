@@ -940,9 +940,9 @@
   .score-table .tick { display: inline-block; width: 20px; line-height: 20px; border-radius: 5px; background: var(--accent-green); color: #FFFFFF; font-weight: 700; }
   .score-table .dot { opacity: 0.35; }
   /* Save-for-SvS turtle: a small guest in the header that carries its sign like a flag, and leaves when asked */
-  .turtle { flex: 0 1 auto; margin-inline-start: auto; margin-bottom: -4px; overflow: hidden; }
+  .turtle { flex: 0 1 auto; margin-inline-start: auto; margin-top: -4px; margin-bottom: -4px; padding-top: 4px; overflow: hidden; } /* the padding is headroom for when it walks */
   .turtle-walker { display: flex; align-items: flex-start; width: max-content; max-width: 100%; }
-  .turtle-walker svg { flex: none; width: 88px; height: 41px; margin-inline-end: -5px; align-self: flex-end; }
+  .turtle-walker svg { flex: none; overflow: visible; width: 88px; height: 41px; margin-inline-end: -5px; align-self: flex-end; }
   [dir="rtl"] .turtle-walker svg { transform: scaleX(-1); }
   .turtle-board {
     display: flex;
@@ -965,23 +965,13 @@
     word-break: auto-phrase; /* keeps Japanese words whole where the browser can */
   }
   .turtle-bye { flex: none; align-self: stretch; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
-  .turtle-eyes { transform-box: fill-box; transform-origin: center; animation: turtle-blink 5s infinite; }
   .turtle.leaving .turtle-bye { visibility: hidden; }
-  .turtle.leaving .turtle-walker { --exit: 105%; animation: turtle-exit 4.5s 2s ease-in forwards; }
-  [dir="rtl"] .turtle.leaving .turtle-walker { --exit: -105%; }
-  .turtle.leaving .turtle-leg { transform-box: fill-box; transform-origin: top; animation: turtle-step 0.6s 2s infinite alternate ease-in-out; }
-  .turtle.leaving .turtle-leg + .turtle-leg { animation-direction: alternate-reverse; }
-  @keyframes turtle-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
-  @keyframes turtle-exit { to { transform: translateX(var(--exit)); } }
-  @keyframes turtle-step { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
   @media (max-width: 719px) {
     /* On its own line, standing on the header's bottom edge */
     .turtle { order: 1; flex-basis: 100%; margin-bottom: -26px; margin-inline-end: -16px; }
     .turtle-walker { width: 100%; padding-inline-end: 12px; }
-    .turtle.leaving .turtle-walker { animation-duration: 6s; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .turtle-eyes, .turtle.leaving .turtle-leg { animation: none; }
     .turtle.leaving .turtle-walker { animation: turtle-fade 0.4s 3s forwards; }
   }
   @keyframes turtle-fade { to { opacity: 0; } }
@@ -1036,24 +1026,6 @@
         <!-- Save-for-SvS turtle (filled by renderTurtle) -->
         <div class="turtle hidden" id="turtle">
           <div class="turtle-walker" id="turtle-walker">
-            <svg viewBox="5 12 154 72" aria-hidden="true">
-              <g stroke="#2F5D34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M24 70 Q12 70 7 77 Q18 80 30 76Z" fill="#8CC46B" />
-                <path class="turtle-leg" d="M34 68 L31 82 H49 L51 68Z" fill="#8CC46B" />
-                <path class="turtle-leg" d="M82 68 L82 82 H100 L98 68Z" fill="#8CC46B" />
-                <path d="M88 66 Q104 62 107 48 L124 52 Q118 74 92 74Z" fill="#8CC46B" />
-                <path d="M20 68 C20 34 40 16 64 16 C88 16 106 34 106 68Z" fill="#4E8F4A" />
-                <path d="M50 34 H78 L87 50 L77 65 H51 L41 50Z M50 34 L43 22 M78 34 L85 22 M87 50 L103 50 M41 50 L23 50" fill="#6BAA5A" />
-                <path d="M15 67 H109 Q112 74 104 75 H22 Q13 74 15 67Z" fill="#E3C77B" />
-                <ellipse cx="118" cy="36" rx="23" ry="20" fill="#A5D67F" />
-                <path d="M114 42 Q117 46 120 42 Q123 46 126 42" fill="none" stroke-width="2" />
-              </g>
-              <g class="turtle-eyes" fill="#1F1D1A"><circle cx="110" cy="34" r="3.2" /><circle cx="130" cy="34" r="3.2" /></g>
-              <g fill="#F2A7A0"><ellipse cx="104" cy="42" rx="3.5" ry="2.2" /><ellipse cx="135" cy="42" rx="3.5" ry="2.2" /></g>
-              <path d="M154 12 V83" stroke="#7C4A1E" stroke-width="5" />
-              <path d="M104 63 Q128 72 153 58" fill="none" stroke="#2F5D34" stroke-width="13" stroke-linecap="round" />
-              <path d="M104 63 Q128 72 153 58" fill="none" stroke="#8CC46B" stroke-width="8" stroke-linecap="round" />
-            </svg>
             <div class="turtle-board">
               <p class="turtle-sign" id="turtle-sign" aria-live="polite"></p>
               <button type="button" class="turtle-bye" id="turtle-bye">✕</button>
@@ -4065,6 +4037,85 @@
     return since > SVS_SAVE_DAYS ? fill('turtlePrep', { n: since - SVS_SAVE_DAYS, b: t('legBest') }) : fill('turtleAsk', { n: since });
   }
 
+  /* The turtle moves like the mascots do (see makeRig). One front foot always holds the sign's pole; the pole and the
+     sign stay still, so the sign is easy to read. */
+  const TURTLE = {
+    gait: 'four', line: '#2F5D34', view: '5 25.7 154 72', stride: 14, stay: 0.66, lift: 5, bob: 1.2, legs: {
+      far: { hip: [55, 80], x: 57, len: 6, w: 11, fill: '#74AB57', bend: 1, at: 0.5, toe: 4 },
+      hind: { hip: [40, 80], x: 39, len: 6, w: 12, fill: '#8CC46B', bend: 1, at: 0, toe: 4 },
+      fore: { hip: [89, 80], x: 90, len: 6, w: 12, fill: '#8CC46B', bend: -1, at: 0.25, toe: 4 } }, svg: `
+      <g stroke-width="2.5"><g data-g="body" data-p="64 88"><g data-g="tail" data-p="27 86"><path d="M24 83.7 Q12 83.7 7 90.7 Q18 93.7 30 89.7Z" fill="#8CC46B"/></g></g></g>
+      {x:far}{x:hind}{x:fore}
+      <g stroke-width="2.5"><g data-g="neck" data-p="96 84"><path d="M88 79.7 Q104 75.7 107 61.7 L124 65.7 Q118 87.7 92 87.7Z" fill="#8CC46B"/></g>
+      <g data-g="body" data-p="64 88"><path d="M20 81.7 C20 47.7 40 29.7 64 29.7 C88 29.7 106 47.7 106 81.7Z" fill="#4E8F4A"/>
+      <path d="M50 47.7 H78 L87 63.7 L77 78.7 H51 L41 63.7Z M50 47.7 L43 35.7 M78 47.7 L85 35.7 M87 63.7 L103 63.7 M41 63.7 L23 63.7" fill="#6BAA5A"/>
+      <path d="M15 80.7 H109 Q112 87.7 104 88.7 H22 Q13 87.7 15 80.7Z" fill="#E3C77B"/></g>
+      <g data-g="head" data-p="112 68"><ellipse cx="118" cy="49.7" rx="23" ry="20" fill="#A5D67F"/><path d="M114 55.7 Q117 59.7 120 55.7 Q123 59.7 126 55.7" fill="none" stroke-width="2"/>
+        <g data-g="eyes" data-p="120 47.7" fill="#1F1D1A" stroke="none"><circle cx="110" cy="47.7" r="3.2"/><circle cx="130" cy="47.7" r="3.2"/></g>
+        <g fill="#F2A7A0" stroke="none"><ellipse cx="104" cy="55.7" rx="3.5" ry="2.2"/><ellipse cx="135" cy="55.7" rx="3.5" ry="2.2"/></g></g></g>
+      <path d="M154 25.7 V96.7" stroke="#7C4A1E" stroke-width="5" stroke-linecap="butt"/>
+      <path data-s="arm" fill="none" stroke-width="13"/><path data-s="arm" fill="none" stroke="#8CC46B" stroke-width="8"/>`,
+    pose(s, part, reach, c) {
+      const head = part('head');
+      const body = part('body');
+      const still = 1 - s.walk;
+      /* Now and then it stretches its neck to look around, or shifts a foot */
+      const look = bump(s.t % 9, 5, 7.6) * still;
+      head.y += 0.5 * wave(s.t, 1.5) * still - 3 * look;
+      head.r += 4 * look * wave(s.t, 2.4) - 1.5 * look;
+      head.x += 1.8 * Math.sin(2 * c + 0.6) * s.walk;
+      body.y -= 4 * s.walk; // gets up on its feet to walk
+      head.y -= 4 * s.walk;
+      Object.assign(part('neck'), { x: head.x * 0.5, y: mix(body.y, head.y, 0.6), r: head.r * 0.3 });
+      part('tail').r = 6 * wave(s.t, 1.3) * still + 8 * Math.sin(c) * s.walk;
+      reach.hind = [41, 84, bump(s.t % 9, 1.6, 2.3) * still];
+      reach.fore = [92, 84, bump(s.t % 9, 2.5, 3.2) * still];
+      return { arm: `M${num(104 + body.x)} ${num(76.7 + body.y)}Q${num(128 + body.x / 2)} ${num(85.7 + body.y * 0.6)} 153 71.7` };
+    }
+  };
+  const TURTLE_SPEED = 36; // pixels a second at its fastest
+  const turtlePet = { rig: null, state: null, frame: 0, last: 0, left: 0, speed: 0, gone: 0 };
+  function turtleFrame(now) {
+    turtlePet.frame = 0;
+    const box = document.getElementById('turtle');
+    if (calm.matches || box.classList.contains('hidden')) return;
+    const dt = Math.min(0.04, Math.max(0, (now - (turtlePet.last || now)) / 1000));
+    turtlePet.last = now;
+    turtlePet.frame = requestAnimationFrame(turtleFrame);
+    const { rig, state: s } = turtlePet;
+    let by = 0;
+    if (turtleLeaving) {
+      /* Says goodbye for two seconds, then sets off slowly */
+      turtlePet.left += dt;
+      if (turtlePet.left > 2) {
+        turtlePet.speed += (TURTLE_SPEED - turtlePet.speed) * (1 - Math.exp(-dt * 1.6));
+        by = turtlePet.speed * dt;
+        turtlePet.gone += by;
+        document.getElementById('turtle-walker').style.transform = `translateX(${num(turtlePet.gone * (document.documentElement.dir === 'rtl' ? -1 : 1))}px)`;
+      }
+    }
+    const units = by * 154 / 88;
+    s.step += units * TURTLE.stay / TURTLE.stride;
+    easeMascot(TURTLE, s, { walk: +(by > 0) }, dt, units);
+    rig.pose(s);
+    if (turtlePet.gone > box.offsetWidth + 4) turtleGone();
+  }
+  function wakeTurtle() {
+    if (!turtlePet.rig) {
+      turtlePet.rig = makeRig(TURTLE);
+      turtlePet.state = { ...REST, speed: {} };
+      document.getElementById('turtle-walker').prepend(turtlePet.rig.svg);
+    }
+    if (calm.matches) turtlePet.rig.pose(REST);
+    else if (!turtlePet.frame) { turtlePet.last = 0; turtlePet.frame = requestAnimationFrame(turtleFrame); }
+  }
+  function turtleGone() {
+    turtleLeaving = false;
+    renderTurtle();
+    Object.assign(turtlePet, { left: 0, speed: 0, gone: 0 });
+    document.getElementById('turtle-walker').style.transform = '';
+  }
+
   /* Sent away, the turtle says goodbye, walks off, and returns on the next UTC day */
   const TURTLE_KEY = 'wos_turtle_away_day';
   let turtleAway = 0; // the day it was sent away
@@ -4076,6 +4127,7 @@
     const turtle = document.getElementById('turtle');
     turtle.classList.toggle('hidden', !text);
     turtle.classList.toggle('leaving', turtleLeaving);
+    if (text) wakeTurtle();
     document.getElementById('turtle-sign').textContent = text;
     fitTurtleSign();
     const bye = document.getElementById('turtle-bye');
@@ -4717,7 +4769,7 @@
       return `<path data-l="${name}" data-k="${kind}" fill="none" ${look}/>`;
     }
     const own = `m${++rigCount}`; // drawings that use an id each get their own
-    box.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g data-g="root" data-p="50 97" stroke="${m.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${body.replaceAll('{id}', own)}</g></svg>`;
+    box.innerHTML = `<svg viewBox="${m.view || '0 0 100 100'}" aria-hidden="true"><g data-g="root" data-p="50 97" stroke="${m.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${body.replaceAll('{id}', own)}</g></svg>`;
     const svg = box.firstChild;
     const parts = [...svg.querySelectorAll('[data-g]')].map(el => ({ el, name: el.dataset.g, at: (el.dataset.p || '50 97').split(' ').map(Number) }));
     const lines = [...svg.querySelectorAll('[data-l]')].map(el => ({ el, name: el.dataset.l, kind: el.dataset.k }));
@@ -5278,7 +5330,7 @@
     if ('ResizeObserver' in window) new ResizeObserver(recheck).observe(document.querySelector('.container'));
     /* Coming back with the browser's Back button shows the kept page, so it needs a new mascot too */
     window.addEventListener('pageshow', e => { if (e.persisted && DATA) { pet.day = 0; renderMascot(); } });
-    calm.addEventListener('change', () => { if (pet.el && !pet.gone) petRoam(); });
+    calm.addEventListener('change', () => { renderTurtle(); if (pet.el && !pet.gone) petRoam(); });
   }
 
   function renderAll() {
@@ -5405,9 +5457,7 @@
     window.addEventListener('resize', fitTurtleSign);
     document.getElementById('turtle-bye').addEventListener('click', sendTurtleAway);
     document.getElementById('turtle-walker').addEventListener('animationend', e => {
-      if (e.target.id !== 'turtle-walker') return;
-      turtleLeaving = false;
-      renderTurtle();
+      if (e.target.id === 'turtle-walker') turtleGone(); // without motion it fades instead
     });
 
     document.getElementById('btn-sort-toggle').addEventListener('click', () => {
