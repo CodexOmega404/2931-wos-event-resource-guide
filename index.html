@@ -829,7 +829,7 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   /* Language Switcher & First-Visit Modal */
-  .masthead-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .masthead-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; }
   .lang-btn {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
@@ -921,7 +921,7 @@
   }
 
   /* UTC / local time switch */
-  .time-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+  .time-bar { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 8px 12px; margin: 12px 0; }
   .pill-badge.clickable { font-family: inherit; }
   .time-switch { display: flex; flex-wrap: wrap; gap: 6px; }
   .reset-pill { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
@@ -979,10 +979,30 @@
     .turtle.leaving .turtle-walker { animation: turtle-fade 0.4s 3s forwards; }
   }
   @keyframes turtle-fade { to { opacity: 0; } }
+  .turtle.arriving .turtle-bye { visibility: hidden; }
+  .turtle.arriving .turtle-sign { display: grid; place-content: center; }
+  /* Switches for the turtle and the mascot */
+  .guests-btn { padding: 5px 9px; }
+  .guests-btn[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .guests-menu {
+    position: absolute; top: 38px; inset-inline-start: 0; z-index: 45; min-width: 190px; padding: 4px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md);
+  }
+  .guests-menu button {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 44px; padding: 0 10px;
+    border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .guests-menu button:hover { background: var(--surface-alt); }
+  .guests-menu i { flex: none; width: 40px; height: 24px; padding: 3px; border-radius: 999px; background: #857B6B; transition: background 0.2s ease; }
+  .guests-menu i::before { content: ''; display: block; width: 18px; height: 18px; border-radius: 50%; background: #FFF; transition: translate 0.2s ease; }
+  .guests-menu [aria-checked="true"] i { background: var(--accent-green); }
+  .guests-menu [aria-checked="true"] i::before { translate: 16px; }
+  [dir="rtl"] .guests-menu [aria-checked="true"] i::before { translate: -16px; }
+  @media (prefers-reduced-motion: reduce) { .guests-menu i, .guests-menu i::before { transition: none; } }
   /* Daily mascot: walks on the cards' top edges, only where nothing is written. Taps go through it. */
   .mascot { position: absolute; left: 0; top: 0; z-index: 30; width: 50px; height: 50px; pointer-events: none; }
   .mascot-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 10px; background: none; pointer-events: none; clip-path: inset(-40px -40px 0); }
-  .mascot.is-air .mascot-btn { clip-path: none; }
+  .mascot.is-air:not(.is-rising) .mascot-btn { clip-path: none; }
   .mascot-btn:focus-visible { outline: 2px solid var(--accent-blue); clip-path: none; }
   .mascot-face, .mascot-step, .mascot svg { display: block; width: 100%; height: 100%; }
   .mascot svg { overflow: visible; }
@@ -1018,6 +1038,14 @@
             <span id="lang-btn-label">English</span>
             <span aria-hidden="true">▾</span>
           </button>
+          <!-- Brings back the turtle and the mascot, or sends them away -->
+          <button type="button" class="lang-btn guests-btn" id="btn-guests" aria-expanded="false" aria-controls="guests-menu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="4.6" cy="11.2" rx="2.3" ry="3"/><ellipse cx="9.2" cy="5.9" rx="2.4" ry="3.3"/><ellipse cx="14.8" cy="5.9" rx="2.4" ry="3.3"/><ellipse cx="19.4" cy="11.2" rx="2.3" ry="3"/><path d="M12 11.2c-3 0-6.2 3.6-6.2 6.6 0 2 1.4 3 3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.6 0 3-1 3-3 0-3-3.2-6.6-6.2-6.6z"/></svg>
+          </button>
+          <div class="guests-menu hidden" id="guests-menu" role="group">
+            <button type="button" role="switch" aria-checked="true" id="guest-turtle"><span></span><i aria-hidden="true"></i></button>
+            <button type="button" role="switch" aria-checked="true" id="guest-mascot"><span></span><i aria-hidden="true"></i></button>
+          </div>
           <div class="pill-badge amber" id="header-date-pill"></div>
         </div>
       </div>
@@ -1370,6 +1398,10 @@
       mascotGone: "Bye for now! The mascots are back tomorrow!",
       turtleLeave: "OK, OK, I'm going… slowly. I'll be back tomorrow!",
       turtleSend: "Send the turtle away until tomorrow",
+      turtleBack: "I'm back! Miss me?",
+      guests: "Turtle and mascot",
+      guestTurtle: "Turtle",
+      guestMascot: "Mascot",
       chatEnding: "{e} Ends",
       chatStarts: "STARTING SOON",
       timeUtc: "UTC (Game Time)",
@@ -1497,6 +1529,10 @@
       mascotGone: "잘 가요! 마스코트는 내일 다시 와요!",
       turtleLeave: "알았어요, 갈게요… 천천히. 내일 또 올게요!",
       turtleSend: "거북이를 내일까지 보내기",
+      turtleBack: "다녀왔어요! 보고 싶었죠?",
+      guests: "거북이와 마스코트",
+      guestTurtle: "거북이",
+      guestMascot: "마스코트",
       chatEnding: "{e} 종료",
       chatStarts: "곧 시작",
       timeUtc: "UTC (게임 시간)",
@@ -1624,6 +1660,10 @@
       mascotGone: "再见！吉祥物明天再来！",
       turtleLeave: "好啦好啦，我走……慢慢走。明天我还会来！",
       turtleSend: "让乌龟离开，明天再来",
+      turtleBack: "我回来啦！想我了吗？",
+      guests: "乌龟和吉祥物",
+      guestTurtle: "乌龟",
+      guestMascot: "吉祥物",
       chatEnding: "{e} 结束",
       chatStarts: "即将开始",
       timeUtc: "UTC（游戏时间）",
@@ -1751,6 +1791,10 @@
       mascotGone: "またね！マスコットは明日また来ます！",
       turtleLeave: "はいはい、帰ります…ゆっくりね。また明日来るよ！",
       turtleSend: "カメに明日まで帰ってもらう",
+      turtleBack: "ただいま！さみしかった？",
+      guests: "カメとマスコット",
+      guestTurtle: "カメ",
+      guestMascot: "マスコット",
       chatEnding: "{e} 終了",
       chatStarts: "まもなく開始",
       timeUtc: "UTC（ゲーム時間）",
@@ -1878,6 +1922,10 @@
       mascotGone: "¡Hasta luego! ¡Las mascotas vuelven mañana!",
       turtleLeave: "Está bien, ya me voy… despacito. ¡Mañana vuelvo!",
       turtleSend: "Despedir a la tortuga hasta mañana",
+      turtleBack: "¡Ya volví! ¿Me extrañaste?",
+      guests: "Tortuga y mascota",
+      guestTurtle: "Tortuga",
+      guestMascot: "Mascota",
       chatEnding: "Termina: {e}",
       chatStarts: "EMPIEZA PRONTO",
       timeUtc: "UTC (hora del juego)",
@@ -2005,6 +2053,10 @@
       mascotGone: "Até logo! Os mascotes voltam amanhã!",
       turtleLeave: "Tá bom, já vou… devagarinho. Amanhã eu volto!",
       turtleSend: "Dispensar a tartaruga até amanhã",
+      turtleBack: "Voltei! Sentiu saudade?",
+      guests: "Tartaruga e mascote",
+      guestTurtle: "Tartaruga",
+      guestMascot: "Mascote",
       chatEnding: "Termina: {e}",
       chatStarts: "COMEÇA EM BREVE",
       timeUtc: "UTC (hora do jogo)",
@@ -2132,6 +2184,10 @@
       mascotGone: "Hoşça kal! Maskotlar yarın geri geliyor!",
       turtleLeave: "Tamam, tamam, gidiyorum… yavaş yavaş. Yarın yine gelirim!",
       turtleSend: "Kaplumbağayı yarına kadar gönder",
+      turtleBack: "Geri geldim! Özledin mi?",
+      guests: "Kaplumbağa ve maskot",
+      guestTurtle: "Kaplumbağa",
+      guestMascot: "Maskot",
       chatEnding: "{e} bitiyor",
       chatStarts: "YAKINDA BAŞLIYOR",
       timeUtc: "UTC (oyun saati)",
@@ -2259,6 +2315,10 @@
       mascotGone: "إلى اللقاء! ستعود التمائم غدًا!",
       turtleLeave: "حسنًا، حسنًا، سأذهب… ببطء. سأعود غدًا!",
       turtleSend: "اصرف السلحفاة حتى الغد",
+      turtleBack: "لقد عدت! هل اشتقت إليّ؟",
+      guests: "السلحفاة والتميمة",
+      guestTurtle: "السلحفاة",
+      guestMascot: "التميمة",
       chatEnding: "ينتهي: {e}",
       chatStarts: "يبدأ قريباً",
       timeUtc: "UTC (توقيت اللعبة)",
@@ -2386,6 +2446,10 @@
       mascotGone: "Sampai jumpa! Para maskot kembali besok!",
       turtleLeave: "Oke, oke, aku pergi… pelan-pelan. Besok aku kembali!",
       turtleSend: "Suruh kura-kura pergi sampai besok",
+      turtleBack: "Aku kembali! Kangen?",
+      guests: "Kura-kura dan maskot",
+      guestTurtle: "Kura-kura",
+      guestMascot: "Maskot",
       chatEnding: "Berakhir: {e}",
       chatStarts: "SEGERA DIMULAI",
       timeUtc: "UTC (waktu game)",
@@ -2513,6 +2577,10 @@
       mascotGone: "Bis bald! Die Maskottchen sind morgen wieder da!",
       turtleLeave: "Ist ja gut, ich gehe … langsam. Morgen bin ich wieder da!",
       turtleSend: "Schildkröte bis morgen wegschicken",
+      turtleBack: "Bin wieder da! Vermisst?",
+      guests: "Schildkröte und Maskottchen",
+      guestTurtle: "Schildkröte",
+      guestMascot: "Maskottchen",
       chatEnding: "Endet: {e}",
       chatStarts: "STARTET BALD",
       timeUtc: "UTC (Spielzeit)",
@@ -2640,6 +2708,10 @@
       mascotGone: "À bientôt ! Les mascottes reviennent demain !",
       turtleLeave: "D'accord, je m'en vais… lentement. Je reviens demain !",
       turtleSend: "Renvoyer la tortue jusqu'à demain",
+      turtleBack: "Me revoilà ! Je t'ai manqué ?",
+      guests: "Tortue et mascotte",
+      guestTurtle: "Tortue",
+      guestMascot: "Mascotte",
       chatEnding: "Fin : {e}",
       chatStarts: "COMMENCE BIENTÔT",
       timeUtc: "UTC (heure du jeu)",
@@ -2767,6 +2839,10 @@
       mascotGone: "A presto! Le mascotte tornano domani!",
       turtleLeave: "Va bene, me ne vado… piano piano. Domani torno!",
       turtleSend: "Manda via la tartaruga fino a domani",
+      turtleBack: "Sono tornata! Ti sono mancata?",
+      guests: "Tartaruga e mascotte",
+      guestTurtle: "Tartaruga",
+      guestMascot: "Mascotte",
       chatEnding: "Termina: {e}",
       chatStarts: "INIZIA PRESTO",
       timeUtc: "UTC (ora di gioco)",
@@ -4072,6 +4148,19 @@
       part('tail').r = 6 * wave(s.t, 1.3) * still + 8 * Math.sin(c) * s.walk;
       reach.hind = [36, 84, bump(s.t % 9, 1.6, 2.3) * still];
       reach.fore = [80, 84, bump(s.t % 9, 2.5, 3.2) * still];
+      /* Pulled into its shell, which then lies on the ground */
+      const tuck = s.tuck || 0;
+      if (tuck) {
+        body.y = mix(body.y, 6, tuck);
+        body.r += s.rock || 0;
+        Object.assign(head, { x: mix(head.x, -26, tuck), y: mix(head.y, 24, tuck), sx: 1 - 0.8 * tuck, sy: 1 - 0.8 * tuck, o: Math.min(1, (1 - tuck) * 6) });
+        Object.assign(part('neck'), { x: mix(part('neck').x, -16, tuck), y: mix(part('neck').y, 10, tuck), sx: 1 - 0.5 * tuck, sy: 1 - 0.5 * tuck });
+        part('tail').x += 14 * tuck;
+        part('tail').y += 4 * tuck;
+        Object.entries(TURTLE.legs).forEach(([name, l]) => { reach[name] = [mix(l.x, l.hip[0], tuck), mix(97 - l.w / 2 - 3, 77, tuck), 1]; });
+      }
+      /* The sign bumps into its head and pushes it back */
+      if (s.meet) head.x = Math.min(head.x, s.touch - turtleBrow(head.r));
       /* Head down against the sign: its brow stays exactly on the sign's edge */
       const press = s.press || 0;
       if (press) {
@@ -4085,8 +4174,9 @@
   };
   const turtleBrow = deg => turn([118, 49.7], [112, 68], deg)[0] + 24; // where its head ends
   const SIGN_EDGE = 150.25; // where the sign starts, in the drawing's units
+  const TURTLE_PX = 88 / 154; // pixels in one of those units
   const TURTLE_SPEED = 49; // units a second at its fastest, 28 pixels
-  const turtlePet = { rig: null, state: null, frame: 0, last: 0, left: 0, speed: 0, gone: 0, held: 0, from: 0 };
+  const turtlePet = { rig: null, state: null, frame: 0, last: 0, left: 0, speed: 0, gone: 0, held: 0, from: 0, back: 0, start: null, sign: 0, tilt: 0, room: null };
   function turtleFrame(now) {
     turtlePet.frame = 0;
     const box = document.getElementById('turtle');
@@ -4096,6 +4186,7 @@
     turtlePet.frame = requestAnimationFrame(turtleFrame);
     const { rig, state: s } = turtlePet;
     const T = turtlePet;
+    if (T.back) { turtleArrives(dt); return; }
     let by = 0;
     if (turtleLeaving) {
       /* Says goodbye for two seconds, walks up to the sign, leans its head on it, and then pushes */
@@ -4121,15 +4212,68 @@
     const shove = Math.sin(s.step * Math.PI * 4) * s.walk * (T.held > 0.6 ? 1 : 0);
     const tilt = T.held ? 0.5 * s.press + (0.8 + 0.5 * shove) * Math.min(1, T.speed / 20) : 0;
     const sign = T.held ? Math.max(0, T.gone - T.from + 0.5 * shove) : 0;
-    s.touch = SIGN_EDGE + sign - T.gone + 45 * Math.tan(tilt * Math.PI / 180);
+    Object.assign(T, { sign, tilt });
+    turtlePlace();
+    if (T.gone * TURTLE_PX > box.offsetWidth + 4) turtleGone();
+  }
+  /* Puts the turtle and its sign where they are now */
+  function turtlePlace() {
+    const { rig, state: s, gone, sign, tilt } = turtlePet;
+    s.touch = SIGN_EDGE + sign - gone + 45 * Math.tan(tilt * Math.PI / 180);
     rig.pose(s);
-    if (turtleLeaving) {
-      const way = document.documentElement.dir === 'rtl' ? -1 : 1;
-      const px = 88 / 154 * way;
-      rig.svg.style.translate = `${num(T.gone * px)}px`;
-      Object.assign(document.querySelector('.turtle-board').style, { translate: `${num(sign * px)}px`, rotate: `${num(tilt * way)}deg` });
+    const way = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const board = document.querySelector('.turtle-board').style;
+    const at = (style, x) => { style.translate = x ? `${num(x * TURTLE_PX * way)}px` : ''; };
+    at(rig.svg.style, gone);
+    at(board, sign);
+    board.rotate = tilt ? `${num(tilt * way)}deg` : '';
+  }
+  /* Comes back: slides in inside its shell, pops out, stops the sliding sign with its head and pushes it into place */
+  function turtleArrives(dt) {
+    const T = turtlePet;
+    const s = T.state;
+    const { gone, sign, tilt } = T.start;
+    const part = (from, length) => Math.min(1, Math.max(0, (T.back - from) / length));
+    T.back += dt;
+    s.walk = 0;
+    s.tuck = glide(part(0, T.start.inside ? 0.01 : 0.25)) * (1 - backOut(part(1.3, 0.4)));
+    const slid = 1 - part(0.2, 1);
+    T.gone = gone * slid ** 2.4;
+    const stopped = T.back - 1.05;
+    s.rock = stopped < 0 ? 1.5 * Math.sin(T.back * 26) * slid : -5 * Math.sin(stopped * 15) * Math.exp(-stopped * 7);
+    if (sign) {
+      const into = part(1.55, 0.7);
+      const push = part(2.25, 0.6);
+      s.meet = true;
+      T.sign = push ? -14 * (1 - glide(push)) : mix(sign, -14, 1 - (1 - into) ** 1.7);
+      s.press = glide(part(2.2, 0.3)) * (1 - glide(part(2.9, 0.4)));
+      const hit = T.back - 2.12;
+      T.tilt = hit < 0 ? mix(tilt, 1.8, part(1.55, 0.3)) * (1 - part(1.97, 0.15)) : -2 * Math.sin(hit * 13) * Math.exp(-hit * 4.5);
+    } else {
+      T.tilt = tilt * (1 - part(0, 0.3));
+      s.press = 0;
     }
-    if (T.gone * 88 / 154 > box.offsetWidth + 4) turtleGone();
+    easeMascot(TURTLE, s, {}, dt, 0);
+    const done = T.back > (!sign ? 1.8 : turtleLeaving ? 3.4 : 4);
+    if (done) turtleRest();
+    turtlePlace();
+    if (!done) return;
+    if (turtleLeaving || !sign) renderTurtle();
+    else turtleFlip();
+  }
+  const backOut = p => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
+  /* Turns the sign round on its pole, from the greeting to the day's message */
+  async function turtleFlip() {
+    const board = document.querySelector('.turtle-board');
+    await board.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: 170, easing: 'ease-in' }).finished.catch(() => {});
+    renderTurtle();
+    board.animate([{ scale: '0 1' }, { scale: '1.04 1', offset: 0.7 }, { scale: '1 1' }], { duration: 300, easing: 'ease-out' });
+  }
+  /* Everything back to standing still in its place */
+  function turtleRest() {
+    const { state } = turtlePet;
+    Object.assign(turtlePet, { left: 0, speed: 0, gone: 0, held: 0, from: 0, back: 0, start: null, sign: 0, tilt: 0 });
+    if (state) Object.assign(state, { press: 0, tuck: 0, rock: 0, meet: false });
   }
   function wakeTurtle() {
     if (!turtlePet.rig) {
@@ -4137,16 +4281,26 @@
       turtlePet.state = { ...REST, speed: {} };
       document.getElementById('turtle-walker').prepend(turtlePet.rig.svg);
     }
-    if (calm.matches) turtlePet.rig.pose(REST);
+    if (calm.matches) { turtleRest(); turtlePlace(); turtlePet.rig.pose(REST); }
     else if (!turtlePet.frame) { turtlePet.last = 0; turtlePet.frame = requestAnimationFrame(turtleFrame); }
   }
   function turtleGone() {
     turtleLeaving = false;
-    renderTurtle();
-    Object.assign(turtlePet, { left: 0, speed: 0, gone: 0, held: 0, from: 0 });
-    turtlePet.state.press = 0;
-    turtlePet.rig.svg.style.translate = '';
-    Object.assign(document.querySelector('.turtle-board').style, { translate: '', rotate: '' });
+    makeRoom(renderTurtle);
+    turtleRest();
+    turtlePlace();
+  }
+  /* The header grows or shrinks smoothly when the turtle's line comes or goes */
+  function makeRoom(change) {
+    const bar = document.querySelector('.time-bar');
+    if (turtlePet.room) turtlePet.room.cancel();
+    const before = bar.offsetHeight;
+    change();
+    const after = bar.offsetHeight;
+    if (calm.matches || before === after) return;
+    const room = bar.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 320, easing: 'ease-in-out' });
+    turtlePet.room = room;
+    room.finished.catch(() => {}).then(() => { if (turtlePet.room === room) turtlePet.room = null; });
   }
 
   /* Sent away, the turtle says goodbye, walks off, and returns on the next UTC day */
@@ -4158,11 +4312,22 @@
   function renderTurtle() {
     const text = turtleLeaving ? t('turtleLeave') : turtleAway === today() ? '' : turtleSays(today());
     const turtle = document.getElementById('turtle');
+    const hello = !!turtlePet.back && !turtleLeaving;
+    turtle.classList.remove('arriving');
     turtle.classList.toggle('hidden', !text);
     turtle.classList.toggle('leaving', turtleLeaving);
     if (text) wakeTurtle();
-    document.getElementById('turtle-sign').textContent = text;
+    const sign = document.getElementById('turtle-sign');
+    sign.textContent = text;
+    sign.style.height = '';
     fitTurtleSign();
+    if (hello && text) {
+      /* The sign already has the size of the message that follows the greeting */
+      sign.style.height = `${sign.offsetHeight}px`;
+      sign.textContent = t('turtleBack');
+      turtle.classList.add('arriving');
+    }
+    renderGuests();
     const bye = document.getElementById('turtle-bye');
     bye.title = t('turtleSend');
     bye.setAttribute('aria-label', t('turtleSend'));
@@ -4184,6 +4349,65 @@
     turtleLeaving = true;
     try { localStorage.setItem(TURTLE_KEY, turtleAway); } catch (e) {}
     renderTurtle();
+  }
+  function bringTurtleBack() {
+    if (turtleAway !== today()) return;
+    const turtle = document.getElementById('turtle');
+    const inside = turtle.classList.contains('hidden');
+    const T = turtlePet;
+    turtleAway = 0;
+    turtleLeaving = false;
+    try { localStorage.removeItem(TURTLE_KEY); } catch (e) {}
+    if (T.back) { renderTurtle(); return; } // was still arriving
+    if (calm.matches || (!inside && !T.gone)) { turtleRest(); makeRoom(renderTurtle); return; }
+    T.back = 0.001;
+    makeRoom(renderTurtle);
+    const far = (turtle.offsetWidth + 8) / TURTLE_PX;
+    T.start = inside ? { gone: far, sign: far, tilt: 0, inside } : { gone: T.gone, sign: T.sign, tilt: T.tilt };
+    if (!inside) return;
+    Object.assign(T, { gone: far, sign: far, last: 0 });
+    Object.assign(T.state, { tuck: 1, step: 0 });
+    turtlePlace();
+  }
+
+  /* The header's switches always show who is here */
+  function renderGuests() {
+    const button = document.getElementById('btn-guests');
+    button.title = t('guests');
+    button.setAttribute('aria-label', t('guests'));
+    document.getElementById('guests-menu').setAttribute('aria-label', t('guests'));
+    [['turtle', 'guestTurtle', turtleAway !== today()], ['mascot', 'guestMascot', !pet.gone]].forEach(([id, label, here]) => {
+      const el = document.getElementById(`guest-${id}`);
+      el.firstChild.textContent = t(label);
+      el.setAttribute('aria-checked', here);
+    });
+  }
+  function setupGuests() {
+    const button = document.getElementById('btn-guests');
+    const menu = document.getElementById('guests-menu');
+    const open = on => {
+      menu.classList.toggle('hidden', !on);
+      button.setAttribute('aria-expanded', on);
+    };
+    button.addEventListener('click', () => open(menu.classList.contains('hidden')));
+    document.getElementById('guest-turtle').addEventListener('click', () => {
+      if (turtleAway !== today()) { sendTurtleAway(); return; }
+      bringTurtleBack();
+      /* On a wide screen the open menu would hide the turtle coming in */
+      const it = document.getElementById('turtle').getBoundingClientRect();
+      const box = menu.getBoundingClientRect();
+      if (it.top < box.bottom - 4 && it.left < box.right && it.right > box.left) {
+        if (menu.contains(document.activeElement)) button.focus();
+        setTimeout(open, 350, false);
+      }
+    });
+    document.getElementById('guest-mascot').addEventListener('click', () => (pet.gone ? bringPetBack() : petGoHome()));
+    document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !button.contains(e.target)) open(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
+      if (menu.contains(document.activeElement)) button.focus();
+      open(false);
+    });
   }
 
   /* ---------- Mascots ----------
@@ -4302,17 +4526,18 @@
         part('wingA').r -= 6 * down;
       } },
     { id: 'raven', gait: 'bird', travel: 'fly', line: '#10131D', stride: 15, lift: 7, bob: 1, legs: {
-      a: { hip: [44, 78], x: 43, len: 10, w: 4, fill: '#4A4F5E', bend: 1, at: 0, foot: 0, toe: 7, heel: 5, air: [-16, -12] },
-      b: { hip: [54, 78], x: 55, len: 10, w: 4, fill: '#4A4F5E', bend: 1, at: 0.5, foot: 0, toe: 7, heel: 5, air: [-18, -13] } }, svg: `
+      a: { hip: [42, 78], x: 38, len: 10, w: 3.4, fill: '#6A7185', bend: 1, at: 0, foot: 0, toe: 6, heel: 3, claw: 5, air: [-16, -12] },
+      b: { hip: [55, 78], x: 58, len: 10, w: 3.4, fill: '#6A7185', bend: 1, at: 0.5, foot: 0, toe: 6, heel: 3, claw: 5, air: [-18, -13] } }, svg: `
       <g data-g="body" data-p="48 76"><g data-g="rump" data-p="28 70"><path d="M28 62 L2 74 L8 79 L4 86 L34 80Z" fill="#262C3D"/></g></g>
       {s:b}{s:a}
       <g data-g="body" data-p="48 76"><g data-g="wingFar" data-p="56 56"><path d="M56 54 C48 34 30 18 6 14 L12 24 L4 28 L14 36 L8 42 L22 48 L20 54 L36 60Z" fill="#3A4668"/></g>
       <path d="M22 66 C24 46 44 44 54 36 L78 44 C80 66 68 84 46 84 C32 84 22 78 22 66Z" fill="#343B52"/></g>
-      <g data-g="head" data-p="60 48"><g data-g="jaw" data-p="78 40"><path d="M77 38 Q86 42 93 51 Q83 52 74 44Z" fill="#7B8294"/><path d="M78 37 L90 42 L80 43Z" fill="#B8485C" stroke="none"/></g><path d="M78 28 Q96 26 99 38 Q88 42 76 41Z" fill="#7B8294"/><path d="M78 35 Q88 36 98 38" fill="none" stroke-width="2"/>
+      <g data-g="head" data-p="60 48"><g data-g="jaw" data-p="76 39"><path d="M74 38 L99 40.5 Q91 45.5 84 46 Q79 46.5 73 45Z" fill="#6A7185"/><g data-g="mouth" data-p="76 39"><path d="M76 38 L94 40.6 L78 42.5Z" fill="#B8485C" stroke="none"/></g></g>
+        <path d="M74 26.5 C84 24.5 97 28 105 39 Q106 41.5 104 43 Q101 40.5 96 40 Q84 39 74 39Z" fill="#6A7185" stroke="none"/><path d="M74 26.5 C84 24.5 97 28 105 39 Q106 41.5 104 43 Q102 41 99 40.5" fill="none"/><path d="M80 39.2 Q90 39 99 40.5" fill="none" stroke-width="1.8"/><path d="M85 32 L89.5 33" fill="none" stroke-width="1.8"/>
         <path d="M44 34 Q42 14 62 13 Q82 13 81 34 Q80 48 70 52 L66 47 L62 53 L57 47 L52 51 Q45 46 44 34Z" fill="#343B52"/>
         <path d="M50 16 L43 8 L55 12 L53 4 L63 13" fill="#343B52"/>
         <g class="m-ey" data-g="eyes" data-p="60 29" stroke="none"><circle cx="68" cy="29" r="7" fill="#FFF"/><circle cx="70" cy="29" r="4.2" fill="#10131D"/></g>
-        <g data-g="caw" data-p="96 42"><path d="M103 30 L113 25 M104 39 H115 M102 48 L111 54" fill="none" stroke="#4B5A86"/></g></g>
+        <g data-g="caw" data-p="100 42"><path d="M108 28 L117 22 M111 37 L121 36 M107 49 L116 54" fill="none" stroke="#4B5A86"/></g></g>
       <g data-g="body" data-p="48 76"><g data-g="fold" data-p="50 56"><path d="M52 52 C36 50 24 58 14 74 L26 73 L24 80 L36 76 L38 81 C52 78 58 66 52 52Z" fill="#4B5A86"/></g>
       <g data-g="wing" data-p="54 57"><path d="M56 54 C48 34 30 18 6 14 L12 24 L4 28 L14 36 L8 42 L22 48 L20 54 L36 60Z" fill="#4B5A86"/></g></g>`,
       pose(s, part, reach, c) {
@@ -4324,7 +4549,8 @@
         part('rump').r = 4 * Math.sin(2 * c + 1) * s.walk + 2 * wave(s.t, 1.6);
         const caw = Math.max(bump(s.trick, 0.3, 0.75), bump(s.trick, 0.95, 1.45));
         Object.assign(part('head'), { r: part('head').r - 11 * caw, x: part('head').x + 2 * caw });
-        part('jaw').r = 14 * caw - 15 * (1 - caw);
+        part('jaw').r = 24 * caw; // closed, both halves meet along the mouth line
+        part('mouth').o = Math.min(1, caw * 4);
         Object.assign(part('caw'), { o: caw, sx: 0.6 + 0.5 * caw, sy: 0.6 + 0.5 * caw });
         part('fold').r = -7 * caw;
         flapWings(s, part, 'fold', ['wing', 1], ['wingFar', 0.8]);
@@ -4899,8 +5125,9 @@
       const toe = l.toe === undefined ? 3 : l.toe;
       const toeTo = [foot[0] + toe, foot[1] + toe * 0.7 * tip];
       const heel = l.heel ? `M${num(foot[0] - l.heel)} ${num(foot[1])}` : '';
+      const claw = l.claw ? `M${num(foot[0])} ${num(foot[1])}l${l.claw} ${num(-3 + l.claw * 0.7 * tip)}` : '';
       const leg = `M${num(hip[0])} ${num(hip[1])}Q${num(knee[0])} ${num(knee[1])} ${num(foot[0])} ${num(foot[1])}`;
-      paths[name] = { all: `${leg}L${num(toeTo[0])} ${num(toeTo[1])}${heel ? `${heel}L${num(foot[0])} ${num(foot[1])}` : ''}` };
+      paths[name] = { all: `${leg}L${num(toeTo[0])} ${num(toeTo[1])}${heel ? `${heel}L${num(foot[0])} ${num(foot[1])}` : ''}${claw}` };
       const k = l.bootTop || 0.75;
       const mid = (a, b) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
       const top = mid(mid(hip, knee), mid(knee, foot));
@@ -5022,7 +5249,7 @@
   const MASCOT_KEY = 'wos_mascot_away_v1';
   const MASCOT_SIZE = 50;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const pet = { day: 0, who: null, rig: null, state: null, want: {}, go: null, el: null, btn: null, spot: null, x: 0, run: 0, bubble: null, frame: 0, last: 0, facing: 1, turn: 1, turnSpeed: 0 };
+  const pet = { day: 0, who: null, rig: null, state: null, want: {}, go: null, el: null, btn: null, spot: null, x: 0, run: 0, bubble: null, frame: 0, last: 0, facing: 1, turn: 1, turnSpeed: 0, back: false, arriving: null, leaving: false };
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const between = (a, b) => a + Math.random() * (b - a);
   const petHidden = () => document.hidden || [...document.querySelectorAll('.modal-backdrop')].some(m => !m.classList.contains('hidden'));
@@ -5099,7 +5326,7 @@
     const { who, state: s, want } = pet;
     const from = pet.x;
     if (pet.go) petStep(dt);
-    easeMascot(who, s, want, dt, want.air ? 0 : Math.abs(pet.x - from) * 100 / MASCOT_SIZE);
+    easeMascot(who, s, want, dt, want.air || (pet.go && pet.go.slide) ? 0 : Math.abs(pet.x - from) * 100 / MASCOT_SIZE);
     pet.turnSpeed += (196 * (pet.facing - pet.turn) - 28 * pet.turnSpeed) * dt;
     pet.turn += pet.turnSpeed * dt;
     /* Turns round with a small hop where there is room above, and never gets thin as paper halfway */
@@ -5114,6 +5341,14 @@
   function petStep(dt) {
     const { go, who, state: s, want } = pet;
     const finish = done => { pet.go = null; want.walk = 0; go.done(done); };
+    if (go.slide) {
+      go.time += dt;
+      const p = Math.min(1, Math.max(0, (go.time - 0.3) / go.slide));
+      pet.x = mix(go.x, go.toX, 1 - (1 - p) ** 2);
+      pet.el.style.transform = petAt(pet.x, pet.spot.y);
+      if (p === 1) finish(true);
+      return;
+    }
     if (go.to) {
       go.time += dt;
       const p = Math.min(1, Math.max(0, (go.time - 0.16) / go.length));
@@ -5166,6 +5401,91 @@
     return petPlay(pet.btn.firstChild, up ? [low, high] : [high, low], { duration: 420, easing: 'ease-in-out', fill: up ? 'none' : 'forwards' });
   }
 
+  /* Comes back after being sent home. Those that fly swoop in, the frog and the pea leap out from behind the card, the
+     penguin slides in on its belly, and the rest peek over the edge, duck, and jump out a little further on. */
+  function petArrive(run) {
+    const entrance = petEntrance(() => run === pet.run || pet.gone).then(() => { if (pet.arriving === entrance) pet.arriving = null; });
+    pet.arriving = entrance;
+    return entrance;
+  }
+  async function petEntrance(good) {
+    const { who, spot, state: s } = pet;
+    const face = pet.btn.firstChild;
+    const low = MASCOT_SIZE + 4;
+    const high = MASCOT_SIZE - spot.rise;
+    const slide = (ys, duration, easing) => petPlay(face, ys.map(y => ({ translate: `0 ${y}px` })), { duration, easing, fill: 'forwards' });
+    const look = right => { petFace(right); Object.assign(pet, { turn: pet.facing, turnSpeed: 0 }); };
+    const jump = async () => {
+      pet.el.classList.add('is-rising'); // stays behind the card until it is out
+      petMood('air');
+      pet.want.rise = 1;
+      await slide([low, high - 9], 300, 'cubic-bezier(0.2, 0.7, 0.4, 1)');
+      pet.el.classList.remove('is-rising');
+      if (!good()) return;
+      pet.want.rise = -0.6;
+      await slide([high - 9, high], 150, 'ease-in');
+      petMood('');
+      pet.want.rise = 0;
+      s.speed.squash = 22;
+    };
+    const roomRight = spot.to - pet.x > pet.x - spot.from;
+    const further = (most, spare = 0) => pet.x + (roomRight ? 1 : -1) * Math.max(0, Math.min(most, (roomRight ? spot.to - pet.x : pet.x - spot.from) - spare));
+    if (who.travel === 'fly' && spot.rise === MASCOT_SIZE) {
+      const side = pet.x - window.scrollX > window.innerWidth / 2 ? 1 : -1;
+      const at = petAt(pet.x, spot.y);
+      look(side < 0);
+      petMood('air');
+      pet.want.rise = -0.7;
+      await petPlay(pet.el, [
+        { transform: `${at} translate(${110 * side}px, -170px) scale(0.5)`, opacity: 0 },
+        { transform: `${at} translate(${62 * side}px, -62px) scale(0.85)`, opacity: 1, offset: 0.5 },
+        { transform: `${at} translate(${14 * side}px, -9px) scale(1)`, opacity: 1, offset: 0.82 },
+        { transform: at, opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(0.3, 0.3, 0.4, 1)' });
+      petMood('');
+      pet.want.rise = 0;
+      s.speed.squash = 18;
+    } else if (who.gait === 'hop' || who.id === 'penguin') {
+      look(roomRight);
+      await jump();
+      if (!good()) return;
+      await wait(180);
+      if (who.id === 'penguin') {
+        petMood('act');
+        await petMove({ toX: further(130, 14), slide: 1.35 });
+        await wait(700);
+      } else {
+        petMood('walk');
+        await petMove({ toX: further(90) });
+      }
+    } else {
+      look(roomRight);
+      const peek = MASCOT_SIZE - spot.rise * 0.62;
+      await slide([low, peek], 380, 'ease-out');
+      await wait(420);
+      if (!good()) return;
+      petFace(!roomRight);
+      await wait(620);
+      if (!good()) return;
+      await slide([peek, low], 200, 'ease-in');
+      if (!good()) return;
+      pet.x = further(70);
+      pet.el.style.transform = petAt(pet.x, spot.y);
+      look(roomRight);
+      await wait(260);
+      if (!good()) return;
+      await jump();
+    }
+    if (!good()) return;
+    face.getAnimations().forEach(a => a.cancel());
+    if (who.id === 'penguin') { petMood(''); return; }
+    await wait(250);
+    if (!good()) return;
+    petFace(true);
+    petMood('act');
+    await wait((who.trickFor || 2.4) * 1000 - 60);
+    petMood('');
+  }
+
   const stillGood = spot => mascotSpots().find(s => s.ledge === spot.ledge && Math.abs(s.y - spot.y) < 2 && s.rise === spot.rise && s.from <= pet.x + 1 && s.to >= pet.x - 1);
 
   async function petRoam() {
@@ -5185,7 +5505,8 @@
         spot = calm.matches ? best[0] : best[Math.floor(Math.random() * best.length)];
         if (!spot) { pet.el.classList.add('hidden'); await wait(3000); continue; }
         petPlace(spot, calm.matches ? spot.to : between(spot.from, spot.to));
-        if (!calm.matches) await petRise(true);
+        if (!calm.matches) await (pet.back ? petArrive(run) : petRise(true));
+        pet.back = false;
         if (!mine()) return;
       }
       if (calm.matches) { pet.rig.pose(REST); pet.btn.firstChild.style.transform = ''; return; } // sits still
@@ -5245,7 +5566,7 @@
 
   /* A tap on the mascot opens its bubble, with the button that sends it home for the day */
   function petGreet() {
-    if (pet.bubble) return;
+    if (pet.bubble || pet.arriving || pet.leaving) return;
     pet.run += 1;
     petHalt();
     const box = pet.el.getBoundingClientRect();
@@ -5279,11 +5600,19 @@
 
   async function petGoHome() {
     petCloseBubble();
-    const run = ++pet.run;
+    pet.run += 1;
     pet.gone = true;
     try { localStorage.setItem(MASCOT_KEY, String(pet.day)); } catch (e) {}
     showToast(t('mascotGone'));
-    if (!calm.matches) {
+    renderGuests();
+    if (pet.leaving) return;
+    pet.leaving = true;
+    const { el } = pet;
+    /* Lands first, when it is just coming back or in the middle of a leap */
+    if (pet.arriving) await pet.arriving;
+    while (pet.go && pet.go.to) await wait(40);
+    petHalt();
+    if (!calm.matches && pet.spot && !el.classList.contains('hidden')) {
       const inner = pet.btn.firstChild;
       const jump = [{ transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }];
       petFace(true);
@@ -5291,13 +5620,24 @@
       if (pet.who.travel === 'fly') {
         petMood('air');
         const at = petAt(pet.x, pet.spot.y);
-        await petPlay(pet.el, [{ transform: at, opacity: 1 }, { transform: `${at} translate(110px, -170px) scale(0.5)`, opacity: 0 }], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
+        await petPlay(el, [{ transform: at, opacity: 1 }, { transform: `${at} translate(110px, -170px) scale(0.5)`, opacity: 0 }], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
       } else {
         petMood('');
         await petRise(false);
       }
     }
-    if (run === pet.run) pet.el.classList.add('hidden');
+    pet.leaving = false;
+    if (el !== pet.el) return; // a new day began
+    el.classList.add('hidden');
+    pet.spot = null;
+    if (!pet.gone) petRoam(); // called back meanwhile
+  }
+  function bringPetBack() {
+    pet.gone = false;
+    pet.back = true;
+    try { localStorage.removeItem(MASCOT_KEY); } catch (e) {}
+    if (!pet.el) { pet.day = 0; renderMascot(); } else if (!pet.leaving) petRoam();
+    renderGuests();
   }
 
   function renderMascot() {
@@ -5314,6 +5654,7 @@
     pet.spot = null;
     pet.gone = false;
     try { pet.gone = localStorage.getItem(MASCOT_KEY) === String(pet.day); } catch (e) {}
+    renderGuests();
     if (pet.gone) return;
     pet.who = nextMascot();
     pet.el = document.createElement('div');
@@ -5351,10 +5692,15 @@
       /* The card it stands on has moved or gone, for example after a tab change */
       if (pet.spot && pet.el && !pet.el.classList.contains('hidden')) {
         const edge = pet.spot.ledge.getBoundingClientRect();
-        if (!edge.width || Math.abs(edge.top + window.scrollY - pet.spot.y) > 2) pet.el.classList.add('hidden');
+        const by = edge.top + window.scrollY - pet.spot.y;
+        if (edge.width && turtlePet.room) {
+          /* The header is making room for the turtle: stays on its card */
+          pet.spot.y += by;
+          if (pet.go && pet.go.to) { pet.go.y += by; pet.go.to.y += by; } else pet.el.style.transform = petAt(pet.x, pet.spot.y);
+        } else if (!edge.width || Math.abs(by) > 2) pet.el.classList.add('hidden');
       }
       timer = setTimeout(() => {
-        if (!pet.el || pet.gone || pet.bubble) return;
+        if (!pet.el || pet.gone || pet.bubble || pet.leaving) return;
         if (!pet.spot || pet.el.classList.contains('hidden') || !stillGood(pet.spot)) petRoam();
       }, 250);
     };
@@ -5363,7 +5709,7 @@
     if ('ResizeObserver' in window) new ResizeObserver(recheck).observe(document.querySelector('.container'));
     /* Coming back with the browser's Back button shows the kept page, so it needs a new mascot too */
     window.addEventListener('pageshow', e => { if (e.persisted && DATA) { pet.day = 0; renderMascot(); } });
-    calm.addEventListener('change', () => { renderTurtle(); if (pet.el && !pet.gone) petRoam(); });
+    calm.addEventListener('change', () => { renderTurtle(); if (pet.el && !pet.gone && !pet.leaving) petRoam(); });
   }
 
   function renderAll() {
@@ -5563,6 +5909,7 @@
       if (canRemember()) openLangModal();
     }
     setupPinnedHeaders();
+    setupGuests();
     setupMascot();
     loadData();
 
