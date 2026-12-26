@@ -985,6 +985,59 @@
     .turtle.leaving .turtle-walker { animation: turtle-fade 0.4s 3s forwards; }
   }
   @keyframes turtle-fade { to { opacity: 0; } }
+  /* Daily mascot: walks on the cards' top edges, only where nothing is written. Taps go through it. */
+  .mascot { position: absolute; left: 0; top: 0; z-index: 30; width: 50px; height: 50px; pointer-events: none; }
+  .mascot-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 10px; background: none; pointer-events: none; clip-path: inset(-40px -40px 0); }
+  .mascot.is-air .mascot-btn { clip-path: none; }
+  .mascot-btn:focus-visible { outline: 2px solid var(--accent-blue); clip-path: none; }
+  .mascot-face, .mascot-step, .mascot svg { display: block; width: 100%; height: 100%; }
+  .mascot svg { overflow: visible; transform-origin: 50% 97%; animation: mascot-breathe 3s ease-in-out infinite; }
+  .m-wg, .m-ac { display: none; }
+  .is-air[data-travel="fly"] .m-wg, .is-act .m-ac { display: inline; }
+  .is-air[data-travel="fly"] .m-fd { display: none; }
+  .m-la, .m-lb, .m-hd, .m-tl, .m-ey, .m-wg, .m-ac, .m-or { transform-box: fill-box; }
+  .m-la, .m-lb { transform-origin: 50% 0; }
+  .m-hd { transform-origin: 40% 100%; }
+  .m-tl { transform-origin: 100% 80%; animation: mascot-swish 2.4s ease-in-out infinite; }
+  .m-ey { transform-origin: center; animation: mascot-blink 4.6s infinite; }
+  .m-wg { transform-origin: 50% 100%; animation: mascot-flap 0.26s ease-in-out infinite alternate; }
+  .m-ac { transform-origin: 0 100%; animation: mascot-trick 0.7s ease-in-out infinite alternate; }
+  .m-or { animation: mascot-orbit 2.8s ease-in-out infinite; }
+  .mascot[data-move="float"] .mascot-step { animation: mascot-float 2.6s ease-in-out infinite; }
+  .is-walk .m-la { animation: mascot-stride 0.44s ease-in-out infinite alternate; }
+  .is-walk .m-lb { animation: mascot-stride 0.44s ease-in-out infinite alternate-reverse; }
+  .is-walk[data-move="walk"] .m-hd { animation: mascot-nod 0.44s ease-in-out infinite alternate; }
+  .is-walk[data-move="hop"] .mascot-step { animation: mascot-hop 0.56s infinite; }
+  .is-walk[data-move="hop"] .m-la, .is-walk[data-move="hop"] .m-lb { animation: none; }
+  .is-act .m-hd { animation: mascot-nod 0.35s ease-in-out infinite alternate; }
+  .is-act[data-mascot="owl"] .m-hd { animation-duration: 1.4s; }
+  .is-act[data-mascot="owl"] .m-ey { transform: scaleY(0.08); animation: none; }
+  @keyframes mascot-breathe { 50% { transform: scale(1.015, 0.975); } }
+  @keyframes mascot-swish { 50% { transform: rotate(9deg); } }
+  @keyframes mascot-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+  @keyframes mascot-flap { from { transform: none; } to { transform: scaleY(0.35); } }
+  @keyframes mascot-trick { from { transform: scale(0.88); opacity: 0.7; } to { transform: none; opacity: 1; } }
+  @keyframes mascot-orbit { 50% { transform: translateY(-7px) rotate(5deg); } }
+  @keyframes mascot-float { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(-5px); } }
+  @keyframes mascot-stride { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+  @keyframes mascot-nod { from { transform: none; } to { transform: translateY(2px) rotate(3deg); } }
+  @keyframes mascot-hop {
+    0%, 100% { transform: scale(1.07, 0.9); animation-timing-function: ease-out; }
+    45% { transform: translateY(-11px) scale(0.96, 1.05); animation-timing-function: ease-in; }
+    85% { transform: none; }
+  }
+  .mascot-step { transform-origin: 50% 97%; }
+  .mascot-bubble {
+    position: absolute; left: 0; top: 0; z-index: 45; display: flex; align-items: center; gap: 10px; max-width: min(300px, calc(100vw - 16px));
+    padding: 6px 6px 6px 12px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-md);
+    font-size: 13px; font-weight: 600; line-height: 1.3;
+  }
+  .mascot-bubble button {
+    flex: none; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--ink); color: #FBF8F1;
+    font: inherit; cursor: pointer;
+  }
+  [dir="rtl"] .mascot-bubble { padding: 6px 12px 6px 6px; }
+  @media (prefers-reduced-motion: reduce) { .mascot *, .mascot-bubble { animation: none !important; } }
   .source-line { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
   .source-line a { color: inherit; }
   .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
@@ -1372,6 +1425,9 @@
       turtleAsk: "Day {n} of asking you to save for SvS",
       turtlePrep: "SvS Prep Day {n}: OK, NOW you can spend! But only today's “{b}”.",
       turtleBattle: "It's SvS battle day! Thank you for saving!",
+      mascotHi: "Hi! I'm {n}, today's visitor.",
+      mascotBye: "Send home",
+      mascotGone: "{n} went home. A new friend comes tomorrow!",
       turtleLeave: "OK, OK, I'm going… slowly. I'll be back tomorrow!",
       turtleSend: "Send the turtle away until tomorrow",
       chatEnding: "{e} Ends",
@@ -1496,6 +1552,9 @@
       turtleAsk: "SvS를 위해 아껴 달라고 부탁한 지 {n}일째",
       turtlePrep: "SvS 준비 {n}일차: 이제 써도 돼요! 단, 오늘의 “{b}”만요.",
       turtleBattle: "오늘은 SvS 전투일! 아껴 줘서 고마워요!",
+      mascotHi: "안녕! 오늘의 손님: {n}",
+      mascotBye: "집에 보내기",
+      mascotGone: "{n} 귀가 완료! 내일 새 친구가 와요!",
       turtleLeave: "알았어요, 갈게요… 천천히. 내일 또 올게요!",
       turtleSend: "거북이를 내일까지 보내기",
       chatEnding: "{e} 종료",
@@ -1620,6 +1679,9 @@
       turtleAsk: "第 {n} 天：求你为 SvS 攒资源",
       turtlePrep: "SvS 准备第 {n} 天：现在可以花了！但只花今天的“{b}”。",
       turtleBattle: "今天是 SvS 战斗日！谢谢你攒了资源！",
+      mascotHi: "嗨！我是今天的访客 {n}。",
+      mascotBye: "送回家",
+      mascotGone: "{n} 回家了。明天会有新朋友来！",
       turtleLeave: "好啦好啦，我走……慢慢走。明天我还会来！",
       turtleSend: "让乌龟离开，明天再来",
       chatEnding: "{e} 结束",
@@ -1744,6 +1806,9 @@
       turtleAsk: "SvSのために温存をお願いして{n}日目",
       turtlePrep: "SvS準備{n}日目：さあ、使ってOK！ただし今日の「{b}」だけ。",
       turtleBattle: "今日はSvSの決戦日！温存してくれてありがとう！",
+      mascotHi: "こんにちは！今日のお客さん、{n}です。",
+      mascotBye: "おうちに帰す",
+      mascotGone: "{n}はおうちに帰りました。明日は新しい友だちが来ます！",
       turtleLeave: "はいはい、帰ります…ゆっくりね。また明日来るよ！",
       turtleSend: "カメに明日まで帰ってもらう",
       chatEnding: "{e} 終了",
@@ -1868,6 +1933,9 @@
       turtleAsk: "Día {n} pidiéndote que ahorres para SvS",
       turtlePrep: "Preparación de SvS, día {n}: ¡AHORA sí puedes gastar! Pero solo lo marcado “{b}” hoy.",
       turtleBattle: "¡Hoy es la batalla de SvS! ¡Gracias por ahorrar!",
+      mascotHi: "¡Hola! Soy {n}, hoy vengo de visita.",
+      mascotBye: "Enviar a casa",
+      mascotGone: "{n} volvió a casa. ¡Mañana vendrá otra visita!",
       turtleLeave: "Está bien, ya me voy… despacito. ¡Mañana vuelvo!",
       turtleSend: "Despedir a la tortuga hasta mañana",
       chatEnding: "Termina: {e}",
@@ -1992,6 +2060,9 @@
       turtleAsk: "Dia {n} pedindo para você guardar para o SvS",
       turtlePrep: "Preparação do SvS, dia {n}: AGORA pode gastar! Mas só o que está como “{b}” hoje.",
       turtleBattle: "Hoje é a batalha do SvS! Obrigado por guardar!",
+      mascotHi: "Oi! Eu sou {n}, a visita de hoje.",
+      mascotBye: "Mandar para casa",
+      mascotGone: "{n} foi para casa. Amanhã vem outra visita!",
       turtleLeave: "Tá bom, já vou… devagarinho. Amanhã eu volto!",
       turtleSend: "Dispensar a tartaruga até amanhã",
       chatEnding: "Termina: {e}",
@@ -2116,6 +2187,9 @@
       turtleAsk: "SvS için biriktirmeni istediğim {n}. gün",
       turtlePrep: "SvS Hazırlık {n}. Gün: ŞİMDİ harcayabilirsin! Ama yalnızca bugünün “{b}” olanlarını.",
       turtleBattle: "Bugün SvS savaş günü! Biriktirdiğin için teşekkürler!",
+      mascotHi: "Merhaba! Ben {n}, bugünün misafiriyim.",
+      mascotBye: "Eve gönder",
+      mascotGone: "{n} eve gitti. Yarın yeni bir arkadaş geliyor!",
       turtleLeave: "Tamam, tamam, gidiyorum… yavaş yavaş. Yarın yine gelirim!",
       turtleSend: "Kaplumbağayı yarına kadar gönder",
       chatEnding: "{e} bitiyor",
@@ -2240,6 +2314,9 @@
       turtleAsk: "اليوم {n} وأنا أطلب منك أن تدّخر لـ SvS",
       turtlePrep: "تحضير SvS، اليوم {n}: الآن يمكنك الإنفاق! لكن فقط ما هو “{b}” اليوم.",
       turtleBattle: "اليوم معركة SvS! شكرًا لأنك ادّخرت!",
+      mascotHi: "مرحبًا! أنا {n}، ضيف اليوم.",
+      mascotBye: "إلى البيت",
+      mascotGone: "عاد {n} إلى البيت. غدًا يأتي صديق جديد!",
       turtleLeave: "حسنًا، حسنًا، سأذهب… ببطء. سأعود غدًا!",
       turtleSend: "اصرف السلحفاة حتى الغد",
       chatEnding: "ينتهي: {e}",
@@ -2364,6 +2441,9 @@
       turtleAsk: "Hari ke-{n} memintamu menabung untuk SvS",
       turtlePrep: "Persiapan SvS Hari {n}: SEKARANG boleh dipakai! Tapi hanya yang “{b}” hari ini.",
       turtleBattle: "Hari ini pertempuran SvS! Terima kasih sudah menabung!",
+      mascotHi: "Hai! Aku {n}, tamu hari ini.",
+      mascotBye: "Suruh pulang",
+      mascotGone: "{n} sudah pulang. Besok ada teman baru!",
       turtleLeave: "Oke, oke, aku pergi… pelan-pelan. Besok aku kembali!",
       turtleSend: "Suruh kura-kura pergi sampai besok",
       chatEnding: "Berakhir: {e}",
@@ -2488,6 +2568,9 @@
       turtleAsk: "Tag {n}, an dem ich dich bitte, für SvS zu sparen",
       turtlePrep: "SvS-Vorbereitung, Tag {n}: JETZT darfst du ausgeben! Aber nur, was heute „{b}“ ist.",
       turtleBattle: "Heute ist SvS-Kampftag! Danke fürs Sparen!",
+      mascotHi: "Hallo! Ich bin {n}, heute zu Besuch.",
+      mascotBye: "Nach Hause schicken",
+      mascotGone: "{n} ist nach Hause gegangen. Morgen kommt neuer Besuch!",
       turtleLeave: "Ist ja gut, ich gehe … langsam. Morgen bin ich wieder da!",
       turtleSend: "Schildkröte bis morgen wegschicken",
       chatEnding: "Endet: {e}",
@@ -2612,6 +2695,9 @@
       turtleAsk: "Jour {n} à te demander d'économiser pour le SvS",
       turtlePrep: "Préparation SvS, jour {n} : MAINTENANT, dépense ! Mais seulement l'« {b} » du jour.",
       turtleBattle: "C'est le jour de la bataille SvS ! Merci d'avoir économisé !",
+      mascotHi: "Salut ! Moi, c'est {n}, en visite aujourd'hui.",
+      mascotBye: "Renvoyer à la maison",
+      mascotGone: "{n} est de retour à la maison. Demain, une autre visite !",
       turtleLeave: "D'accord, je m'en vais… lentement. Je reviens demain !",
       turtleSend: "Renvoyer la tortue jusqu'à demain",
       chatEnding: "Fin : {e}",
@@ -2736,6 +2822,9 @@
       turtleAsk: "Giorno {n} in cui ti chiedo di risparmiare per SvS",
       turtlePrep: "Preparazione SvS, giorno {n}: ORA puoi spendere! Ma solo ciò che oggi è “{b}”.",
       turtleBattle: "Oggi è il giorno della battaglia SvS! Grazie per aver risparmiato!",
+      mascotHi: "Ciao! Sono {n}, oggi sono in visita.",
+      mascotBye: "Manda a casa",
+      mascotGone: "{n} è a casa. Domani arriva un'altra visita!",
       turtleLeave: "Va bene, me ne vado… piano piano. Domani torno!",
       turtleSend: "Manda via la tartaruga fino a domani",
       chatEnding: "Termina: {e}",
@@ -4048,6 +4137,402 @@
     renderTurtle();
   }
 
+  /* ---------- Daily mascots ----------
+     One roams the page each UTC day. Every drawing is 100 x 100, faces right and stands on y = 97.
+     Class names move the parts: m-la / m-lb legs, m-hd head, m-tl tail, m-ey eyes, m-wg wings in flight,
+     m-fd folded wings, m-ac shown only while it does its own trick. To name one after an alliance member, change its name. */
+  const MASCOTS = [
+    { id: 'frog', name: 'Mossby', move: 'hop', travel: 'leap', line: '#2C5A2E', svg: `
+      <g class="m-la"><path d="M30 70 Q8 74 14 92 H38 Q44 80 40 70Z" fill="#67AC49"/><path d="M12 92 Q8 97 14 97 H40 Q42 91 34 91Z" fill="#8ED06A"/></g>
+      <path d="M22 78 Q22 52 52 52 Q82 52 82 76 Q82 95 52 95 Q22 95 22 78Z" fill="#7CC25B"/>
+      <path d="M40 80 Q40 66 58 66 Q74 66 74 80 Q74 93 58 93 Q40 93 40 80Z" fill="#E4F3B8" stroke="none"/>
+      <g class="m-lb"><path d="M38 82 Q34 97 40 97 H54 Q56 91 48 90 L48 82Z M70 82 L70 90 Q62 91 64 97 H80 Q84 91 79 82Z" fill="#8ED06A"/></g>
+      <g class="m-hd">
+        <circle cx="39" cy="22" r="12" fill="#7CC25B"/><circle cx="73" cy="22" r="12" fill="#7CC25B"/>
+        <path d="M24 42 Q24 22 56 22 Q88 22 88 42 Q88 62 56 62 Q24 62 24 42Z" fill="#7CC25B"/>
+        <g class="m-ey" stroke="none"><circle cx="40" cy="21" r="7.5" fill="#FFF"/><circle cx="74" cy="21" r="7.5" fill="#FFF"/><circle cx="42" cy="21" r="4.4" fill="#1F1D1A"/><circle cx="76" cy="21" r="4.4" fill="#1F1D1A"/></g>
+        <path d="M36 42 Q57 58 80 42" fill="none"/>
+        <g fill="#F2A08F" stroke="none"><ellipse cx="33" cy="47" rx="4.5" ry="3"/><ellipse cx="82" cy="47" rx="4" ry="3"/></g>
+        <g class="m-ac"><path d="M76 45 Q90 46 97 34" fill="none" stroke="#E4637A" stroke-width="5"/><path d="M97 26V38M91 29L103 35M103 29L91 35" stroke="#4AA8DB" stroke-width="2.2"/></g>
+      </g>
+      <path d="M28 59 Q56 74 84 58 L85 67 Q56 83 27 68Z" fill="#D8443C" stroke="#7E1F1A"/><path d="M36 69 L30 88 L41 90 L47 72Z" fill="#D8443C" stroke="#7E1F1A"/>` },
+    { id: 'sprite', name: 'Novi', move: 'float', travel: 'blink', line: '#27306E', svg: `
+      <g class="m-hd">
+        <path d="M44 28 Q36 6 20 14 M62 26 Q66 4 83 11" fill="none"/>
+        <circle cx="19" cy="15" r="5.5" fill="#9BF0E4"/><circle cx="84" cy="12" r="5.5" fill="#9BF0E4"/>
+        <path d="M54 22 C76 22 86 38 84 54 C82 72 66 80 50 79 C36 79 30 90 10 91 C20 83 20 74 22 60 C22 36 34 22 54 22Z" fill="#5468D4"/>
+        <path d="M30 74 C44 84 74 78 81 60 C82 74 66 80 50 79 C36 79 30 90 10 91 C18 85 22 80 30 74Z" fill="#8CCBF0" stroke="none"/>
+        <path d="M56 28 A7 7 0 1 0 64 37 A6 6 0 0 1 56 28Z" fill="#FFE08A" stroke="none"/>
+        <g class="m-ey" stroke="none"><ellipse cx="48" cy="55" rx="7" ry="9" fill="#FFF3C4"/><ellipse cx="71" cy="54" rx="6.4" ry="9" fill="#FFF3C4"/><ellipse cx="50" cy="56" rx="4" ry="6" fill="#1B1F4A"/><ellipse cx="73" cy="55" rx="3.8" ry="6" fill="#1B1F4A"/><circle cx="51.5" cy="53" r="1.6" fill="#FFF"/><circle cx="74.5" cy="52" r="1.6" fill="#FFF"/></g>
+        <path d="M58 66 Q61 69 64 66" fill="none" stroke-width="2.4"/>
+        <g fill="#F49AB4" stroke="none"><ellipse cx="38" cy="65" rx="4" ry="2.6"/><ellipse cx="78" cy="64" rx="3" ry="2.4"/></g>
+      </g>
+      <g class="m-or" stroke="#2A7FA0" stroke-width="2" fill="#D6F7FF"><path d="M10 44 l5 7 -5 7 -5 -7Z"/><path d="M93 62 l5 7 -5 7 -5 -7Z"/><path d="M66 86 l4 5 -4 5 -4 -5Z"/></g>
+      <g class="m-ac" fill="none" stroke="#E9A92B" stroke-width="2.6"><path d="M8 24 v10 M3 29 h10 M94 34 v10 M89 39 h10 M52 4 v8 M48 8 h8"/></g>` },
+    { id: 'raven', name: 'Inkwell', move: 'walk', travel: 'fly', line: '#10131D', svg: `
+      <path class="m-tl" d="M28 62 L2 74 L8 79 L4 86 L34 80Z" fill="#262C3D"/>
+      <g fill="none" stroke="#4A4F5E" stroke-width="4"><path class="m-la" d="M42 80 L40 95 M34 96 H48"/><path class="m-lb" d="M54 80 L55 95 M49 96 H63"/></g>
+      <path d="M22 66 C24 46 44 44 54 36 L78 44 C80 66 68 84 46 84 C32 84 22 78 22 66Z" fill="#343B52"/>
+      <g class="m-hd">
+        <path d="M78 28 Q96 26 99 38 Q88 42 76 41Z" fill="#7B8294"/><path d="M78 35 Q88 36 98 38" fill="none" stroke-width="2"/>
+        <path d="M44 34 Q42 14 62 13 Q82 13 81 34 Q80 48 70 52 L66 47 L62 53 L57 47 L52 51 Q45 46 44 34Z" fill="#343B52"/>
+        <path d="M50 16 L43 8 L55 12 L53 4 L63 13" fill="#343B52"/>
+        <g class="m-ey" stroke="none"><circle cx="68" cy="29" r="7" fill="#FFF"/><circle cx="70" cy="29" r="4.2" fill="#10131D"/></g>
+        <g class="m-ac"><path d="M84 38 h16 v13 h-16Z" fill="#FFF6DC" stroke="#7C4A1E" stroke-width="2.2"/><path d="M84 38 l8 7 8 -7" fill="none" stroke="#7C4A1E" stroke-width="2.2"/></g>
+      </g>
+      <path d="M40 46 L68 74" stroke="#8A5524" stroke-width="4" fill="none"/>
+      <path class="m-fd" d="M52 52 C36 50 24 58 14 74 L26 73 L24 80 L36 76 L38 81 C52 78 58 66 52 52Z" fill="#4B5A86"/>
+      <path d="M56 65 h20 v15 h-20Z" fill="#C98A48" stroke="#6B3F16"/><path d="M56 65 l10 8 10 -8" fill="none" stroke="#6B3F16"/>
+      <path class="m-wg" d="M56 54 C48 34 30 18 6 14 L12 24 L4 28 L14 36 L8 42 L22 48 L20 54 L36 60Z" fill="#4B5A86"/>` },
+    { id: 'dragon', name: 'Frostnip', move: 'walk', travel: 'fly', line: '#1F4F7A', svg: `
+      <path class="m-wg" d="M40 56 C36 36 22 26 6 26 L12 38 L5 46 L17 52 L16 61 L36 66Z" fill="#CFEBFF"/>
+      <path class="m-fd" d="M38 58 L16 42 L18 54 L10 58 L22 66 L36 70Z" fill="#CFEBFF"/>
+      <g class="m-tl"><path d="M36 78 Q18 92 10 76 L18 72 Q22 80 34 68Z" fill="#83C9F4"/><path d="M14 78 L2 76 L8 62 L20 70Z" fill="#CFEBFF"/></g>
+      <path class="m-la" d="M36 82 V93 Q34 97 40 97 H52 V82Z" fill="#6DB6E6"/>
+      <path d="M30 76 C30 58 42 52 54 52 C70 52 76 62 76 74 C76 88 66 93 52 93 C38 93 30 88 30 76Z" fill="#83C9F4"/>
+      <path d="M48 74 C48 62 56 58 64 60 C72 62 74 70 73 77 C72 87 66 91 58 91 C50 90 48 84 48 74Z" fill="#F2FAFF" stroke="none"/><path d="M50 70 H73 M50 79 H72" stroke="#A8D4EE" stroke-width="2.2"/>
+      <path class="m-lb" d="M58 84 V93 Q56 97 62 97 H76 Q79 92 73 90 V80Z" fill="#83C9F4"/>
+      <g class="m-hd">
+        <path d="M42 18 L32 2 L52 10Z M70 12 L80 0 L82 18Z" fill="#FFF1CF"/>
+        <path d="M30 26 L20 22 L28 36 L19 38 L30 46" fill="#CFEBFF"/>
+        <path d="M28 34 C28 14 44 8 58 8 C76 8 84 20 84 30 C94 32 96 40 92 47 C88 56 74 58 58 58 C40 58 28 52 28 34Z" fill="#83C9F4"/>
+        <g class="m-ey" stroke="none"><ellipse cx="52" cy="32" rx="7" ry="8.5" fill="#FFF"/><ellipse cx="76" cy="31" rx="6" ry="8" fill="#FFF"/><ellipse cx="54" cy="33" rx="4.6" ry="6" fill="#17324C"/><ellipse cx="77.5" cy="32" rx="4" ry="5.8" fill="#17324C"/><circle cx="55.5" cy="30" r="1.7" fill="#FFF"/><circle cx="79" cy="29" r="1.6" fill="#FFF"/></g>
+        <path d="M60 48 Q74 54 88 45" fill="none" stroke-width="2.6"/><g fill="#1F4F7A" stroke="none"><circle cx="84" cy="39" r="1.5"/><circle cx="90" cy="39" r="1.5"/></g>
+        <ellipse cx="44" cy="45" rx="4.5" ry="3" fill="#F7A9B5" stroke="none"/>
+      </g>
+      <g class="m-ac" fill="#FFF" stroke="#7FB9DD" stroke-width="2.2"><circle cx="99" cy="56" r="6"/><circle cx="107" cy="50" r="8"/><circle cx="110" cy="62" r="6"/></g>` },
+    { id: 'lion', name: 'Alba', move: 'walk', travel: 'leap', line: '#66758C', svg: `
+      <g class="m-tl"><path d="M22 66 Q4 60 8 42" fill="none" stroke-width="9"/><path d="M22 66 Q4 60 8 42" fill="none" stroke="#FFF" stroke-width="4"/><path d="M8 46 Q-4 34 9 24 Q20 34 8 46Z" fill="#BCD3EA"/></g>
+      <path class="m-la" d="M20 74 V97 H33 V78Z M62 78 V97 H75 V76Z" fill="#E6ECF3"/>
+      <path d="M16 70 Q16 54 36 54 H70 Q80 58 78 74 Q76 86 60 86 H30 Q16 86 16 70Z" fill="#FFF"/>
+      <path class="m-lb" d="M30 78 V97 H44 V82Z M52 82 V97 H66 V78Z" fill="#FFF"/>
+      <g class="m-hd">
+        <path d="M64 4 Q74 -1 80 8 Q91 7 91 18 Q101 24 95 34 Q101 45 91 51 Q90 62 78 62 Q72 71 62 66 Q51 71 46 62 Q34 62 34 51 Q25 45 31 34 Q25 23 36 18 Q36 7 48 8 Q54 -1 64 4Z" fill="#BCD3EA"/>
+        <circle cx="44" cy="19" r="6.5" fill="#FFF"/><circle cx="84" cy="19" r="6.5" fill="#FFF"/>
+        <path d="M42 34 Q42 16 64 16 Q86 16 86 34 Q86 56 64 56 Q42 56 42 34Z" fill="#FFF"/>
+        <g class="m-ey" stroke="none"><ellipse cx="55" cy="33" rx="4.2" ry="5.2" fill="#2B6CB0"/><ellipse cx="76" cy="33" rx="4.2" ry="5.2" fill="#2B6CB0"/><circle cx="56.5" cy="31" r="1.5" fill="#FFF"/><circle cx="77.5" cy="31" r="1.5" fill="#FFF"/></g>
+        <path d="M61 41 H71 L66 46Z" fill="#E58FA0" stroke-width="1.6"/><path d="M58 48 Q62 52 66 47 Q70 52 74 48" fill="none" stroke-width="2.4"/>
+        <g class="m-ac"><ellipse cx="66" cy="51" rx="7" ry="6" fill="#B8485C"/><path d="M99 22 Q108 34 99 46 M106 14 Q119 34 106 54" fill="none" stroke="#E0912B" stroke-width="3"/></g>
+      </g>
+      <path d="M42 61 Q64 74 86 60 L84 69 L70 71 L62 82 L56 70 L43 69Z" fill="#1F9C94" stroke="#0F5A55"/>` },
+    { id: 'reindeer', name: 'Juniper', move: 'walk', travel: 'leap', line: '#5B3A20', svg: `
+      <path class="m-tl" d="M20 60 Q8 56 10 48 Q20 48 26 56Z" fill="#FFF3DF"/>
+      <path class="m-la" d="M20 70 L18 97 H28 L32 74Z M54 74 L56 97 H66 L66 70Z" fill="#8F6440"/>
+      <path d="M16 64 Q16 52 34 52 H58 Q74 52 72 68 Q70 80 54 80 H32 Q16 80 16 64Z" fill="#BE8E60"/>
+      <path class="m-lb" d="M28 74 L29 97 H39 L42 76Z M46 76 L46 97 H56 L58 74Z" fill="#BE8E60"/><path d="M30 93 h8 M47 93 h8" stroke-width="5"/>
+      <path d="M50 54 Q50 40 60 38 L78 46 Q80 62 70 72 L66 66 L61 74 L57 66 L52 68Z" fill="#FFF3DF"/>
+      <g class="m-hd">
+        <path d="M58 24 Q44 20 40 4 M47 15 Q38 16 32 11 M72 21 Q76 12 90 5 M79 13 Q88 17 96 15 M44 10 Q50 6 50 1 M83 9 Q80 4 82 0" fill="none" stroke="#5B3A20" stroke-width="6.5"/>
+        <path d="M58 24 Q44 20 40 4 M47 15 Q38 16 32 11 M72 21 Q76 12 90 5 M79 13 Q88 17 96 15 M44 10 Q50 6 50 1 M83 9 Q80 4 82 0" fill="none" stroke="#C9A06E" stroke-width="2.8"/>
+        <path d="M54 30 Q40 24 36 32 Q42 40 54 38Z" fill="#BE8E60"/>
+        <path d="M52 34 Q52 20 67 20 Q80 21 82 33 Q96 36 96 44 Q94 53 80 53 Q54 54 52 34Z" fill="#BE8E60"/>
+        <path d="M80 37 Q95 37 96 44 Q94 53 80 52 Q74 46 80 37Z" fill="#FFF3DF" stroke="none"/><ellipse cx="93" cy="40" rx="5" ry="4" fill="#3B2616" stroke="none"/><path d="M80 48 Q86 50 91 47" fill="none" stroke-width="2.2"/>
+        <g class="m-ey" stroke="none"><ellipse cx="70" cy="33" rx="4" ry="5.2" fill="#1F1D1A"/><circle cx="71.5" cy="31" r="1.5" fill="#FFF"/></g>
+        <ellipse cx="67" cy="43" rx="4" ry="2.6" fill="#EFA08C" stroke="none"/>
+        <path d="M54 25 Q46 28 42 23 M54 25 Q52 17 57 14" stroke="#2E7D4F" stroke-width="3.6" fill="none"/><g fill="#3F62B8" stroke="#22386E" stroke-width="1.4"><circle cx="54" cy="24" r="3.2"/><circle cx="48" cy="27" r="2.8"/><circle cx="60" cy="20" r="2.8"/></g>
+      </g>
+      <path d="M50 52 Q62 62 78 53 L77 61 Q62 70 50 60Z" fill="#2E7D4F" stroke="#174A2C"/>
+      <circle cx="68" cy="67" r="5.5" fill="#F3BE3E" stroke="#8A5F0C" stroke-width="2.2"/>
+      <g class="m-ac" fill="none" stroke="#E0912B" stroke-width="2.8"><path d="M80 63 Q86 67 82 73 M87 59 Q97 67 89 78"/></g>` },
+    { id: 'owl', name: 'Dozer', move: 'walk', travel: 'fly', line: '#54341A', svg: `
+      <path class="m-wg" d="M26 52 Q8 44 -6 24 Q-8 44 0 54 L-5 58 L5 64 L2 70 L24 74Z M74 52 Q92 44 106 24 Q108 44 100 54 L105 58 L95 64 L98 70 L76 74Z" fill="#8A5A2F"/>
+      <g fill="#F0A13A" stroke="#8A5208" stroke-width="2.4"><path class="m-la" d="M32 90 Q28 97 32 97 H46 Q48 91 43 88Z"/><path class="m-lb" d="M57 88 Q52 91 54 97 H68 Q72 97 68 90Z"/></g>
+      <path d="M18 56 C18 30 30 20 50 20 C70 20 82 30 82 56 C82 82 70 92 50 92 C30 92 18 82 18 56Z" fill="#B98350"/>
+      <path d="M32 70 C32 60 40 58 50 58 C60 58 68 60 68 70 C68 84 60 90 50 90 C40 90 32 84 32 70Z" fill="#FBE9CB" stroke="none"/><path d="M39 70 l4 4 4 -4 M53 70 l4 4 4 -4 M46 79 l4 4 4 -4" fill="none" stroke="#B98350" stroke-width="2.6"/>
+      <path class="m-fd" d="M20 50 Q10 66 24 82 Q34 72 30 54Z M80 50 Q90 66 76 82 Q66 72 70 54Z" fill="#8A5A2F"/>
+      <g class="m-hd">
+        <path d="M20 34 L16 18 L34 26 M80 34 L84 18 L66 26" fill="#8A5A2F"/>
+        <circle cx="36" cy="44" r="15" fill="#FBE9CB"/><circle cx="64" cy="44" r="15" fill="#FBE9CB"/>
+        <g class="m-ey" stroke="none"><circle cx="37" cy="45" r="8" fill="#F5B83D"/><circle cx="65" cy="45" r="8" fill="#F5B83D"/><circle cx="38" cy="46" r="4.5" fill="#1F1D1A"/><circle cx="66" cy="46" r="4.5" fill="#1F1D1A"/></g>
+        <path d="M27 43 A10 10 0 0 1 47 43Z M55 43 A10 10 0 0 1 75 43Z" fill="#D9A874" stroke-width="2.4"/>
+        <path d="M45 50 H55 L50 60Z" fill="#F0A13A" stroke-width="2.4"/>
+        <path d="M24 25 Q40 0 70 6 Q88 10 91 30 Q80 20 74 26 Q50 16 24 25Z" fill="#4470B8" stroke="#1E3A6B"/><path d="M42 10 Q46 16 47 20 M59 5 Q62 14 62 21" stroke="#A9C6F2" stroke-width="3.4" fill="none"/>
+        <path d="M22 24 Q50 14 77 26 L76 33 Q50 22 23 32Z" fill="#FFF" stroke="#1E3A6B"/><circle cx="91" cy="33" r="6.5" fill="#FFF" stroke="#1E3A6B"/>
+      </g>
+      <g class="m-ac" fill="none" stroke="#4470B8" stroke-width="3"><path d="M96 14 h8 l-8 9 h8 M107 -2 h10 l-10 11 h10"/></g>` }
+  ];
+  const mascotSvg = m => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="${m.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${m.svg}</g></svg>`;
+
+  /* A new mascot at 00:00 UTC. All seven appear every week, Monday to Sunday, and each week starts one further along,
+     so nobody who visits only on certain weekdays keeps meeting the same one. */
+  function mascotOf(day) {
+    const n = day / DAY - 4; // days since Monday 5 January 1970
+    return MASCOTS[(n + Math.floor(n / 7)) % MASCOTS.length];
+  }
+
+  const MASCOT_KEY = 'wos_mascot_away_v1';
+  const MASCOT_SIZE = 50;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pet = { day: 0, who: null, el: null, btn: null, spot: null, x: 0, run: 0, bubble: null };
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const between = (a, b) => a + Math.random() * (b - a);
+  const petHidden = () => document.hidden || [...document.querySelectorAll('.modal-backdrop')].some(m => !m.classList.contains('hidden'));
+
+  /* Finds stretches of card edge with nothing written above them. Where the gap is low, the mascot stands behind the
+     card and only its upper part shows ("rise" is how much), so it never covers words or buttons. */
+  const MASCOT_BOXES = '#daily-checklist > *, .mode-tray, .matrix-wrap, .timeline-table-wrap, #rec-panel, .mobile-tabs, .desktop-tabs';
+  function mascotSpots() {
+    const box = document.querySelector('.container');
+    const menu = [...document.querySelectorAll('.mobile-tabs')].find(n => n.offsetHeight);
+    const pinned = menu && menu.getBoundingClientRect().top <= 1;
+    const top = pinned ? menu.getBoundingClientRect().bottom : 0;
+    const bottom = window.innerHeight - coveredStrip() - 8;
+    const taken = [];
+    const take = r => { if (r.width && r.height && r.bottom > top && r.top < bottom) taken.push(r); };
+    const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (words.nextNode()) {
+      if (!words.currentNode.data.trim()) continue;
+      range.selectNodeContents(words.currentNode);
+      [...range.getClientRects()].forEach(take);
+    }
+    box.querySelectorAll('button, a, input, select, textarea, svg, label, .pill-badge, .turtle > *, ' + MASCOT_BOXES).forEach(e => take(e.getBoundingClientRect()));
+
+    const spots = [];
+    box.querySelectorAll('.card, .masthead, ' + MASCOT_BOXES).forEach(ledge => {
+      const edge = ledge.getBoundingClientRect();
+      if (!edge.width || edge.bottom < top || edge.top > bottom) return;
+      for (const rise of [MASCOT_SIZE, 40, 32, 24]) {
+        if (edge.top - rise < top) continue;
+        const inWay = taken.filter(r => r.bottom > edge.top - rise && r.top < edge.top - 1).sort((a, b) => a.left - b.left);
+        const found = [];
+        let from = edge.left + 10;
+        inWay.concat({ left: edge.right - 10, right: edge.right }).forEach(r => {
+          const to = Math.min(r.left - 8, edge.right - 10);
+          if (to - from >= MASCOT_SIZE + 22) found.push({ ledge, rise, from: from + window.scrollX, to: to - MASCOT_SIZE + window.scrollX, y: edge.top + window.scrollY });
+          from = Math.max(from, r.right + 8);
+        });
+        spots.push(...found);
+        if (found.length) break;
+      }
+    });
+    return spots;
+  }
+
+  const petAt = (x, y) => `translate(${x}px, ${y - MASCOT_SIZE}px)`;
+  function petFace(right) { pet.btn.firstChild.style.transform = right ? '' : 'scaleX(-1)'; }
+  function petMood(name) { ['walk', 'air', 'act'].forEach(c => pet.el.classList.toggle(`is-${c}`, c === name)); }
+  async function petPlay(el, frames, options) {
+    try { await el.animate(frames, options).finished; } catch (e) { /* interrupted */ }
+  }
+  function petPlace(spot, x) {
+    pet.spot = spot;
+    pet.x = Math.min(spot.to, Math.max(spot.from, x));
+    pet.el.style.transform = petAt(pet.x, spot.y);
+    pet.btn.style.setProperty('--sink', `${MASCOT_SIZE - spot.rise}px`);
+    pet.btn.firstChild.style.translate = `0 ${MASCOT_SIZE - spot.rise}px`;
+    pet.el.classList.remove('hidden');
+  }
+
+  /* Comes up from behind the card, or goes back down. The sprite fades in and out instead. */
+  function petRise(up) {
+    const sprite = pet.who.travel === 'blink';
+    const low = sprite ? { opacity: 0, scale: '0.3' } : { translate: `0 ${MASCOT_SIZE + 4}px` };
+    const high = sprite ? { opacity: 1, scale: '1' } : { translate: `0 ${MASCOT_SIZE - pet.spot.rise}px` };
+    return petPlay(pet.btn.firstChild, up ? [low, high] : [high, low], { duration: 420, easing: 'ease-in-out', fill: up ? 'none' : 'forwards' });
+  }
+
+  const stillGood = spot => mascotSpots().find(s => s.ledge === spot.ledge && Math.abs(s.y - spot.y) < 2 && s.rise === spot.rise && s.from <= pet.x + 1 && s.to >= pet.x - 1);
+
+  async function petRoam() {
+    const run = ++pet.run;
+    const mine = () => run === pet.run;
+    pet.el.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSAnimation)).forEach(a => a.cancel());
+    petMood('');
+    let spot = pet.spot && !pet.el.classList.contains('hidden') && stillGood(pet.spot);
+    if (!spot) pet.el.classList.add('hidden');
+    let steps = 0;
+    while (mine()) {
+      if (petHidden()) { await wait(1000); continue; }
+      if (!spot) {
+        const spots = mascotSpots();
+        const best = spots.filter(s => s.rise === Math.max(...spots.map(o => o.rise)));
+        spot = calm.matches ? best[0] : best[Math.floor(Math.random() * best.length)];
+        if (!spot) { pet.el.classList.add('hidden'); await wait(3000); continue; }
+        petPlace(spot, calm.matches ? spot.to : between(spot.from, spot.to));
+        if (!calm.matches) await petRise(true);
+        if (!mine()) return;
+      }
+      if (calm.matches) return; // sits still
+      petMood('');
+      await wait(between(1200, 4200));
+      if (!mine()) return;
+      if (petHidden()) continue;
+      const now = stillGood(spot);
+      if (!now) { pet.el.classList.add('hidden'); spot = null; continue; }
+      spot = now;
+      steps += 1;
+      if (steps % 3 === 0) {
+        petFace(true);
+        petMood('act');
+        await wait(2400);
+      } else if (steps % 7 === 0) {
+        const others = mascotSpots().filter(s => s.ledge !== spot.ledge || s.to < pet.x || s.from > pet.x);
+        const next = others[Math.floor(Math.random() * others.length)];
+        if (next) { await petTravel(next, mine); spot = next; }
+      } else {
+        const x = between(spot.from, spot.to);
+        const speed = pet.who.move === 'hop' ? 42 : 26;
+        petFace(x > pet.x);
+        petMood('walk');
+        const from = petAt(pet.x, spot.y);
+        const ms = Math.min(Math.abs(x - pet.x), 220) / speed * 1000;
+        const goal = pet.x + Math.sign(x - pet.x) * Math.min(Math.abs(x - pet.x), 220);
+        const walk = pet.el.animate([{ transform: from }, { transform: petAt(goal, spot.y) }], { duration: ms, fill: 'forwards' });
+        try { await walk.finished; } catch (e) { return; }
+        petPlace(spot, goal);
+        walk.cancel();
+      }
+    }
+  }
+
+  /* Flies or leaps to another card in under a second; the others duck behind the card and come up elsewhere */
+  async function petTravel(next, mine) {
+    const x = between(next.from, next.to);
+    if (pet.who.travel === 'blink' || pet.spot.rise < MASCOT_SIZE || next.rise < MASCOT_SIZE) {
+      await petRise(false);
+      if (!mine()) return;
+      petPlace(next, x);
+      const rising = petRise(true);
+      pet.btn.firstChild.getAnimations().filter(a => a.playState === 'finished').forEach(a => a.cancel());
+      await rising;
+      return;
+    }
+    const a = { x: pet.x, y: pet.spot.y };
+    const peak = Math.min(a.y, next.y) - 46;
+    const lift = 4 * (Math.max(a.y, next.y) - peak) * 0.35;
+    const arc = [...Array(13)].map((_, i) => {
+      const p = i / 12;
+      return { transform: petAt(a.x + (x - a.x) * p, a.y + (next.y - a.y) * p - lift * p * (1 - p)) };
+    });
+    petFace(x > a.x);
+    petMood('air');
+    const fly = pet.el.animate(arc, { duration: 850, easing: 'ease-in-out', fill: 'forwards' });
+    try { await fly.finished; } catch (e) { return; }
+    petPlace(next, x);
+    fly.cancel();
+    petMood('');
+  }
+
+  function petCloseBubble() {
+    if (!pet.bubble) return;
+    clearTimeout(pet.bubble.timer);
+    pet.bubble.remove();
+    pet.bubble = null;
+  }
+
+  /* A tap on the mascot opens its bubble, with the button that sends it home for the day */
+  function petGreet() {
+    if (pet.bubble) return;
+    pet.run += 1;
+    const box = pet.el.getBoundingClientRect();
+    pet.el.getAnimations().forEach(a => a.cancel());
+    pet.x = box.left + window.scrollX;
+    pet.el.style.transform = petAt(pet.x, box.bottom + window.scrollY);
+    petMood('act');
+    const bubble = document.createElement('div');
+    bubble.className = 'mascot-bubble';
+    const text = document.createElement('span');
+    text.textContent = fill('mascotHi', { n: pet.who.name });
+    const bye = document.createElement('button');
+    bye.type = 'button';
+    bye.textContent = t('mascotBye');
+    bye.addEventListener('click', petGoHome);
+    bubble.append(text, bye);
+    pet.el.after(bubble);
+    const width = bubble.offsetWidth;
+    const left = Math.max(8, Math.min(window.innerWidth - width - 8, box.left + box.width / 2 - width / 2)) + window.scrollX;
+    const above = box.top - bubble.offsetHeight - 6;
+    bubble.style.transform = `translate(${left}px, ${(above > 4 ? above : box.bottom + 6) + window.scrollY}px)`;
+    pet.bubble = bubble;
+    const close = () => {
+      if (bubble.contains(document.activeElement)) { bubble.timer = setTimeout(close, 3000); return; }
+      petCloseBubble();
+      petRoam();
+    };
+    bubble.timer = setTimeout(close, 6000);
+    if (document.activeElement === pet.btn) bye.focus();
+  }
+
+  async function petGoHome() {
+    petCloseBubble();
+    const run = ++pet.run;
+    pet.gone = true;
+    try { localStorage.setItem(MASCOT_KEY, String(pet.day)); } catch (e) {}
+    showToast(fill('mascotGone', { n: pet.who.name }));
+    if (!calm.matches) {
+      const inner = pet.btn.firstChild;
+      const jump = [{ transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }];
+      petFace(true);
+      await petPlay(inner.firstChild, jump, { duration: 320, iterations: 2, easing: 'ease-out' });
+      if (pet.who.travel === 'fly') {
+        petMood('air');
+        const at = petAt(pet.x, pet.spot.y);
+        await petPlay(pet.el, [{ transform: at, opacity: 1 }, { transform: `${at} translate(110px, -170px) scale(0.5)`, opacity: 0 }], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
+      } else {
+        petMood('');
+        await petRise(false);
+      }
+    }
+    if (run === pet.run) pet.el.classList.add('hidden');
+  }
+
+  function renderMascot() {
+    if (pet.day === today()) return;
+    pet.day = today();
+    petCloseBubble();
+    pet.run += 1;
+    if (pet.el) pet.el.remove();
+    pet.el = null;
+    pet.spot = null;
+    pet.gone = false;
+    try { pet.gone = localStorage.getItem(MASCOT_KEY) === String(pet.day); } catch (e) {}
+    if (pet.gone) return;
+    pet.who = mascotOf(pet.day);
+    pet.el = document.createElement('div');
+    pet.el.className = 'mascot hidden';
+    Object.assign(pet.el.dataset, { mascot: pet.who.id, move: pet.who.move, travel: pet.who.travel });
+    pet.btn = document.createElement('button');
+    pet.btn.type = 'button';
+    pet.btn.className = 'mascot-btn';
+    pet.btn.setAttribute('aria-label', pet.who.name);
+    pet.btn.innerHTML = `<span class="mascot-face"><span class="mascot-step">${mascotSvg(pet.who)}</span></span>`;
+    pet.btn.addEventListener('click', petGreet); // reached with the keyboard; taps arrive in setupMascot
+    pet.el.append(pet.btn);
+    document.body.append(pet.el);
+    petRoam();
+  }
+
+  function setupMascot() {
+    let down = null;
+    window.addEventListener('pointerdown', e => { down = e; });
+    window.addEventListener('pointerup', e => {
+      if (pet.bubble && !pet.bubble.contains(e.target)) { petCloseBubble(); petRoam(); return; }
+      if (!pet.el || pet.gone || !down || Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 10) return;
+      const box = pet.el.getBoundingClientRect();
+      const on = box.width && e.clientX > box.left - 4 && e.clientX < box.right + 4 && e.clientY > box.top - 4 && e.clientY < box.bottom + 4;
+      /* Anything the page itself reacts to comes first */
+      if (on && !e.target.closest('a, button, input, select, textarea, label') && getComputedStyle(e.target).cursor !== 'pointer') petGreet();
+    });
+    let timer = 0;
+    const recheck = () => {
+      clearTimeout(timer);
+      /* The card it stands on has moved or gone, for example after a tab change */
+      if (pet.spot && pet.el && !pet.el.classList.contains('hidden')) {
+        const edge = pet.spot.ledge.getBoundingClientRect();
+        if (!edge.width || Math.abs(edge.top + window.scrollY - pet.spot.y) > 2) pet.el.classList.add('hidden');
+      }
+      timer = setTimeout(() => {
+        if (!pet.el || pet.gone || pet.bubble) return;
+        if (!pet.spot || pet.el.classList.contains('hidden') || !stillGood(pet.spot)) petRoam();
+      }, 250);
+    };
+    window.addEventListener('scroll', () => { if (!calm.matches) recheck(); }, { passive: true });
+    window.addEventListener('resize', recheck);
+    if ('ResizeObserver' in window) new ResizeObserver(recheck).observe(document.querySelector('.container'));
+    calm.addEventListener('change', () => { if (pet.el && !pet.gone) petRoam(); });
+  }
+
   function renderAll() {
     renderTimeBar();
     renderTurtle();
@@ -4055,6 +4540,7 @@
     renderCalcInputs();
     renderCalendar();
     renderChat();
+    renderMascot();
   }
 
   async function loadData() {
@@ -4246,6 +4732,7 @@
       if (canRemember()) openLangModal();
     }
     setupPinnedHeaders();
+    setupMascot();
     loadData();
 
     /* After a refresh from the notice, go back to the tab that was open */
