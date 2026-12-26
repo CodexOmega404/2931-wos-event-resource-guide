@@ -93,7 +93,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
         }
         if (tab === 'chat') {
           document.querySelectorAll('.chat-pre').forEach((pre, n) => {
-            const text = pre.textContent;
+            const text = pre.dataset.copy; // what the Copy button puts in the clipboard
             const symbols = text.match(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u2190-\u21FF\u2300-\u2BFF\uFE0F\u200D\u{1F000}-\u{1FAFF}]/gu) || [];
             const refused = [...new Set(symbols.filter(c => !allowed.has(c)))];
             if (refused.length) bad.push(`${lang} chat ${n}: not in the game's emoji set: ${refused.map(c => `${c} U+${c.codePointAt(0).toString(16)}`).join(', ')}`);
